@@ -1,0 +1,27 @@
+# Netlify: de site is statisch, er valt niets te bouwen.
+# Publiceer gewoon deze map.
+[build]
+  publish = "."
+  command = ""
+
+# Nette URL's: /tickets werkt naast /tickets.html
+[[redirects]]
+  from = "/tickets"
+  to = "/tickets.html"
+  status = 200
+
+[[redirects]]
+  from = "/deelnemersinfo"
+  to = "/deelnemersinfo.html"
+  status = 200
+
+# Zwaar en onveranderlijk: lang cachen
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; bezoek | Barbi3r · Van Veldekekade 5, Den Bosch</title>
+  <meta name="description" content="Barbi3r vind je aan de Van Veldekekade 5 in Den Bosch. Elke dag open van 13:30 tot 19:30. Bel of app 06 30 27 40 50, of boek online.">
+  <script>
+    /* voor eerste paint: still-testmodus (screenshots) en js-detectie */
+    (function () {
+      var q = location.search;
+      if (q.indexOf('still') !== -1) {
+        document.documentElement.classList.add('still');
+        var m = q.match(/[?&]y=(\d+)/);
+        if (m) document.write('<style>body{transform:translateY(-' + m[1] + 'px)}.site-header,.nav-overlay{display:none}</style>');
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-in">
+      <a class="logo" href="index.html" aria-label="Barbi3r, home">
+        <span class="lg">BARBI3R</span>
+      </a>
+      <nav class="main-nav" aria-label="Hoofdmenu">
+        <a href="index.html">Home</a>
+        <a href="over.html">Over</a>
+        <a href="cuts.html">Cuts</a>
+        <a href="prijzen.html">Prijzen</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="btn btn-ink btn-sm nav-cta" href="https://barbi3r.knipklok.nl/" target="_blank" rel="noopener">Afspraak maken</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Menu openen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="nav-overlay">
+    <a href="index.html" style="--i:0"><i>01</i>Home</a>
+    <a href="over.html" style="--i:1"><i>02</i>Over Barbi3r</a>
+    <a href="cuts.html" style="--i:2"><i>03</i>Cuts</a>
+    <a href="prijzen.html" style="--i:3"><i>04</i>Prijzen</a>
+    <a href="contact.html" style="--i:4" aria-current="page"><i>05</i>Contact</a>
+    <a class="btn btn-ink" href="https://barbi3r.knipklok.nl/" target="_blank" rel="noopener">Afspraak maken</a>
+    <div class="ov-foot">
+      <span>Van Veldekekade 5 · Den Bosch</span>
+      <span>Elke dag 13:30 tot 19:30</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="label" data-rev>Contact en bezoek</p>
+        <h1 data-rev style="--d:80">Aan de kade, elke dag <em>open</em>.</h1>
+        <p class="lead" data-rev style="--d:160">Van Veldekekade 5, op een paar minuten van het centrum van Den Bosch. Boek vooraf je afspraak of bel even als je iets wilt weten.</p>
+        <div class="ph-rule" data-rev style="--d:220"></div>
+      </div>
+    </section>
+
+    <section class="sec-tight sec">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <div class="info-lines" data-rev>
+              <a class="info-line" href="https://www.google.com/maps/search/?api=1&amp;query=Van%20Veldekekade%205%205216KS%20Den%20Bosch" target="_blank" rel="noopener">
+                <span class="il-k">Adres</span>
+                <span class="il-v">Van Veldekekade 5, Den Bosch</span>
+              </a>
+              <a class="info-line" href="tel:+31630274050">
+                <span class="il-k">Bellen</span>
+                <span class="il-v">06 30 27 40 50</span>
+              </a>
+              <a class="info-line" href="https://wa.me/31630274050" target="_blank" rel="noopener">
+                <span class="il-k">WhatsApp</span>
+                <span class="il-v">Stuur ons een bericht</span>
+              </a>
+              <a class="info-line" href="https://www.instagram.com/barbi3r/" target="_blank" rel="noopener">
+                <span class="il-k">Instagram</span>
+                <span class="il-v">@barbi3r</span>
+              </a>
+              <a class="info-line" href="https://barbi3r.knipklok.nl/" target="_blank" rel="noopener">
+                <span class="il-k">Boeken</span>
+                <span class="il-v">Online in een minuut</span>
+              </a>
+            </div>
+
+            <div style="margin-top:40px" data-rev>
+              <div class="sec-head-row" style="margin-bottom:18px">
+                <p class="label">Openingstijden</p>
+                <span class="open-chip" id="open-chip"><span class="dot"></span><span id="open-txt">Elke dag 13:30 tot 19:30</span></span>
+              </div>
+              <div class="hours" id="hours">
+                <div class="hour-row" data-day="1"><span class="d">Maandag</span><span class="t">13:30 tot 19:30</span></div>
+                <div class="hour-row" data-day="2"><span class="d">Dinsdag</span><span class="t">13:30 tot 19:30</span></div>
+                <div class="hour-row" data-day="3"><span class="d">Woensdag</span><span class="t">13:30 tot 19:30</span></div>
+                <div class="hour-row" data-day="4"><span class="d">Donderdag</span><span class="t">13:30 tot 19:30</span></div>
+                <div class="hour-row" data-day="5"><span class="d">Vrijdag</span><span class="t">13:30 tot 19:30</span></div>
+                <div class="hour-row" data-day="6"><span class="d">Zaterdag</span><span class="t">13:30 tot 19:30</span></div>
+                <div class="hour-row" data-day="0"><span class="d">Zondag</span><span class="t">13:30 tot 19:30</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-rev style="--d:120">
+            <div class="map-card">
+              <svg viewBox="0 0 640 560" role="img" aria-label="Gestileerde kaart: Barbi3r aan de Van Veldekekade 5 in Den Bosch">
+                <rect width="640" height="560" fill="#ece7db"/>
+                <!-- water -->
+                <path d="M-20 420 C 140 380, 300 470, 480 430 S 660 380, 680 400 L 680 580 L -20 580 Z" fill="#e0daca"/>
+                <path d="M-20 448 C 140 408, 300 498, 480 458 S 660 408, 680 428" fill="none" stroke="#9a7442" stroke-width="1.5" opacity=".4"/>
+                <!-- straten -->
+                <g stroke="#f4f1ea" stroke-width="26" fill="none">
+                  <path d="M-20 300 C 160 270, 420 330, 660 280"/>
+                  <path d="M180 -20 C 200 160, 160 360, 220 580"/>
+                  <path d="M430 -20 C 410 140, 470 300, 440 470"/>
+                  <path d="M-20 120 C 200 150, 460 90, 660 130"/>
+                </g>
+                <g stroke="#d9d2c0" stroke-width="1.5" fill="none">
+                  <path d="M-20 300 C 160 270, 420 330, 660 280"/>
+                  <path d="M180 -20 C 200 160, 160 360, 220 580"/>
+                  <path d="M430 -20 C 410 140, 470 300, 440 470"/>
+                  <path d="M-20 120 C 200 150, 460 90, 660 130"/>
+                </g>
+                <!-- kade-lijn langs het water -->
+                <path d="M-20 390 C 140 352, 300 440, 480 400 S 660 352, 680 372" fill="none" stroke="#f4f1ea" stroke-width="18"/>
+                <!-- bouwblokken -->
+                <g fill="#e3ddcd">
+                  <rect x="60" y="170" width="80" height="56" rx="4" transform="rotate(-4 100 198)"/>
+                  <rect x="280" y="150" width="96" height="60" rx="4" transform="rotate(3 328 180)"/>
+                  <rect x="500" y="170" width="84" height="54" rx="4" transform="rotate(-3 542 197)"/>
+                  <rect x="70" y="330" width="72" height="48" rx="4" transform="rotate(3 106 354)"/>
+                  <rect x="480" y="320" width="88" height="52" rx="4" transform="rotate(4 524 346)"/>
+                </g>
+                <!-- labels -->
+                <g font-family="Switzer, sans-serif" fill="#6d6355" font-size="14" letter-spacing="2.5">
+                  <text x="34" y="470" transform="rotate(-9 34 470)">VAN VELDEKEKADE</text>
+                  <text x="490" y="70">CENTRUM ↗</text>
+                  <text x="48" y="70">NS DEN BOSCH ↖</text>
+                </g>
+                <!-- pin: Barbi3r -->
+                <g transform="translate(320 358)">
+                  <circle r="34" fill="#9a7442" opacity=".16">
+                    <animate attributeName="r" values="26;40;26" dur="2.8s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values=".2;.05;.2" dur="2.8s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle r="25" fill="#17130d"/>
+                  <path d="M0 0h26v36H0V28h18v-6H4V14h14V8H0z" fill="#d9bd92" transform="translate(-9 -12.5) scale(.7)"/>
+                  <g transform="translate(0 -52)">
+                    <rect x="-62" y="-18" width="124" height="34" rx="17" fill="#17130d"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="Switzer, sans-serif" font-size="13" letter-spacing="3" fill="#f4f1ea">BARBI3R</text>
+                  </g>
+                </g>
+              </svg>
+              <div class="map-actions">
+                <a class="btn btn-ink btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Van%20Veldekekade%205%205216KS%20Den%20Bosch" target="_blank" rel="noopener">Route via Maps <span class="arr">→</span></a>
+                <a class="btn btn-ghost btn-sm" href="tel:+31630274050">Bel de zaak</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-ink on-dark cta-band">
+      <svg class="cta-giant3" viewBox="0 0 26 36" aria-hidden="true"><path d="M0 0h26v36H0V28h18v-6H4V14h14V8H0z"/></svg>
+      <div class="wrap">
+        <p class="label" data-rev>Tot in de zaak</p>
+        <h2 data-rev style="--d:80">Reserveer je <em>stoel</em>.</h2>
+        <p class="cta-sub" data-rev style="--d:140">Online geboekt is zeker. Kies je barber, je dienst en het tijdstip dat jou uitkomt.</p>
+        <a class="btn btn-ivory btn-xl" href="https://barbi3r.knipklok.nl/" target="_blank" rel="noopener" data-rev style="--d:200">Afspraak maken <span class="arr">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="index.html" aria-label="Barbi3r, home">
+            <span class="lg">BARBI3R</span>
+          </a>
+          <p>Barbershop aan de Van Veldekekade in Den Bosch. Scherpe looks, goede gesprekken en vakwerk waar je op kunt rekenen.</p>
+          <p class="foot-rating">★ <b>4.6</b> uit 252 beoordelingen</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <a href="over.html">Over Barbi3r</a>
+          <a href="cuts.html">Cuts</a>
+          <a href="prijzen.html">Prijzen</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Boeken</h4>
+          <a href="https://barbi3r.knipklok.nl/" target="_blank" rel="noopener">Online boeken</a>
+          <a href="tel:+31630274050">06 30 27 40 50</a>
+          <a href="https://wa.me/31630274050" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/barbi3r/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div>
+          <h4>Bezoek</h4>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Van%20Veldekekade%205%205216KS%20Den%20Bosch" target="_blank" rel="noopener">Van Veldekekade 5<br>5216 KS Den Bosch</a>
+          <p class="foot-muted">Elke dag van 13:30 tot 19:30</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="jaar">2026</span> Barbi3r · Den Bosch</span>
+        <span>Boekingen via Knipklok</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

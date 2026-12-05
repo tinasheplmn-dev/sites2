@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_bouw/
+Disallow: /_data/
+Disallow: /beheer
+
+Sitemap: https://www.amarque.nl/sitemap.xml

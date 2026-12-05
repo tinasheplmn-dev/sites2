@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Beau Reworked · stuur een berichtje via DM</title>
+  <meta name="description" content="Vraag naar een item, laat je eigen kledingstuk herwerken of stel een samenwerking voor. Alles gaat persoonlijk via Instagram DM — stel hier je bericht samen.">
+  <meta property="og:title" content="Contact — Beau Reworked">
+  <meta property="og:description" content="Stuur een berichtje via Instagram DM: items, custom requests en samenwerkingen.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/tanktop-wit-roze-hart-portret.jpg">
+  <meta name="theme-color" content="#f6efe4">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Homemade+Apple&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="kader">
+      <a class="wordmark" href="index.html" aria-label="Beau Reworked — home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="#f0cbd7"/>
+          <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="none" stroke="#9e4c68" stroke-width="3" stroke-dasharray="5.5 4.2" stroke-linecap="round"/>
+          <text x="32" y="35" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#9e4c68">b</text>
+        </svg>
+        <span class="wm-tekst"><span class="wm-beau">Beau</span><span class="wm-rew">Reworked</span></span>
+      </a>
+      <nav class="nav" aria-label="Hoofdmenu">
+        <button class="nav-sluit" aria-label="Menu sluiten">✕</button>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="over-beau.html">Over Beau</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="knop knop--roze" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Stuur een DM ↗</a>
+      </nav>
+      <button class="menu-knop" aria-expanded="false" aria-label="Menu openen">Menu</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="pagina-hero">
+      <div class="kader">
+        <p class="kicker reveal">Contact · alles via instagram dm</p>
+        <h1 class="reveal" style="--i:1">Stuur een <em class="stik">berichtje</em>.</h1>
+        <p class="lead reveal" style="--i:2">
+          Niet te formeel, wel persoonlijk — zo werkt het bij Beau. Stel hieronder je
+          bericht samen, kopieer het en plak het in de DM. Beau neemt zelf contact
+          met je op.
+        </p>
+      </div>
+    </section>
+
+    <section class="sectie sectie--strak">
+      <div class="kader contact-grid">
+
+        <form class="dm-vorm" onsubmit="return false">
+          <fieldset>
+            <legend>Waar gaat je berichtje over?</legend>
+            <div class="chip-rij">
+              <button type="button" class="filter-chip" data-onderwerp="item" aria-pressed="true">Een item uit het lookbook</button>
+              <button type="button" class="filter-chip" data-onderwerp="custom" aria-pressed="false">Mijn eigen kledingstuk laten reworken</button>
+              <button type="button" class="filter-chip" data-onderwerp="samenwerking" aria-pressed="false">Samenwerking</button>
+              <button type="button" class="filter-chip" data-onderwerp="anders" aria-pressed="false">Iets anders</button>
+            </div>
+          </fieldset>
+
+          <label for="dm-naam">
+            <span class="veldnaam">Je naam (mag ook zonder)</span>
+            <input type="text" id="dm-naam" name="naam" autocomplete="given-name" placeholder="Bijv. Sofie">
+          </label>
+
+          <label for="dm-wens">
+            <span class="veldnaam">Vertel iets meer (optioneel)</span>
+            <textarea id="dm-wens" name="wens" placeholder="Bijv. welk item je bedoelt (№ uit het lookbook), je maat, of wat je zou willen laten maken…"></textarea>
+          </label>
+        </form>
+
+        <aside class="dm-preview" aria-label="Voorbeeld van je DM">
+          <div class="dm-kop">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="#f0cbd7"/>
+              <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="none" stroke="#9e4c68" stroke-width="3" stroke-dasharray="5.5 4.2" stroke-linecap="round"/>
+              <text x="32" y="35" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#9e4c68">b</text>
+            </svg>
+            <div>
+              <strong>@beaureworked</strong>
+              <span>Instagram · direct message</span>
+            </div>
+          </div>
+          <div class="dm-bubbel" aria-live="polite">Hoi Beau! Ik zag een item in je lookbook dat ik heel graag zou willen. Is die nog beschikbaar?
+
+Groetjes!</div>
+          <div class="dm-acties">
+            <button type="button" class="knop knop--lijn" id="dm-kopieer">Kopieer bericht</button>
+            <a class="knop knop--roze" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Open Instagram DM ↗</a>
+          </div>
+          <p class="dm-tip" id="dm-status" aria-live="polite"></p>
+          <p class="dm-tip">Beau reageert persoonlijk op elk berichtje — soms duurt dat
+            heel even. Kwaliteit boven snelheid, ook in de DM&rsquo;s. ;)</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <section class="sectie sectie--creme2">
+      <div class="kader">
+        <div class="kop-rij">
+          <div>
+            <p class="kicker reveal">Goed om te weten</p>
+            <h2 class="reveal" style="--i:1">Veelgestelde <span class="stik">vragen</span></h2>
+          </div>
+        </div>
+        <div class="faq">
+          <details class="reveal">
+            <summary>Hoe koop ik een item?</summary>
+            <p>Alles gaat via Instagram DM. Stuur een berichtje over het item dat je mooi vindt
+              (het nummer uit het lookbook helpt!) en Beau neemt persoonlijk contact met je op
+              over beschikbaarheid, maat en de rest.</p>
+          </details>
+          <details class="reveal" style="--i:1">
+            <summary>Kan ik mijn eigen kledingstuk laten reworken?</summary>
+            <p>Ja! Dat is misschien wel het leukste wat er is: een jas of shirt dat je nooit meer
+              draagt, herwerkt tot je nieuwe favoriet. Stuur een foto van je item via DM en
+              denk samen met Beau na over de mogelijkheden.</p>
+          </details>
+          <details class="reveal" style="--i:2">
+            <summary>Wat kost een reworked item?</summary>
+            <p>Alles is op aanvraag en op maat — de prijs hangt af van het item en de bewerking.
+              Zo blijft elk stuk exclusief. Vraag vrijblijvend een prijs op via DM.</p>
+          </details>
+          <details class="reveal" style="--i:3">
+            <summary>Waarom is er geen webshop?</summary>
+            <p>Omdat elk stuk er maar één keer is en veel op maat wordt gemaakt. Een webshop past
+              daar niet bij; een persoonlijk berichtje wel. Zo weet je zeker dat jouw item écht
+              bij je past.</p>
+          </details>
+          <details class="reveal" style="--i:4">
+            <summary>Sta je open voor samenwerkingen?</summary>
+            <p>Zeker — leuke ideeën, merken en creators zijn altijd welkom. Stuur een DM met je
+              voorstel en je hoort snel van Beau.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <section class="sectie sectie--strak">
+      <div class="kader">
+        <div class="slot-cta reveal">
+          <p class="kicker" style="justify-content:center">@beaureworked</p>
+          <h2>Eén berichtje en het <em>begint</em>.</h2>
+          <p>Volg Beau voor nieuwe stukken en behind-the-scenes, of stuur meteen een DM.</p>
+          <div class="hero-cta">
+            <a class="knop knop--roze" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a class="knop knop--lijn" href="https://www.tiktok.com/discover/beau-reworked" target="_blank" rel="noopener">TikTok ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="kader">
+      <div class="footer-grid">
+        <div>
+          <a class="wordmark" href="index.html" aria-label="Beau Reworked — home">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="#f0cbd7"/>
+              <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="none" stroke="#9e4c68" stroke-width="3" stroke-dasharray="5.5 4.2" stroke-linecap="round"/>
+              <text x="32" y="35" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#9e4c68">b</text>
+            </svg>
+            <span class="wm-tekst"><span class="wm-beau">Beau</span><span class="wm-rew">Reworked</span></span>
+          </a>
+          <p>Upcycled fashion uit Nederland. Bestaande kleding, met de hand herwerkt
+            tot items die je nergens anders vindt. Van elk stuk bestaat er precies één.</p>
+        </div>
+        <div>
+          <div class="footer-kop">Ontdek</div>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="over-beau.html">Over Beau &amp; het proces</a></li>
+            <li><a href="contact.html">Contact &amp; custom requests</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-kop">Volg Beau</div>
+          <ul>
+            <li><a href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Instagram — @beaureworked ↗</a></li>
+            <li><a href="https://www.tiktok.com/discover/beau-reworked" target="_blank" rel="noopener">TikTok ↗</a></li>
+            <li><a href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Bestellen via DM ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-onder">
+        <span>© 2026 Beau Reworked — alle stukken uniek</span>
+        <span>Met de hand gemaakt, met liefde ♡</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

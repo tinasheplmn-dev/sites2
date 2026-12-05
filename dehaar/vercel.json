@@ -1,0 +1,26 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/de-baan/", "destination": "/de-baan", "permanent": true },
+    { "source": "/de-baan/baanboekje/", "destination": "/de-baan#baanboekje", "permanent": true },
+    { "source": "/de-baan/handicap-tabellen-dames/", "destination": "/de-baan#regels", "permanent": true },
+    { "source": "/de-baan/handicap-tabellen-heren/", "destination": "/de-baan#regels", "permanent": true },
+    { "source": "/baanreglement/", "destination": "/de-baan#regels", "permanent": true },
+    { "source": "/plaatselijke-regels-2/", "destination": "/de-baan#regels", "permanent": true },
+    { "source": "/gedragscode/", "destination": "/de-baan#regels", "permanent": true },
+    { "source": "/gasteninformatie/", "destination": "/greenfee", "permanent": true },
+    { "source": "/gasteninformatie/restaurant/", "destination": "/restaurant", "permanent": true },
+    { "source": "/gasteninformatie/contact-route/", "destination": "/contact", "permanent": true },
+    { "source": "/golfschool/", "destination": "/golfschool", "permanent": true },
+    { "source": "/golfschool/les-boeken/", "destination": "/golfschool", "permanent": true },
+    { "source": "/golfschool/de-golfprofessionals/", "destination": "/golfschool#pros", "permanent": true },
+    { "source": "/lid-worden/", "destination": "/lid-worden", "permanent": true },
+    { "source": "/informatie-voor-wandelaars/", "destination": "/wandelen", "permanent": true },
+    { "source": "/baanstatus/", "destination": "/de-baan", "permanent": true },
+    { "source": "/fotoimpressie/", "destination": "/de-baan#natuur", "permanent": true },
+    { "source": "/update-uitbreiding-baan/", "destination": "/de-baan", "permanent": true },
+    { "source": "/kalender/", "destination": "/", "permanent": true },
+    { "source": "/activiteit/:pad*", "destination": "/", "permanent": true }
+  ]
+}

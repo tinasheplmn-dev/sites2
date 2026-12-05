@@ -1,0 +1,2 @@
+/* gegenereerd door _bouw/bouw.mjs */
+window.VLOOT = {"duren":[1,1.5,2,2.5,3],"boten":[{"id":"dikke","naam":"D'n Dikke","max":12,"min":6,"pp":[75,100,125,150,175],"prijs":null},{"id":"dieske","naam":"D'n Dieske","max":20,"min":0,"pp":null,"prijs":[275,412.5,525,650,775]},{"id":"moerasdraak","naam":"D'n Moerasdraak","max":30,"min":0,"pp":null,"prijs":[425,637.5,825,1037.5,1225]}],"drank":[17.5,22.5,25,27.5,30]};

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_bouw/
+Sitemap: https://chrissyinteriors.nl/sitemap.xml

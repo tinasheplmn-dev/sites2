@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /beheer
+Disallow: /_data/
+Sitemap: https://www.gcdehaar.nl/sitemap.xml

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Evers">
+  <!-- Het e-blokjesmerk van Evers, opnieuw getekend als vector op basis van het bestaande logo -->
+  <path d="M8 3h48a5 5 0 0 1 5 5v53H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z" fill="none" stroke="#f0a000" stroke-width="3.2"/>
+  <g fill="#f0a000">
+    <rect x="19.6" y="12" width="5.4" height="4.2" rx=".9"/><rect x="26" y="12" width="5.4" height="4.2" rx=".9"/><rect x="32.4" y="12" width="5.4" height="4.2" rx=".9"/><rect x="38.8" y="12" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="17.2" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="17.2" width="5.4" height="4.2" rx=".9"/><rect x="26" y="17.2" width="5.4" height="4.2" rx=".9"/><rect x="32.4" y="17.2" width="5.4" height="4.2" rx=".9"/><rect x="38.8" y="17.2" width="5.4" height="4.2" rx=".9"/><rect x="45.2" y="17.2" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="22.4" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="22.4" width="5.4" height="4.2" rx=".9"/><rect x="38.8" y="22.4" width="5.4" height="4.2" rx=".9"/><rect x="45.2" y="22.4" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="27.6" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="27.6" width="5.4" height="4.2" rx=".9"/><rect x="38.8" y="27.6" width="5.4" height="4.2" rx=".9"/><rect x="45.2" y="27.6" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="32.8" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="32.8" width="5.4" height="4.2" rx=".9"/><rect x="26" y="32.8" width="5.4" height="4.2" rx=".9"/><rect x="32.4" y="32.8" width="5.4" height="4.2" rx=".9"/><rect x="38.8" y="32.8" width="5.4" height="4.2" rx=".9"/><rect x="45.2" y="32.8" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="38" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="38" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="43.2" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="43.2" width="5.4" height="4.2" rx=".9"/>
+    <rect x="13.2" y="48.4" width="5.4" height="4.2" rx=".9"/><rect x="19.6" y="48.4" width="5.4" height="4.2" rx=".9"/><rect x="26" y="48.4" width="5.4" height="4.2" rx=".9"/>
+    <rect x="19.6" y="53.6" width="5.4" height="4.2" rx=".9"/><rect x="26" y="53.6" width="5.4" height="4.2" rx=".9"/><rect x="32.4" y="53.6" width="5.4" height="4.2" rx=".9"/><rect x="38.8" y="53.6" width="5.4" height="4.2" rx=".9"/>
+  </g>
+</svg>

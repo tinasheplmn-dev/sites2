@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_bouw/
+Disallow: /_data/
+
+Sitemap: https://www.dmaxs.be/sitemap.xml

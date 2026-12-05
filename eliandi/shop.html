@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Alle parfums van Eliandi | Extrait de parfum uit Den Bosch</title>
+  <meta name="description" content="Alle geuren van Eliandi Parfum op een rij: zoek op naam, noot of sfeer, filter op wie je bent en bestel je extrait de parfum in 30, 50 of 100 ml. Handgemaakt in 's-Hertogenbosch.">
+  <meta property="og:title" content="Shop | Alle parfums van Eliandi">
+  <meta property="og:description" content="Honderden handgemaakte geuren. Zoek, filter en bestel je extrait de parfum.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eliandiparfum.com/shop">
+  <meta property="og:image" content="https://eliandiparfum.com/assets/parfumeur-ruikt-geurstrip-2.jpg">
+  <meta name="theme-color" content="#141414">
+  <link rel="canonical" href="https://eliandiparfum.com/shop">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="/sites2/eliandi/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites2/eliandi/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/taal.js"></script>
+  <script src="js/meet.js" defer></script>
+  <script src="js/actie.js" defer></script>
+</head>
+<body class="shoppage" data-page="shop">
+
+  <header class="qnav sh-nav">
+    <a class="qnav-brand" href="index.html">
+      <img class="qnav-mark" src="assets/logo-eliandi-96.webp" width="34" height="42" alt="Eliandi Parfum logo">
+      <span class="qnav-wordmark">Eliandi<br><em>Parfum</em></span>
+    </a>
+    <nav class="sh-nav-links" aria-label="Shop">
+      <a href="quiz.html">Geurwijzer</a>
+      <a href="experience.html">Experience</a>
+      <a href="index.html#bezoek">Winkel</a>
+    </nav>
+    <a class="qnav-exit" href="index.html">Terug naar de site</a>
+  </header>
+
+  <main class="sh-main" id="top">
+
+    <!-- ══════════ KOP ══════════ -->
+    <section class="sh-hero">
+      <div class="sh-hero-glow" aria-hidden="true"></div>
+      <div class="wrap sh-hero-inner">
+        <p class="kicker">De collectie</p>
+        <h1 class="sh-h1">Alle geuren<br><em>van Eliandi.</em></h1>
+        <p class="sh-lead">Elke geur hieronder is een extrait de parfum, in de winkel aan de Vughterstraat met de hand samengesteld. Zoek op een naam, een noot of een sfeer, of laat de filters het werk doen.</p>
+        <p class="sh-count" id="shCount" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ══════════ CATEGORIEËN ══════════ -->
+    <section class="sh-cats" aria-label="Kies een categorie">
+      <div class="wrap">
+        <div class="sh-cat-grid" id="shCats">
+          <a class="sh-cat sh-cat-dames sh-cat-foto" href="#resultaten" data-cat="g:dames" style="--foto:url(/sites2/eliandi/assets/quiz/mockup-fles-bloemig.webp)">
+            <span class="sh-cat-art" aria-hidden="true"></span>
+            <span class="sh-cat-body"><b>Dames</b><small data-count="dames"></small></span>
+          </a>
+          <a class="sh-cat sh-cat-heren sh-cat-foto" href="#resultaten" data-cat="g:heren" style="--foto:url(/sites2/eliandi/assets/shop/heren.webp)">
+            <span class="sh-cat-art" aria-hidden="true"></span>
+            <span class="sh-cat-body"><b>Heren</b><small data-count="heren"></small></span>
+          </a>
+          <a class="sh-cat sh-cat-unisex sh-cat-foto" href="#resultaten" data-cat="g:unisex" style="--foto:url(/sites2/eliandi/assets/quiz/gender-verras.webp)">
+            <span class="sh-cat-art" aria-hidden="true"></span>
+            <span class="sh-cat-body"><b>Unisex</b><small data-count="unisex"></small></span>
+          </a>
+          <a class="sh-cat sh-cat-foto" href="#discovery" data-set-open style="--foto:url(/sites2/eliandi/assets/discovery-front-800.webp)">
+            <span class="sh-cat-art" aria-hidden="true"></span>
+            <span class="sh-cat-body"><b>Discovery Set</b><small>Vijf samples van 10 ml. Kies ze zelf, of laat de geurwijzer kiezen</small></span>
+          </a>
+          <a class="sh-cat sh-cat-foto sh-cat-huis" href="#huisparfum" style="--foto:url(/sites2/eliandi/assets/huisparfum/dubai-by-night-480.webp)">
+            <span class="sh-cat-art" aria-hidden="true"></span>
+            <span class="sh-cat-body"><b>Huisparfum</b><small>Pure Malaki, 400 ml voor je interieur</small></span>
+          </a>
+          <a class="sh-cat sh-cat-foto" href="experience.html#cadeau" style="--foto:url(/sites2/eliandi/assets/angelo-werkt-800.webp)">
+            <span class="sh-cat-art" aria-hidden="true"></span>
+            <span class="sh-cat-body"><b>Cadeau</b><small>Een privé-Experience met Angelo, als bon</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DISCOVERY SET SAMENSTELLEN ══════════ -->
+    <section class="sh-set" id="shSet" hidden aria-label="Stel je Discovery Set samen">
+      <div class="wrap sh-set-inner">
+        <div class="sh-set-head">
+          <div>
+            <p class="kicker">Discovery Set &middot; &euro;54,95</p>
+            <h2 class="sh-h2">Vijf geuren, 10 ml elk. <em>Jij kiest.</em></h2>
+            <p>Zoek hieronder, of klik bij een geur in de lijst op <b>+ Discovery Set</b>. Liever advies? <a href="quiz.html">De geurwijzer</a> kiest vijf geuren op jouw profiel.</p>
+          </div>
+          <button type="button" class="sh-set-close" data-set-close aria-label="Sluiten">&times;</button>
+        </div>
+        <div class="sh-set-slots" aria-live="polite"></div>
+        <div class="sh-set-row">
+          <label class="sh-search sh-set-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input type="search" class="sh-set-query" placeholder="Zoek een geur voor je set…" autocomplete="off" aria-label="Zoek een geur voor je set"></label>
+          <p class="sh-set-count">0 van 5 gekozen</p>
+          <button type="button" class="btn btn-gold sh-set-add" disabled>Kies nog 5 geuren</button>
+        </div>
+        <div class="sh-set-results"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ ZOEKBALK ══════════ -->
+    <div class="sh-toolbar" id="shToolbar">
+      <div class="wrap sh-toolbar-inner">
+        <label class="sh-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input type="search" id="shQuery" placeholder="Zoek op naam, noot of sfeer: oud, vanille, zomer…" autocomplete="off" aria-label="Zoeken in de collectie">
+          <button type="button" class="sh-search-clear" id="shClear" aria-label="Zoekopdracht wissen" hidden>&times;</button>
+        </label>
+        <button type="button" class="sh-filter-toggle" id="shFilterToggle" aria-expanded="false" aria-controls="shFilters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          Filters <b id="shFilterCount" hidden></b>
+        </button>
+        <div class="sh-view" id="shView" role="group" aria-label="Weergave">
+          <button type="button" data-view="grid" class="is-on" aria-label="Raster"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+          <button type="button" data-view="list" aria-label="Lijst"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+        <label class="sh-sort">
+          <span>Sorteer</span>
+          <select id="shSort" aria-label="Sorteren">
+            <option value="aanbevolen">Aanbevolen</option>
+            <option value="naam">Naam A tot Z</option>
+            <option value="prijs-op">Prijs laag naar hoog</option>
+            <option value="prijs-af">Prijs hoog naar laag</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- ══════════ FILTERS + GRID ══════════ -->
+    <div class="wrap sh-layout" id="resultaten">
+      <aside class="sh-filters" id="shFilters" aria-label="Filters">
+        <div class="sh-filters-head">
+          <p class="sh-filters-title">Verfijnen</p>
+          <button type="button" class="sh-reset" id="shReset" hidden>Alles wissen</button>
+        </div>
+
+        <fieldset class="sh-group">
+          <legend>Voor wie</legend>
+          <div class="sh-chips" data-filter="g">
+            <button type="button" data-v="dames">Dames</button>
+            <button type="button" data-v="heren">Heren</button>
+            <button type="button" data-v="unisex">Unisex</button>
+          </div>
+        </fieldset>
+        <fieldset class="sh-group">
+          <legend>Collectie</legend>
+          <div class="sh-chips" data-filter="n">
+            <button type="button" data-v="nieuw">Nieuw binnen</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="sh-group">
+          <legend>Karakter</legend>
+          <p class="sh-group-hint">Afgeleid uit de noten en het verhaal van elke geur.</p>
+          <div class="sh-chips" data-filter="k">
+            <button type="button" data-v="warm">Warm</button>
+            <button type="button" data-v="fris">Fris</button>
+            <button type="button" data-v="zoet">Zoet</button>
+            <button type="button" data-v="intens">Intens</button>
+            <button type="button" data-v="zacht">Zacht</button>
+            <button type="button" data-v="avond">Voor de avond</button>
+            <button type="button" data-v="dag">Voor overdag</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="sh-group">
+          <legend>Geurfamilie</legend>
+          <div class="sh-chips" data-filter="f">
+            <button type="button" data-v="oud">Oud</button>
+            <button type="button" data-v="hout">Hout</button>
+            <button type="button" data-v="amber">Amber</button>
+            <button type="button" data-v="bloemig">Bloemig</button>
+            <button type="button" data-v="vanille">Vanille</button>
+            <button type="button" data-v="gourmand">Gourmand</button>
+            <button type="button" data-v="fris">Citrus &amp; fris</button>
+            <button type="button" data-v="kruidig">Kruidig</button>
+            <button type="button" data-v="fruitig">Fruitig</button>
+            <button type="button" data-v="musk">Musk</button>
+            <button type="button" data-v="poederig">Poederig</button>
+            <button type="button" data-v="leer">Leer &amp; rook</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="sh-group">
+          <legend>Vanafprijs</legend>
+          <div class="sh-chips sh-chips-one" data-filter="p">
+            <button type="button" data-v="20">tot €20</button>
+            <button type="button" data-v="25">tot €25</button>
+            <button type="button" data-v="35">tot €35</button>
+          </div>
+        </fieldset>
+
+        <div class="sh-filters-foot">
+          <p>Twijfel je? Doe de <a href="quiz.html">geurwijzer</a>: tien vragen, vijf geuren die bij jou passen.</p>
+        </div>
+      </aside>
+
+      <section class="sh-results" aria-live="polite">
+        <div class="sh-recent" id="shRecent" hidden></div>
+        <div class="sh-active" id="shActive" hidden></div>
+        <div class="sh-grid" id="shGrid"></div>
+        <div class="sh-empty" id="shEmpty" hidden>
+          <p class="sh-empty-title">Geen geur gevonden.</p>
+          <p>Probeer een ander woord, of haal een filter weg. Of laat Angelo er een voor je maken: in <a href="experience.html">The Eliandi Experience</a> krijg je een geur die nergens anders bestaat.</p>
+          <button type="button" class="btn btn-ghost" id="shEmptyReset">Alle filters wissen</button>
+        </div>
+        <div class="sh-more-wrap">
+          <button type="button" class="btn btn-ghost sh-more" id="shMore" hidden>Toon meer geuren</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ HUISPARFUM ══════════ -->
+    <section class="sh-huis" id="huisparfum" hidden aria-label="Huisparfum">
+      <div class="wrap">
+        <div class="sh-huis-head">
+          <p class="kicker">Huisparfum &middot; Pure Malaki</p>
+          <h2 class="sh-h2">Geur voor je hele huis. <em>400 ml.</em></h2>
+          <p>Warme Arabische huisgeuren van Pure Malaki in een royale sprayflacon. Eén maat, één prijs.</p>
+        </div>
+        <div class="sh-huis-grid" id="shHuis"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ COLLECTIES ══════════ -->
+    <nav class="sh-collecties wrap" aria-label="Collecties">
+      <h2 class="sh-h2">Kies een collectie</h2>
+      <p>
+        <a href="/sites2/eliandi/collectie/damesparfum">Damesparfum</a>
+        <a href="/sites2/eliandi/collectie/herenparfum">Herenparfum</a>
+        <a href="/sites2/eliandi/collectie/unisex-parfum">Unisex parfum</a>
+        <a href="/sites2/eliandi/collectie/arabische-parfum">Arabische parfum</a>
+        <a href="/sites2/eliandi/collectie/oud-parfum">Oud parfum</a>
+        <a href="/sites2/eliandi/collectie/amber-parfum">Amber parfum</a>
+        <a href="/sites2/eliandi/collectie/vanille-parfum">Vanille parfum</a>
+        <a href="/sites2/eliandi/collectie/zoete-parfum">Zoete parfum</a>
+        <a href="/sites2/eliandi/collectie/bloemige-parfum">Bloemige parfum</a>
+        <a href="/sites2/eliandi/collectie/frisse-parfum">Frisse parfum</a>
+        <a href="/sites2/eliandi/collectie/kruidige-parfum">Kruidige parfum</a>
+        <a href="/sites2/eliandi/collectie/houtachtige-parfum">Houtachtige parfum</a>
+        <a href="/sites2/eliandi/collectie/musk-parfum">Musk parfum</a>
+        <a href="/sites2/eliandi/collectie/fruitige-parfum">Fruitige parfum</a>
+        <a href="/sites2/eliandi/collectie/leer-en-rook-parfum">Leer en rook</a>
+      </p>
+    </nav>
+
+    <!-- ══════════ ONDERAAN ══════════ -->
+    <section class="sh-foot">
+      <div class="wrap sh-foot-grid">
+        <div>
+          <p class="kicker">Liever eerst ruiken?</p>
+          <h2 class="sh-h2">Kom langs aan de Vughterstraat.</h2>
+          <p>Online kun je niet ruiken. In de winkel wel, en Angelo zet er graag een paar voor je klaar. Vughterstraat 70, 's-Hertogenbosch.</p>
+          <a class="btn btn-gold" href="index.html#bezoek">Kom langs in de winkel</a>
+        </div>
+        <div>
+          <p class="kicker">Of iets dat nog niet bestaat</p>
+          <h2 class="sh-h2">Jouw eigen extrait, met Angelo.</h2>
+          <p>Dertig minuten privé aan de geurtafel. Je loopt naar buiten met 50 ml die er voor niemand anders is.</p>
+          <a class="btn btn-ghost" href="experience.html">Ontdek The Eliandi Experience</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sh-cmpbar" id="shCmpBar" hidden>
+    <p class="sh-cmpbar-text"></p>
+    <button type="button" class="btn btn-gold" data-cmp-open disabled>Vergelijk</button>
+    <button type="button" class="sh-cmpbar-clear" data-cmp-clear>Wis</button>
+  </div>
+  <div class="sh-cmp-overlay" id="shCmpOverlay" hidden role="dialog" aria-label="Geuren vergelijken">
+    <div class="sh-cmp-panel">
+      <div class="sh-cmp-head"><p class="kicker">Naast elkaar</p><button type="button" class="sh-set-close" data-cmp-close aria-label="Sluiten">&times;</button></div>
+      <div class="sh-cmp-table"></div>
+    </div>
+  </div>
+
+  <footer class="sh-footer">
+    <p>Eliandi Parfum &middot; Vughterstraat 70, 5211 GK 's-Hertogenbosch &middot; <a href="tel:+31687080256">06 870 802 56</a> &middot; <a href="mailto:info@eliandiparfum.com">info@eliandiparfum.com</a></p>
+    <p class="sh-footer-sub">Verzending binnen Nederland en België, of ophalen in de winkel. Betalen met iDEAL, kaart en meer. · <a href="privacy.html">Privacy</a></p>
+  </footer>
+
+  <a class="wa-widget" href="https://wa.me/31687080256?text=Hoi%20Angelo%2C%20ik%20heb%20een%20vraag%20over%20een%20parfum" target="_blank" rel="noopener" aria-label="Stuur Angelo een WhatsApp-bericht">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3.5 29l7-1.8a12.9 12.9 0 0 0 5.5 1.2c7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.1 1.1-4-.2-.4a10.1 10.1 0 0 1-1.6-5.4C5.6 9.9 10.3 5.3 16 5.3s10.4 4.6 10.4 10.2S21.7 25.8 16 25.8zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8 1 3.8.8.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="sh-glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+      </linearGradient>
+      <linearGradient id="sh-cap" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#E9C767"/>
+        <stop offset=".55" stop-color="#B8860B"/>
+        <stop offset="1" stop-color="#CD7F32"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <script src="js/catalog-lite.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/zonder-server.js" defer></script>
+</body>
+</html>

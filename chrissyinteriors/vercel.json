@@ -1,0 +1,41 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/keuzemenu-services",
+      "destination": "/trajecten",
+      "permanent": true
+    },
+    {
+      "source": "/project-oss-ii",
+      "destination": "/project-oss-nieuwbouw",
+      "permanent": true
+    },
+    {
+      "source": "/homepage",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/2023/12/13/make-over-familiehuis-soest",
+      "destination": "/make-over-familiehuis-soest",
+      "permanent": true
+    },
+    {
+      "source": "/2023/12/12/zo-creeer-je-een-rustgevend-interieur",
+      "destination": "/rustgevend-interieur",
+      "permanent": true
+    },
+    {
+      "source": "/2023/04/03/hello-world",
+      "destination": "/praktisch-indelen",
+      "permanent": true
+    },
+    {
+      "source": "/project-x",
+      "destination": "/portfolio",
+      "permanent": true
+    }
+  ]
+}

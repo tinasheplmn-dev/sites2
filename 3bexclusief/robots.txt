@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /beheer
+Disallow: /_data/
+
+Sitemap: https://3bexclusief.nl/sitemap.xml

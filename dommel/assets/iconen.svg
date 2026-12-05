@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Eigen set voor Golfclub De Dommel: lijn 1.6, ronde einden, iets zwaardere accenten.
+       Gebaseerd op Lucide-vormen (MIT), aangepast en aangevuld met golf- en landgoedtekens. -->
+  <defs>
+    <style>.l{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.v{fill:currentColor}</style>
+  </defs>
+  <!-- vlag op de green: stok, wapperende vlag, hole -->
+  <symbol id="i-vlag" viewBox="0 0 24 24"><path class="l" d="M7 21V3.5"/><path class="v" d="M7.6 3.4c2.6-.9 4.3 1.4 7 .5l2.8-.9v7.2l-2.8.9c-2.7.9-4.4-1.4-7-.5z"/><ellipse class="l" cx="8" cy="21" rx="4.6" ry="1.1"/></symbol>
+  <!-- kalender met golfbal op de dag -->
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect class="l" x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path class="l" d="M3.5 9.5h17M8 3v4M16 3v4"/><circle class="l" cx="12" cy="15" r="2.6"/><circle class="v" cx="11.3" cy="14.4" r=".45"/><circle class="v" cx="12.7" cy="14.4" r=".45"/><circle class="v" cx="12" cy="15.7" r=".45"/></symbol>
+  <!-- open haard met schouw en vlam -->
+  <symbol id="i-haard" viewBox="0 0 24 24"><path class="l" d="M2.5 5.5h19M4 5.5V20.5M20 5.5V20.5M2.5 20.5h19"/><path class="l" d="M7.5 20.5v-7a4.5 4.5 0 0 1 9 0v7"/><path class="v" d="M12 19.2c-1.6 0-2.4-1-2.4-2.2 0-1.5 1.5-2.2 1.7-3.8.9.7 1.4 1.5 1.3 2.4.5-.3.8-.8.9-1.3.6.6.9 1.4.9 2.3 0 1.4-1 2.6-2.4 2.6z"/></symbol>
+  <!-- den: het bos van het landgoed -->
+  <symbol id="i-den" viewBox="0 0 24 24"><path class="l" d="M12 2.5 6.5 10h3L5 15.5h4L4.5 20.5h15L15 15.5h4L14.5 10h3z"/><path class="l" d="M12 20.5v2"/></symbol>
+  <!-- heidetakje -->
+  <symbol id="i-heide" viewBox="0 0 24 24"><path class="l" d="M12 22V9M12 15c-2.5-.5-4.5-2.4-5-5M12 12c2.3-.4 4-2.2 4.4-4.5"/><circle class="v" cx="12" cy="7" r="1.4"/><circle class="v" cx="9.6" cy="8.6" r="1.1"/><circle class="v" cx="14.6" cy="6.3" r="1.1"/><circle class="v" cx="6.6" cy="9.6" r="1"/><circle class="v" cx="16.5" cy="7.8" r="1"/><circle class="v" cx="11.2" cy="4.6" r="1"/></symbol>
+  <!-- golfbal op tee -->
+  <symbol id="i-bal" viewBox="0 0 24 24"><circle class="l" cx="12" cy="9" r="6"/><circle class="v" cx="10" cy="7.5" r=".7"/><circle class="v" cx="13.2" cy="7" r=".7"/><circle class="v" cx="11.6" cy="10" r=".7"/><circle class="v" cx="14.4" cy="10.2" r=".7"/><circle class="v" cx="9" cy="10.6" r=".7"/><path class="l" d="M9 15.6h6l-2 1.6v4.3h-2v-4.3z"/></symbol>
+  <!-- twee spelers -->
+  <symbol id="i-spelers" viewBox="0 0 24 24"><circle class="l" cx="9" cy="7" r="3.2"/><path class="l" d="M2.8 20.5c.4-3.6 3-6 6.2-6s5.8 2.4 6.2 6"/><circle class="l" cx="16.8" cy="8" r="2.6"/><path class="l" d="M16.2 13.3c2.9-.3 4.9 2 5.2 5.2"/></symbol>
+  <!-- ochtendzon boven de horizon -->
+  <symbol id="i-dagdeel" viewBox="0 0 24 24"><path class="l" d="M3 17.5h18M6.5 17.5a5.5 5.5 0 0 1 11 0M12 6V3.5M5.2 9.2 3.6 7.6M18.8 9.2l1.6-1.6M6 21h12"/></symbol>
+  <!-- telefoon -->
+  <symbol id="i-tel" viewBox="0 0 24 24"><path class="l" d="M6.6 3.5h2.8l1.4 4.2-2 1.3a12 12 0 0 0 6.2 6.2l1.3-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <!-- envelop -->
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect class="l" x="3" y="5.5" width="18" height="13" rx="1.5"/><path class="l" d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <!-- locatie -->
+  <symbol id="i-pin" viewBox="0 0 24 24"><path class="l" d="M12 21.5s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="l" cx="12" cy="10.3" r="2.3"/></symbol>
+  <!-- klok -->
+  <symbol id="i-klok" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="8.5"/><path class="l" d="M12 7.5V12l3 2"/></symbol>
+  <!-- pijlen -->
+  <symbol id="i-pijl" viewBox="0 0 24 24"><path class="l" d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-pijl-links" viewBox="0 0 24 24"><path class="l" d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-pijl-schuin" viewBox="0 0 24 24"><path class="l" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-omlaag" viewBox="0 0 24 24"><path class="l" d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
+  <!-- menu en sluiten -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><path class="l" d="M3.5 7h17M3.5 12h17M3.5 17h11"/></symbol>
+  <symbol id="i-sluit" viewBox="0 0 24 24"><path class="l" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path class="l" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path class="l" d="M5 12h14"/></symbol>
+  <!-- ster, vol -->
+  <symbol id="i-ster" viewBox="0 0 24 24"><path class="v" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <!-- download -->
+  <symbol id="i-download" viewBox="0 0 24 24"><path class="l" d="M12 3.5v12M7 11l5 5 5-5M4 20.5h16"/></symbol>
+  <!-- sleutel: ledenlogin -->
+  <symbol id="i-sleutel" viewBox="0 0 24 24"><circle class="l" cx="8" cy="15" r="4.5"/><path class="l" d="m11.2 11.8 8.3-8.3M16 7l2.5 2.5M18 5l2 2"/></symbol>
+  <!-- bord met mes en vork -->
+  <symbol id="i-bord" viewBox="0 0 24 24"><circle class="l" cx="12" cy="13" r="6"/><circle class="l" cx="12" cy="13" r="3.2"/><path class="l" d="M3 3.5v5.2a1.6 1.6 0 0 0 3.2 0V3.5M4.6 3.5v17M20.5 20.5v-17c-1.8.6-2.6 2.6-2.6 5.6 0 2 .9 3 2.6 3"/></symbol>
+  <!-- glas -->
+  <symbol id="i-glas" viewBox="0 0 24 24"><path class="l" d="M7 3.5h10l-.8 6.7a4.2 4.2 0 0 1-8.4 0zM12 14.5v6M8.5 20.5h7M7.4 7.5h9.2"/></symbol>
+  <!-- route: kronkelend pad met vlag -->
+  <symbol id="i-route" viewBox="0 0 24 24"><circle class="l" cx="5.5" cy="18.5" r="2"/><path class="l" d="M7.5 18.5h7a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h3"/><path class="l" d="M17 2.5v7"/><path class="v" d="M17.4 2.5h3.6l-1.2 1.6 1.2 1.6h-3.6z"/></symbol>
+  <!-- schild: lidmaatschap -->
+  <symbol id="i-schild" viewBox="0 0 24 24"><path class="l" d="M4.5 3.5h15v8.2a7.5 7.5 0 0 1-15 0z"/><path class="l" d="m4.8 12.8 14.4-6.6M5.2 15.4l14-6.4"/></symbol>
+  <!-- stok en bal: les -->
+  <symbol id="i-club" viewBox="0 0 24 24"><path class="l" d="M15 2.5 8.2 17.8"/><path class="l" d="M8.2 17.8c-.6 1.4-2 2.2-3.6 1.8l-.6-.2.9-2.2 3.3.6"/><circle class="l" cx="17" cy="19" r="2.4"/></symbol>
+  <!-- video: analyse -->
+  <symbol id="i-video" viewBox="0 0 24 24"><rect class="l" x="2.5" y="6" width="13.5" height="12" rx="1.5"/><path class="l" d="m16 10.5 5.5-3v9l-5.5-3"/></symbol>
+  <!-- aanhalingsteken -->
+  <symbol id="i-quote" viewBox="0 0 24 24"><path class="v" d="M4 18.5v-5.2C4 9 6.2 6.2 10 5.3l.7 1.8c-2.3.9-3.4 2.4-3.5 4.4H10v7zm9.5 0v-5.2c0-4.3 2.2-7.1 6-8l.7 1.8c-2.3.9-3.4 2.4-3.5 4.4h2.8v7z"/></symbol>
+  <!-- whatsapp -->
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path class="l" d="M4 20.3 5.2 16A8.5 8.5 0 1 1 8.4 19z"/><path class="v" d="M9.3 7.6c.2 0 .4 0 .6.4l.8 1.8c.1.2 0 .4-.1.6l-.6.7c-.1.1-.2.3 0 .5.6 1.1 1.6 2 2.8 2.6.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .6-.3 1.6-1.7 1.9-1 .2-2.3 0-4.4-1.4a9 9 0 0 1-2.6-3.1c-.7-1.4-.4-2.6.2-3.3.4-.5.8-.7 1.1-.7z"/></symbol>
+  <!-- weegschaal/afspraak: regels -->
+  <symbol id="i-boek" viewBox="0 0 24 24"><path class="l" d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15.5H5.5A1.5 1.5 0 0 0 4 20V4.5zM4 20a1.5 1.5 0 0 0 1.5 1.5H19"/><path class="l" d="M8.5 7.5h6M8.5 11h4"/></symbol>
+  <!-- range: matjes en ballen -->
+  <symbol id="i-range" viewBox="0 0 24 24"><path class="l" d="M2.5 20.5h19M5 20.5 8 4.5M19 20.5 16 4.5"/><circle class="v" cx="12" cy="8" r="1.1"/><circle class="v" cx="10.5" cy="12" r="1.1"/><circle class="v" cx="13.5" cy="12" r="1.1"/><circle class="v" cx="12" cy="16" r="1.1"/></symbol>
+  <!-- trofee: competitie -->
+  <symbol id="i-beker" viewBox="0 0 24 24"><path class="l" d="M7 3.5h10v5a5 5 0 0 1-10 0zM7 5.5H4a3 3 0 0 0 3 3.5M17 5.5h3a3 3 0 0 1-3 3.5M12 13.5v4M8 20.5h8M9.5 17.5h5"/></symbol>
+  <!-- hart in hand: vertrouwenspersoon -->
+  <symbol id="i-hart" viewBox="0 0 24 24"><path class="l" d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6z"/></symbol>
+  <!-- maaier: greenkeepers -->
+  <symbol id="i-gras" viewBox="0 0 24 24"><path class="l" d="M3 20.5h18M5.5 20.5c0-3 1-5.5 1-8M9.5 20.5c0-4 .5-7 2.5-10M14 20.5c0-3.5.8-6 2.8-8.5M18.5 20.5c0-2.4.4-4.2 1.4-5.8"/></symbol>
+</svg>

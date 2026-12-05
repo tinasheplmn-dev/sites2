@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beheer | Eliandi Parfum</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="/sites2/eliandi/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites2/eliandi/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/beheer.css">
+  <link rel="manifest" href="beheer.webmanifest">
+  <meta name="theme-color" content="#14130f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Eliandi Beheer">
+  <link rel="apple-touch-icon" href="assets/beheer-icoon-180.png">
+</head>
+<body>
+
+  <!-- ══════════ INLOGGEN ══════════ -->
+  <main class="bh-login" id="login">
+    <form class="bh-login-card" id="loginForm">
+      <img src="assets/logo-eliandi-320.webp" alt="" class="bh-login-logo">
+      <h1>Beheer</h1>
+      <p>Eliandi Parfum</p>
+      <input type="password" id="loginPw" placeholder="Wachtwoord" autocomplete="current-password" required>
+      <label class="bh-login-code" id="loginCodeBox" hidden>
+        <span>Code uit je authenticator-app</span>
+        <input type="text" id="loginCode" inputmode="numeric" autocomplete="one-time-code" placeholder="123 456" maxlength="11">
+        <small>Telefoon kwijt? Vul een van je herstelcodes in.</small>
+      </label>
+      <button type="submit" class="bh-btn bh-gold">Inloggen</button>
+      <p class="bh-err" id="loginErr"></p>
+    </form>
+  </main>
+
+  <!-- ══════════ DASHBOARD ══════════ -->
+  <div class="bh-app" id="app" hidden>
+    <aside class="bh-side">
+      <a class="bh-brand" href="index.html" target="_blank" rel="noopener">
+        <img src="assets/logo-eliandi-320.webp" alt=""><span>Eliandi<br><em>Beheer</em></span>
+      </a>
+      <nav class="bh-nav" id="nav">
+        <button data-tab="vandaag" class="is-on">Vandaag</button>
+        <button data-tab="bestellingen">Bestellingen <b class="bh-badge" id="badgeOrders" hidden></b></button>
+        <button data-tab="boekingen">Boekingen</button>
+        <button data-tab="klanten">Klanten</button>
+        <button data-tab="geurwijzer">Geurwijzer <b class="bh-badge" id="badgeGw" hidden></b></button>
+        <button data-tab="inzichten">Inzichten</button>
+        <button data-tab="producten">Producten</button>
+        <button data-tab="kortingen">Kortingen</button>
+        <button data-tab="site">Site bewerken</button>
+        <button data-tab="instellingen">Agenda &amp; prijzen</button>
+        <button data-tab="bedrijf">Bedrijf &amp; facturen</button>
+        <button data-tab="account">Account &amp; beveiliging</button>
+      </nav>
+      <button class="bh-logout" id="logout">Uitloggen</button>
+    </aside>
+
+    <main class="bh-main">
+      <div class="bh-warn" id="warnStore" hidden>
+        <b>Let op:</b> de opslag is nog niet gekoppeld. Boekingen en wijzigingen verdwijnen bij een herstart.
+        Koppel Upstash Redis in Vercel (zie README) voordat de site live gaat.
+      </div>
+      <div class="bh-warn bh-warn-info" id="warnKoppeling" hidden></div>
+
+      <!-- Boekingen -->
+      <!-- Vandaag -->
+      <section class="bh-tab" data-tab="vandaag">
+        <header class="bh-head"><div><p class="bh-groet" id="vdGroet">Goedemorgen</p><h2 id="vdDatum">Vandaag</h2></div></header>
+        <div class="bh-kpis" id="vdKpis"></div>
+        <div class="bh-vandaag">
+          <div class="bh-paneel"><h3>Te doen <button class="bh-link-btn" data-ga="bestellingen">Alle bestellingen</button></h3><div id="vdTodo"></div></div>
+          <div class="bh-paneel"><h3>Experience vandaag en morgen <button class="bh-link-btn" data-ga="boekingen">Agenda</button></h3><div id="vdBoek"></div></div>
+          <div class="bh-paneel"><h3>Voorraad bijna op <button class="bh-link-btn" data-ga="producten">Producten</button></h3><div id="vdVoorraad"></div></div>
+          <div class="bh-paneel"><h3>Opvolgen</h3><div id="vdOpvolgen"></div></div>
+        </div>
+      </section>
+
+      <!-- Inzichten -->
+      <section class="bh-tab" data-tab="inzichten" hidden>
+        <header class="bh-head"><h2>Inzichten</h2>
+          <div class="bh-filter" id="inPeriode"><button data-d="7">7 dagen</button><button class="is-on" data-d="30">30 dagen</button><button data-d="90">90 dagen</button><button data-d="365">Jaar</button></div>
+        </header>
+        <p class="bh-hint" id="inUitleg">Bezoeken worden zonder cookies geteld: één bezoek per browservenster, geen persoonsgegevens.</p>
+        <div class="bh-kpis" id="inKpis"></div>
+        <div class="bh-charts">
+          <figure class="bh-chart bh-wide-chart"><figcaption>Omzet per dag <small>winkel en Experience, inclusief btw</small></figcaption><div class="bh-bars" id="inOmzet"></div></figure>
+          <figure class="bh-chart bh-wide-chart"><figcaption>Bezoeken per dag</figcaption><div class="bh-bars" id="inBezoek"></div></figure>
+          <figure class="bh-chart"><figcaption>Van bezoek tot betaling <small>hoeveel mensen elke stap halen</small></figcaption><div id="inTrechter"></div></figure>
+          <figure class="bh-chart"><figcaption>Wat er verkocht wordt <small>stuks per soort</small></figcaption><div id="inSoort"></div></figure>
+          <figure class="bh-chart"><figcaption>Bestsellers</figcaption><div id="inBest"></div></figure>
+          <figure class="bh-chart"><figcaption>Meest bekeken geuren</figcaption><div id="inBekeken"></div></figure>
+          <figure class="bh-chart"><figcaption>Waar klanten op zoeken</figcaption><div id="inZoek"></div></figure>
+          <figure class="bh-chart"><figcaption>Gezocht, niets gevonden <small>misschien iets om aan te bieden of als zoekterm toe te voegen</small></figcaption><div id="inLeeg"></div></figure>
+          <figure class="bh-chart"><figcaption>Kortingscodes</figcaption><div id="inKorting"></div></figure>
+        </div>
+      </section>
+
+      <!-- Account en beveiliging -->
+      <section class="bh-tab" data-tab="account" hidden>
+        <header class="bh-head"><h2>Account &amp; beveiliging</h2></header>
+        <div class="bh-account">
+          <div class="bh-paneel">
+            <h3>Tweestapsverificatie</h3>
+            <div id="acTweestap"></div>
+          </div>
+          <div class="bh-paneel">
+            <h3>Wachtwoord wijzigen</h3>
+            <form class="bh-form" id="acWachtwoord">
+              <label>Huidig wachtwoord<input type="password" name="huidig" autocomplete="current-password" required></label>
+              <label>Nieuw wachtwoord <small>minstens 12 tekens; een zin werkt goed</small><input type="password" name="nieuw" autocomplete="new-password" minlength="12" required></label>
+              <label>Nieuw wachtwoord nog een keer<input type="password" name="nogmaals" autocomplete="new-password" minlength="12" required></label>
+              <button class="bh-btn bh-gold" type="submit">Wachtwoord wijzigen</button>
+              <p class="bh-hint">Na het wijzigen ben je op alle andere apparaten uitgelogd.</p>
+            </form>
+          </div>
+          <div class="bh-paneel">
+            <h3>Sessies en back-up</h3>
+            <p class="bh-hint">Telefoon of laptop kwijt, of ingelogd op een computer die niet van jou is? Log overal uit; alleen dit apparaat blijft ingelogd.</p>
+            <button class="bh-btn" id="acOveral">Overal uitloggen</button>
+            <p class="bh-hint" style="margin-top:22px">Elke nacht wordt er automatisch een back-up gemaakt (14 dagen bewaard). Hier download je er nu een.</p>
+            <button class="bh-btn" data-dl="backup">Back-up downloaden</button>
+          </div>
+          <div class="bh-paneel bh-wide-paneel">
+            <h3>Logboek <small>de laatste handelingen in het dashboard</small></h3>
+            <div id="acLog"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bh-tab" data-tab="boekingen" hidden>
+        <header class="bh-head">
+          <h2>Boekingen</h2>
+          <div class="bh-stats" id="bkStats"></div>
+        </header>
+        <div class="bh-filter">
+          <button class="is-on" data-f="komend">Komend</button>
+          <button data-f="alles">Alles</button>
+        </div>
+        <div class="bh-list" id="bkList"></div>
+
+        <h3 class="bh-sub">Agenda</h3>
+        <p class="bh-hint">Klik op een vrij moment om het dicht te zetten (of weer te openen). Geboekte momenten staan in goud.</p>
+        <div class="bh-agenda" id="agenda"></div>
+
+        <h3 class="bh-sub">Zelf inplannen</h3>
+        <p class="bh-hint">Voor een afspraak via telefoon of in de winkel. Er wordt niets afgerekend.</p>
+        <form class="bh-form bh-grid" id="addForm">
+          <label>Personen<select name="people" id="addPeople"><option value="1">1 persoon</option><option value="2">2 personen</option><option value="3">3 personen</option><option value="4">4 personen</option><option value="5">5 personen</option><option value="6">6 personen</option></select></label>
+          <label>Moment<select name="slot" id="addSlot"></select></label>
+          <label>Of een eigen dag <small>(ook buiten de vaste tijden)</small><input type="date" name="eigenDatum"></label>
+          <label>Eigen tijd<input type="time" name="eigenTijd" step="1800"></label>
+          <label>Naam<input name="name" required></label>
+          <label>Telefoon<input name="phone"></label>
+          <label>E-mail<input name="email" type="email"></label>
+          <label class="bh-wide">Notitie<input name="note"></label>
+          <button class="bh-btn bh-gold" type="submit">Inplannen</button>
+        </form>
+      </section>
+
+      <!-- Bestellingen -->
+      <section class="bh-tab" data-tab="bestellingen" hidden>
+        <header class="bh-head"><h2>Bestellingen</h2><div class="bh-stats" id="orStats"></div></header>
+        <div class="bh-toolbar">
+          <div class="bh-filter" id="orFilter"><button class="is-on" data-f="open">Te doen</button><button data-f="alle">Alles</button></div>
+          <input class="bh-search" id="orZoek" type="search" placeholder="Zoek op naam, e-mail, nummer of geur…">
+          <select class="bh-select" id="orStatus"><option value="">Alle statussen</option></select>
+          <select class="bh-select" id="orPeriode"><option value="">Altijd</option><option value="7">Laatste 7 dagen</option><option value="30">Laatste 30 dagen</option><option value="90">Laatste 90 dagen</option></select>
+          <button class="bh-btn bh-sm" data-dl="export-bestellingen">Excel</button>
+        </div>
+        <div class="bh-toolbar bh-admin-maand">
+          <label class="bh-hint">Administratie van <input class="bh-select" id="orMaand" type="month"></label>
+          <button class="bh-btn bh-sm" id="orMaandKnop" data-dl="administratie">Facturen en creditnota's (Excel)</button>
+        </div>
+        <p class="bh-hint">Op de eerste van elke maand krijg je deze administratie van de vorige maand ook per mail, met elke factuur en creditnota als PDF. Bewaar die mails zeven jaar. Heb je iets terugbetaald in Mollie? Klik dan bij de bestelling op <b>Creditnota</b>.</p>
+        <p class="bh-hint">Zet de status om zodra je iets doet. Bij <b>verzonden</b>, <b>klaar om op te halen</b> en <b>geannuleerd</b> krijgt de klant automatisch een mail.</p>
+        <div class="bh-list" id="orList"></div>
+        <h3 class="bh-sub">Cadeaubonnen</h3>
+        <div class="bh-list" id="vcList"></div>
+      </section>
+
+      <!-- Klanten -->
+      <section class="bh-tab" data-tab="klanten" hidden>
+        <header class="bh-head"><h2>Klanten</h2><div class="bh-stats" id="klStats"></div></header>
+        <p class="bh-hint">Iedereen die ooit betaald heeft of een Experience boekte, met wat ze samen besteed hebben. Geen aparte administratie: dit komt uit de bestellingen, plus de klanten uit je oude webshop.</p>
+        <div class="bh-toolbar">
+          <input class="bh-search" id="klSearch" placeholder="Zoek op naam of e-mail…">
+          <button class="bh-btn bh-sm" data-dl="export-klanten">Excel</button>
+          <button class="bh-btn bh-sm" id="klImportKnop" type="button">Klanten oude webshop importeren</button>
+          <input type="file" id="klImportBestand" accept=".csv,text/csv" hidden>
+        </div>
+        <p class="bh-hint" id="klImportInfo" hidden></p>
+        <p class="bh-hint">Klik op een klant voor alle aankopen en een <b>privénotitie</b> die alleen jij ziet.</p>
+        <div class="bh-list" id="klList"></div>
+        <h3 class="bh-sub">Wachtlijst Experience</h3>
+        <p class="bh-hint">Mensen die geen plek vonden voor hun gezelschap en gebeld willen worden zodra er ruimte is.</p>
+        <div class="bh-list" id="wlList"></div>
+      </section>
+
+      <!-- Geurwijzer -->
+      <section class="bh-tab" data-tab="geurwijzer" hidden>
+        <header class="bh-head"><h2>Geurwijzer</h2><div class="bh-stats" id="gwStats"></div></header>
+        <p class="bh-hint">Iedereen die de geurwijzer afmaakte en zijn naam en e-mail achterliet: de vijf geuren die eruit kwamen, het geurprofiel en alle antwoorden. Handig om iemand te bellen, een proefje klaar te zetten of te zien wat bezoekers zoeken.</p>
+        <div class="bh-toolbar">
+          <input class="bh-search" id="gwZoek" type="search" placeholder="Zoek op naam, e-mail of geur…">
+          <button class="bh-btn bh-sm" data-dl="export-geurwijzer">Excel</button>
+        </div>
+        <p class="bh-hint">Iedereen hier gaf toestemming om zijn geurprofiel en af en toe nieuws van je te ontvangen. Vraagt iemand om gewist te worden, klik dan op <b>Wissen</b>.</p>
+        <div class="bh-list" id="gwList"></div>
+      </section>
+
+      <!-- Kortingen -->
+      <section class="bh-tab" data-tab="kortingen" hidden>
+        <header class="bh-head"><h2>Kortingscodes</h2></header>
+        <p class="bh-hint">Een code die klanten bij het afrekenen invullen. Bijvoorbeeld 10% voor winkelklanten die online bijbestellen, of €5 bij een actie.</p>
+        <form class="bh-form bh-grid" id="kortForm">
+          <label>Code<input name="code" placeholder="WELKOM10" autocapitalize="characters" required></label>
+          <label>Soort<select name="soort"><option value="pct">Percentage</option><option value="bedrag">Vast bedrag (€)</option></select></label>
+          <label>Korting<input name="waarde" inputmode="decimal" placeholder="10" required></label>
+          <label>Geldig vanaf bedrag (€, optioneel)<input name="min" inputmode="decimal" placeholder="50"></label>
+          <label>Geldig tot (optioneel)<input name="tot" type="date"></label>
+          <label>Maximaal aantal keer (optioneel)<input name="max" inputmode="numeric" placeholder="100"></label>
+          <div class="bh-wide bh-actions"><button class="bh-btn bh-gold" type="submit">Code opslaan</button></div>
+        </form>
+        <div class="bh-list" id="kortList"></div>
+        <h3 class="bh-sub">Flacontegoed</h3>
+        <p class="bh-hint">Wie een Discovery Set of een doos van De Geurreis koopt, krijgt automatisch een persoonlijke code van €10 per doos in de bevestigingsmail, 30 dagen geldig op een flacon van 30, 50 of 100 ml. Online vult de klant de code zelf in. Komt iemand ermee in de winkel? Zoek de code of naam op, reken €10 minder en klik op <b>Ingewisseld in de winkel</b>, dan kan hij niet nog eens gebruikt worden.</p>
+        <div class="bh-toolbar"><input class="bh-search" id="tgZoek" type="search" placeholder="Zoek op code, naam of e-mail…"></div>
+        <div class="bh-list" id="tgList"></div>
+      </section>
+
+      <!-- Producten -->
+      <section class="bh-tab" data-tab="producten" hidden>
+        <header class="bh-head"><h2>Producten</h2></header>
+        <h3 class="bh-sub">Nieuw parfum toevoegen</h3>
+        <p class="bh-hint">De geurwijzer leest de noten en de omschrijving en kan het parfum direct aanraden.</p>
+        <form class="bh-form bh-grid" id="prodForm">
+          <input type="hidden" name="id">
+          <label class="bh-wide">Naam<input name="n" required></label>
+          <label>Voor<select name="g"><option value="unisex">Unisex</option><option value="dames">Dames</option><option value="heren">Heren</option></select></label>
+          <label>Geurfamilies<input name="f" placeholder="Oriëntaals, Kruidig"></label>
+          <label>Topnoten<input name="t" placeholder="saffraan, bergamot"></label>
+          <label>Hartnoten<input name="h" placeholder="roos, oud"></label>
+          <label>Basisnoten<input name="b" placeholder="amber, vanille"></label>
+          <label class="bh-wide">Omschrijving<textarea name="i" rows="3" placeholder="Een warme, intense avondgeur…"></textarea></label>
+          <label>Prijs 30 ml<input name="v0" inputmode="decimal" placeholder="24,99"></label>
+          <label>Prijs 50 ml<input name="v1" inputmode="decimal" placeholder="39,95"></label>
+          <label>Prijs 100 ml<input name="v2" inputmode="decimal" placeholder="64,99"></label>
+          <label class="bh-wide">Verborgen zoektermen <small>(klanten vinden deze geur hierop maar zien ze nooit, bijvoorbeeld het parfum waarop hij gebaseerd is; scheid met komma's)</small><input name="tags" placeholder="Bleu de Chanel, blauw, fris"></label>
+          <label class="bh-wide bh-check"><input type="checkbox" name="geenAdvies"> Niet aanbevelen in de geurwijzer</label>
+          <div class="bh-wide bh-actions">
+            <button class="bh-btn bh-gold" type="submit">Opslaan</button>
+            <button class="bh-btn" type="reset" id="prodReset">Leegmaken</button>
+          </div>
+        </form>
+        <div class="bh-list" id="customList"></div>
+
+        <h3 class="bh-sub">Bestaande collectie</h3>
+        <p class="bh-hint">Klik op een parfum om alles aan te passen: naam, voor wie, noten, teksten, prijzen, voorraad, zoektermen, video en reviews. Voorraad leeg laten = onbeperkt; 0 = uitverkocht. <b>Verborgen zoektermen</b> zijn woorden waarop klanten deze geur ook vinden, zoals het parfum waarop hij gebaseerd is of de oude code. Scheid ze met komma's. Ze staan nergens op de site en ook niet in de broncode: zoekt iemand erop, dan ziet die alleen de naam van jouw geur.</p>
+        <div class="bh-toolbar">
+          <input class="bh-search" id="prodSearch" type="search" placeholder="Zoek op naam of zoekterm…">
+          <select class="bh-select" id="prodVoor" aria-label="Voor wie"><option value="">Dames, heren en unisex</option><option value="dames">Dames</option><option value="heren">Heren</option><option value="unisex">Unisex</option></select>
+          <label class="bh-check"><input type="checkbox" id="prodMetTags"> Alleen met zoektermen</label>
+          <span class="bh-meta" id="prodTel"></span>
+          <button class="bh-btn bh-sm" data-dl="export-voorraad">Excel</button>
+        </div>
+        <div class="bh-warn bh-warn-info" id="prodZonderPrijs" hidden></div>
+        <div class="bh-list" id="baseList"></div>
+        <h3 class="bh-sub">Huisparfum <small>(Pure Malaki, 400 ml)</small></h3>
+        <p class="bh-hint">Staan in de shop onder Huisparfum. Pas de prijs of voorraad aan, of verberg er een. Voorraad leeg laten = onbeperkt; 0 = uitverkocht.</p>
+        <div class="bh-list" id="huisList"></div>
+        <h3 class="bh-sub">Alle zoektermen <small id="tagTel"></small></h3>
+        <p class="bh-hint">Elke geur met zoektermen. Klik op een geur om de termen aan te passen.</p>
+        <div class="bh-tagtabel" id="tagLijst"></div>
+      </section>
+
+      <!-- Bedrijf & facturen -->
+      <section class="bh-tab" data-tab="bedrijf" hidden>
+        <header class="bh-head"><h2>Bedrijf &amp; facturen</h2></header>
+        <p class="bh-hint">Deze gegevens komen onderaan elke factuur. De factuur gaat automatisch als PDF mee in de bevestigingsmail en is per bestelling te downloaden. Het <b>volgende factuurnummer</b> kun je alleen verhogen, nooit verlagen: zo komt geen nummer dubbel voor. Creditnota's hebben een eigen reeks (CN000001, CN000002, …).</p>
+        <form class="bh-form bh-grid" id="bedrijfForm">
+          <label>Bedrijfsnaam<input name="naam"></label>
+          <label>Telefoon<input name="tel"></label>
+          <label>Straat en nummer<input name="straat"></label>
+          <label>Postcode<input name="postcode"></label>
+          <label>Plaats<input name="plaats"></label>
+          <label>E-mail<input name="email" type="email"></label>
+          <label>KvK-nummer<input name="kvk"></label>
+          <label>Btw-nummer<input name="btwNummer" placeholder="NL000000000B01"></label>
+          <label>IBAN (optioneel)<input name="iban"></label>
+          <label>Btw-percentage<input name="btwPct" inputmode="numeric"></label>
+          <label>Factuurreeks: voorvoegsel<input name="factuurPrefix" placeholder="IN"></label>
+          <label>Volgend factuurnummer<input name="factuurVolgend" inputmode="numeric" placeholder="1000"></label>
+          <label>Gratis verzending vanaf (€, 0 = nooit)<input name="gratisVanaf" inputmode="decimal"></label>
+          <p class="bh-wide bh-hint bh-hint-kop"><b>Parfumolie</b> wordt bij elke geur met een prijs aangeboden, tegen deze vaste prijzen. Voorraad per geur stel je in bij Producten.</p>
+          <label>Parfumolie aanbieden<select name="olie"><option value="ja">Ja</option><option value="nee">Nee</option></select></label>
+          <label>Prijs olie 6 ml (€)<input name="olie6" inputmode="decimal" placeholder="9,95"></label>
+          <label>Prijs olie 13 ml (€)<input name="olie13" inputmode="decimal" placeholder="14,95"></label>
+          <p class="bh-wide bh-hint bh-hint-kop"><b>Autoparfum</b> wordt bij elke geur met een prijs aangeboden: de parfumolie van die geur in de autoparfumhouder. Voorraad per geur stel je in bij Producten.</p>
+          <label>Autoparfum aanbieden<select name="auto"><option value="ja">Ja</option><option value="nee">Nee</option></select></label>
+          <label>Prijs autoparfum (€)<input name="autoPrijs" inputmode="decimal" placeholder="14,95"></label>
+          <p class="bh-wide bh-hint bh-hint-kop"><b>E-mail.</b> Meldingen van nieuwe bestellingen, boekingen en cadeaubonnen gaan naar dit adres. Leeg = het e-mailadres hierboven.</p>
+          <label class="bh-wide">Meldingen sturen naar<input name="meldingEmail" type="email" placeholder="bijvoorbeeld je eigen Gmail"></label>
+          <div class="bh-wide bh-actions"><button class="bh-btn bh-gold" type="submit">Opslaan</button></div>
+        </form>
+        <h3 class="bh-sub">E-mail</h3>
+        <p class="bh-hint" id="mailStatus">Even kijken…</p>
+        <p><button type="button" class="bh-btn bh-sm" id="mailTestKnop">Stuur een testmail naar mijzelf</button></p>
+        <ul class="bh-maillog" id="mailLog"></ul>
+      </section>
+
+      <!-- Site bewerken -->
+      <section class="bh-tab" data-tab="site" hidden>
+        <header class="bh-head"><h2>Site bewerken</h2></header>
+        <p class="bh-lead">Open een pagina in bewerkmodus. Klik op een tekst om hem te veranderen, of op een foto om een nieuwe foto of een video te kiezen. Druk daarna op <b>Opslaan</b> onderin beeld.</p>
+        <div class="bh-pages">
+          <a class="bh-page" href="index.html?bewerken" target="_blank" rel="noopener"><b>Homepage</b><span>Hero, verhaal, belofte, ritueel, Angelo, bezoek</span></a>
+          <a class="bh-page" href="experience.html?bewerken" target="_blank" rel="noopener"><b>De Experience</b><span>Privé-sessie, formules, cadeau</span></a>
+          <a class="bh-page" href="quiz.html?bewerken" target="_blank" rel="noopener"><b>Geurwijzer</b><span>Introductiescherm</span></a>
+        </div>
+        <p class="bh-hint">Een tekst teruggezet willen? Klik erin en kies "Origineel terug".</p>
+        <p class="bh-hint">Video's: MP4 of MOV tot 200 MB. Op de site spelen ze zonder geluid in een lus, alleen als ze in beeld zijn. Een video bij een geur zet je onder <b>Producten</b>. Tip voor iPhone: kies bij Instellingen &gt; Camera &gt; Formaten voor "Meest compatibel", dan speelt de video in elke browser.</p>
+      </section>
+
+      <!-- Instellingen -->
+      <section class="bh-tab" data-tab="instellingen" hidden>
+        <header class="bh-head"><h2>Agenda &amp; prijzen</h2></header>
+        <form class="bh-form" id="setForm">
+          <div class="bh-grid">
+            <label>Aanbetaling (%)<input name="depositPct" inputmode="numeric"></label>
+            <label>Minuten per persoon<input name="minutesPerPerson" inputmode="numeric"></label>
+            <label>Maximum aantal personen<input name="maxPeople" inputmode="numeric"></label>
+          </div>
+          <h3 class="bh-sub">Prijs per gezelschap</h3>
+          <p class="bh-hint">Totaalprijs voor het hele gezelschap, inclusief 50 ml per persoon. Boven de tabel komt er per extra persoon een vast bedrag bij.</p>
+          <div class="bh-grid" id="setPrices"></div>
+          <div class="bh-grid">
+            <label>Elke extra persoon daarboven (€)<input name="extraPerPerson" inputmode="decimal"></label>
+          </div>
+          <h3 class="bh-sub">Tijden per dag</h3>
+          <p class="bh-hint">Starttijden van een halfuur, gescheiden door spaties. Leeg = geen sessies. Een gezelschap neemt zoveel aaneengesloten halfuren als het aantal personen keer de minuten per persoon.</p>
+          <div class="bh-days" id="setDays"></div>
+          <h3 class="bh-sub">Gesloten dagen</h3>
+          <label>Datums (jjjj-mm-dd, gescheiden door spaties)<input name="blockedDates" placeholder="2026-12-24 2026-12-25"></label>
+          <div class="bh-actions"><button class="bh-btn bh-gold" type="submit">Opslaan</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="bh-toast" id="toast"></div>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/video-upload.js"></script>
+  <script src="js/beheer.js"></script>
+  <script src="js/zonder-server.js" defer></script>
+</body>
+</html>

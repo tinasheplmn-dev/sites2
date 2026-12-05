@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Eigen set voor Brabant Auto's: lijn 2.2, rechte uiteinden, gebaseerd op Lucide (MIT) en aangepast. -->
+<defs>
+<symbol id="i-pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-links" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8V19a1.8 1.8 0 0 1-1.9 1.8A16.5 16.5 0 0 1 3.2 5.4 1.8 1.8 0 0 1 5 3.5z"/></symbol>
+<symbol id="i-ster" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></symbol>
+<symbol id="i-sleutel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L20 3M16 7l2.5 2.5M13.5 9.5l2 2"/></symbol>
+<symbol id="i-stuur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.4 10.5c3 .9 5.6.9 6.5 1.4M20.6 10.5c-3 .9-5.6.9-6.5 1.4M12 14.2V21"/></symbol>
+<symbol id="i-kalender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-meter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-brandstof" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 21V5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 14.5 5v16M3 21h13M4.5 10h10"/><path d="M14.5 8.5l3 2.5v6.5a1.5 1.5 0 0 0 3 0V8l-2.5-3"/></symbol>
+<symbol id="i-versnelling" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="5.5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="18.5" cy="5" r="1.8"/><circle cx="5.5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><path d="M5.5 7v10M12 7v10M18.5 7v5H5.5"/></symbol>
+<symbol id="i-motor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol>
+<symbol id="i-deur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20.5V10l6-6.5h10v17zM4 11h16M15 14.5h2"/></symbol>
+<symbol id="i-kleur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3s6.5 7 6.5 11.2A6.5 6.5 0 0 1 5.5 14.2C5.5 10 12 3 12 3z"/></symbol>
+<symbol id="i-schild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 2.8l7.5 2.8v6.1c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.6z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M18 6.3A7 7 0 0 0 7.3 9.5 7 7 0 0 0 18 17.7M4.5 10.5h9M4.5 13.5h9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+<symbol id="i-klok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M2.5 11.5l4-4 3 1 3.5-2.5 3 .5 5.5 5M2.5 11.5l5 5.5c.7.8 1.9.8 2.6.1l.3-.3M13 6.5l-3.5 3.3a1.4 1.4 0 0 0 1.9 2.1L14 10l4.5 4.3a1.3 1.3 0 0 1-1.8 1.9l-1.7-1.6M16.8 16.3a1.3 1.3 0 0 1-1.8 1.8l-1.3-1.2M13.7 18.1a1.3 1.3 0 0 1-1.8 1.8l-1.3-1.1"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 16.5v-4l2.2-5.2A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1.3L21 12.5v4h-2"/><path d="M3 16.5h2M9 16.5h6M3 12.5h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-koffie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 9h12.5v5.5a5 5 0 0 1-5 5h-2.5a5 5 0 0 1-5-5zM16.5 10.5h1.8a2.5 2.5 0 0 1 0 5h-2M8 3.5v2.5M12 3.5v2.5"/></symbol>
+<symbol id="i-document" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2.8h8.5l4 4V21.2H6z"/><path d="M14 2.8v4.5h4.5M9 12h6M9 16h6"/></symbol>
+<symbol id="i-zoek" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+<symbol id="i-weg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M7 21L10 3M17 21L14 3M12 5v2M12 11v2M12 17v2"/></symbol>
+<symbol id="i-vink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-eu" viewBox="0 0 24 24" fill="#e6a800"><g transform="translate(12 12)"><circle r="1.15" cy="-8"/><circle r="1.15" cx="4" cy="-6.93"/><circle r="1.15" cx="6.93" cy="-4"/><circle r="1.15" cx="8"/><circle r="1.15" cx="6.93" cy="4"/><circle r="1.15" cx="4" cy="6.93"/><circle r="1.15" cy="8"/><circle r="1.15" cx="-4" cy="6.93"/><circle r="1.15" cx="-6.93" cy="4"/><circle r="1.15" cx="-8"/><circle r="1.15" cx="-6.93" cy="-4"/><circle r="1.15" cx="-4" cy="-6.93"/></g></symbol>
+</defs>
+</svg>

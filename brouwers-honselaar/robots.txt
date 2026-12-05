@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /beheer
+Disallow: /_bouw/
+Sitemap: https://www.brouwershonselaar.nl/sitemap.xml

@@ -1,0 +1,333 @@
+/* lettertypes staan op onze eigen server: sneller en geen verzoek naar Google */
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../assets/fonts/montserrat-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../assets/fonts/montserrat-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/playfair-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/playfair-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/playfair-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/playfair-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ═══════════ Eliandi beheer ═══════════ */
+:root {
+  --zwart: #141412; --paneel: #1b1a16; --rand: rgba(184,134,11,.22);
+  --goud: #b8860b; --glans: #e9c767; --ivoor: #f2ecdf; --tekst: #cfc8b8; --dim: #8f897a;
+  --serif: 'Playfair Display', Georgia, serif; --sans: 'Montserrat', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zwart); color: var(--tekst); font: 14px/1.6 var(--sans); }
+[hidden] { display: none !important; }
+a { color: var(--glans); }
+input, select, textarea, button { font: inherit; }
+
+.bh-btn {
+  display: inline-block; padding: 10px 16px; cursor: pointer; text-decoration: none;
+  background: none; border: 1px solid rgba(212,167,60,.5); color: var(--glans);
+  font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  transition: background .25s, color .25s;
+}
+.bh-btn:hover { background: rgba(212,167,60,.12); }
+.bh-gold { background: linear-gradient(105deg, var(--goud), var(--glans)); color: #1a1a1a; border-color: transparent; }
+.bh-gold:hover { background: linear-gradient(105deg, var(--goud), var(--glans)); filter: brightness(1.08); }
+.bh-sm { padding: 7px 11px; font-size: 10px; }
+.bh-danger { border-color: rgba(217,110,90,.5); color: #e69a88; }
+
+/* inloggen */
+.bh-login { min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(212,167,60,.12), transparent 60%); }
+.bh-login-card { width: min(360px, 100%); text-align: center; display: grid; gap: 14px;
+  border: 1px solid var(--rand); background: var(--paneel); padding: 40px 30px; }
+.bh-login-logo { width: 64px; margin: 0 auto; }
+.bh-login-card h1 { font: 500 1.9rem var(--serif); color: var(--ivoor); margin: 6px 0 0; }
+.bh-login-card p { margin: 0 0 8px; color: var(--dim); letter-spacing: .2em; text-transform: uppercase; font-size: 11px; }
+.bh-login-card input { padding: 13px; background: var(--zwart); border: 1px solid var(--rand); color: var(--ivoor); text-align: center; }
+.bh-err { color: #e69a88 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; min-height: 1em; }
+
+/* indeling */
+.bh-app { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.bh-side { position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--rand); padding: 26px 18px; display: flex; flex-direction: column; gap: 30px; background: #11110f; }
+.bh-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.bh-brand img { width: 34px; }
+.bh-brand span { font: 500 15px/1.15 var(--serif); color: var(--ivoor); letter-spacing: .08em; }
+.bh-brand em { color: var(--glans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-style: normal; font-family: var(--sans); }
+.bh-nav { display: grid; gap: 4px; }
+.bh-nav button { text-align: left; background: none; border: 0; border-left: 2px solid transparent; color: var(--tekst); padding: 10px 12px; cursor: pointer; }
+.bh-nav button:hover { color: var(--ivoor); }
+.bh-nav button.is-on { border-left-color: var(--glans); color: var(--glans); background: rgba(212,167,60,.07); }
+.bh-logout { margin-top: auto; background: none; border: 0; color: var(--dim); cursor: pointer; text-align: left; padding: 10px 12px; }
+.bh-main { padding: 34px clamp(18px, 4vw, 52px) 80px; max-width: 1100px; width: 100%; }
+.bh-warn { border: 1px solid rgba(217,110,90,.5); background: rgba(217,110,90,.08); color: #f0c3b6; padding: 13px 16px; margin-bottom: 26px; }
+.bh-warn-info { border-color: rgba(212,167,60,.45); background: rgba(212,167,60,.07); color: #e7dcc6; }
+.bh-weg { opacity: .65; }
+.bh-weg:hover { opacity: 1; border-color: rgba(217,110,90,.6); color: #f0c3b6; }
+
+.bh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.bh-head h2 { font: 500 2rem var(--serif); color: var(--ivoor); margin: 0; }
+.bh-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+.bh-stats span { color: var(--dim); font-size: 12px; }
+.bh-stats b { display: block; font: 500 1.35rem var(--serif); color: var(--glans); }
+.bh-sub { font: 500 1.2rem var(--serif); color: var(--ivoor); margin: 40px 0 6px; }
+.bh-hint, .bh-lead { color: var(--dim); margin: 0 0 14px; font-size: 13px; }
+.bh-lead { color: var(--tekst); font-size: 14px; max-width: 60ch; }
+
+.bh-filter { display: flex; gap: 6px; margin-bottom: 14px; }
+.bh-filter button { background: none; border: 1px solid var(--rand); color: var(--tekst); padding: 7px 14px; cursor: pointer; font-size: 12px; }
+.bh-filter button.is-on { border-color: var(--glans); color: var(--glans); }
+
+/* kaarten */
+.bh-list { display: grid; gap: 10px; }
+.bh-card { display: grid; grid-template-columns: 170px 1fr 190px; gap: 18px; padding: 18px 20px; background: var(--paneel); border: 1px solid var(--rand); align-items: start; }
+.bh-card.is-done { opacity: .55; }
+.bh-card-when b { display: block; color: var(--ivoor); font-weight: 500; margin-bottom: 6px; }
+.bh-pill { display: inline-block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rand); color: var(--dim); }
+.bh-duo { border-color: rgba(212,167,60,.6); color: var(--glans); }
+.bh-name { margin: 0; color: var(--ivoor); font: 500 1.05rem var(--serif); }
+.bh-contact { margin: 3px 0 0; font-size: 13px; }
+.bh-contact a { text-decoration: none; }
+.bh-note { margin: 8px 0 0; font-style: italic; color: var(--tekst); }
+.bh-meta { margin: 6px 0 0; font-size: 12px; color: var(--dim); }
+.bh-meta b { color: var(--tekst); font-weight: 500; }
+.bh-items { margin: 8px 0 0; padding-left: 16px; font-size: 13px; }
+.bh-card-side { text-align: right; display: grid; gap: 6px; justify-items: end; }
+.bh-status { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 9px; background: rgba(255,255,255,.06); }
+.bh-s-geboekt, .bh-s-betaald, .bh-v-paid { background: rgba(79,195,138,.14); color: #8fe0b6; }
+.bh-s-wacht-op-betaling, .bh-v-pending { background: rgba(212,167,60,.14); color: var(--glans); }
+.bh-s-geannuleerd, .bh-s-verlopen, .bh-v-used { color: var(--dim); }
+.bh-money { margin: 0; font-size: 12.5px; color: var(--tekst); line-height: 1.5; }
+.bh-src { margin: 0; font-size: 11px; color: var(--dim); }
+.bh-card-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.bh-empty { color: var(--dim); padding: 18px 0; }
+.bh-prod { grid-template-columns: 1fr auto; align-items: center; }
+
+/* agenda */
+.bh-agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.bh-day { background: var(--paneel); border: 1px solid var(--rand); padding: 12px 14px; }
+.bh-day p { margin: 0 0 8px; color: var(--ivoor); text-transform: capitalize; font-size: 13px; }
+.bh-day div { display: flex; flex-wrap: wrap; gap: 5px; }
+.bh-slot { padding: 5px 8px; font-size: 12px; background: none; border: 1px solid var(--rand); color: var(--tekst); cursor: pointer; }
+.bh-st-booked, .bh-st-held { background: linear-gradient(105deg, var(--goud), var(--glans)); color: #1a1a1a; border-color: transparent; cursor: default; }
+.bh-st-blocked { text-decoration: line-through; color: var(--dim); border-style: dashed; }
+
+/* formulieren */
+.bh-form label { display: grid; gap: 5px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.bh-form input, .bh-form select, .bh-form textarea, .bh-search, .bh-base input {
+  padding: 11px 12px; background: var(--paneel); border: 1px solid var(--rand); color: var(--ivoor);
+  text-transform: none; letter-spacing: 0; font-size: 14px; width: 100%;
+}
+.bh-form input:focus, .bh-form select:focus, .bh-form textarea:focus, .bh-search:focus { outline: none; border-color: var(--glans); }
+.bh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
+.bh-wide { grid-column: 1 / -1; }
+.bh-actions { display: flex; gap: 10px; margin-top: 16px; }
+.bh-search { max-width: 420px; margin-bottom: 12px; }
+.bh-base-fields { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.bh-base-fields label { display: grid; gap: 4px; font-size: 11px; color: var(--dim); }
+.bh-base-fields input[inputmode] { width: 90px; }
+.bh-check { display: flex !important; align-items: center; gap: 6px !important; }
+.bh-check input { width: auto !important; }
+.bh-days { display: grid; gap: 8px; max-width: 640px; }
+.bh-days label { grid-template-columns: 110px 1fr; align-items: center; display: grid; }
+.bh-days span { color: var(--tekst); text-transform: capitalize; letter-spacing: 0; font-size: 13px; }
+
+/* site bewerken */
+.bh-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 22px 0; }
+.bh-page { display: grid; gap: 6px; padding: 22px; text-decoration: none; background: var(--paneel); border: 1px solid var(--rand); transition: border-color .25s, transform .25s; }
+.bh-page:hover { border-color: var(--glans); transform: translateY(-2px); }
+.bh-page b { font: 500 1.2rem var(--serif); color: var(--ivoor); }
+.bh-page span { color: var(--dim); font-size: 13px; }
+
+.bh-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; transition: .3s;
+  background: #1f1d17; border: 1px solid var(--glans); color: var(--ivoor); padding: 12px 18px; pointer-events: none; z-index: 10; }
+.bh-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.bh-toast.is-bad { border-color: #e69a88; }
+
+@media (max-width: 860px) {
+  .bh-app { grid-template-columns: minmax(0, 1fr); }
+  .bh-side, .bh-main { min-width: 0; }
+  .bh-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 16px; }
+  .bh-nav { grid-auto-flow: column; overflow-x: auto; width: 100%; order: 3; }
+  .bh-nav button { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; }
+  .bh-nav button.is-on { border-bottom-color: var(--glans); }
+  .bh-logout { margin: 0 0 0 auto; }
+  .bh-card { grid-template-columns: 1fr; }
+  .bh-card-side { text-align: left; justify-items: start; }
+  .bh-card-actions { justify-content: flex-start; }
+  .bh-grid { grid-template-columns: 1fr; }
+}
+
+/* bestellingen: status, notitie, factuur */
+.bh-link { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--glans); text-decoration: none; border-bottom: 1px solid rgba(212,167,60,.4); margin-top: 6px; display: inline-block; }
+.bh-ref { font: 400 11px Montserrat, sans-serif; letter-spacing: .1em; color: var(--dim); margin-left: 6px; }
+.bh-notitie span { display: inline-block; min-width: 160px; padding: 2px 6px; border-bottom: 1px dashed rgba(212,167,60,.4); outline: none; }
+.bh-notitie span:focus { border-color: var(--glans); background: rgba(212,167,60,.06); }
+.bh-statusrow { display: grid; gap: 6px; }
+.bh-select, .bh-tt { background: rgba(255,255,255,.04); border: 1px solid rgba(212,167,60,.35); color: var(--ivoor); font: 400 12px Montserrat, sans-serif; padding: 7px 9px; }
+.bh-s-wordt-voorbereid { background: rgba(212,167,60,.14); color: var(--glans); }
+.bh-s-verzonden, .bh-s-klaar-om-op-te-halen { background: rgba(90,160,220,.16); color: #a9d0f2; }
+.bh-s-afgeleverd { background: rgba(79,195,138,.14); color: #8fe0b6; }
+.bh-klant { grid-template-columns: 1fr auto; }
+/* voorraad en reviews bij een product */
+.bh-base-fields label { min-width: 70px; }
+.bh-reviews { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid rgba(212,167,60,.12); }
+.bh-review { display: inline-block; margin: 2px 8px 2px 0; color: var(--tekst); }
+.bh-x { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 14px; }
+.bh-x:hover { color: #f0c3b6; }
+.bh-review-add { display: grid; grid-template-columns: 1fr 70px 2fr auto; gap: 6px; margin-top: 8px; }
+.bh-review-add input, .bh-review-add select { background: rgba(255,255,255,.04); border: 1px solid rgba(212,167,60,.3); color: var(--ivoor); font: 400 12px Montserrat, sans-serif; padding: 7px 9px; min-width: 0; }
+@media (max-width: 700px) { .bh-review-add { grid-template-columns: 1fr 1fr; } }
+.bh-tags input { width: 240px; }
+
+/* ═══════════ uitbreidingen: vandaag, inzichten, account, klantkaart ═══════════ */
+.bh-login-code { display: grid; gap: 6px; text-align: left; }
+.bh-login-code span { font-size: 12px; color: var(--tekst); }
+.bh-login-code input { letter-spacing: .3em; font-size: 18px; }
+.bh-login-code small { color: var(--dim); font-size: 11px; }
+.bh-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 10px; background: var(--glans); color: #1a1a1a; font: 700 11px var(--sans); }
+.bh-groet { margin: 0 0 4px; color: var(--glans); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+button.bh-link { background: none; border: 0; border-bottom: 1px solid rgba(212,167,60,.4); padding: 0; cursor: pointer; margin-right: 12px; }
+.bh-link-btn { background: none; border: 0; padding: 0; cursor: pointer; color: var(--glans); font: 500 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid rgba(212,167,60,.35); }
+.bh-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.bh-toolbar .bh-filter { margin: 0; }
+.bh-toolbar .bh-search { flex: 1 1 220px; margin: 0; }
+.bh-toolbar .bh-select { padding: 9px 10px; }
+.bh-search { padding: 10px 12px; background: var(--zwart); border: 1px solid var(--rand); color: var(--ivoor); width: 100%; }
+
+/* kerncijfers */
+.bh-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.bh-kpi { display: grid; gap: 4px; padding: 16px 18px; background: var(--paneel); border: 1px solid var(--rand); position: relative; overflow: hidden; }
+.bh-kpi::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--goud), transparent); opacity: .5; }
+.bh-kpi span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.bh-kpi b { font: 500 1.65rem/1.15 var(--serif); color: var(--ivoor); }
+.bh-kpi small { font-size: 12px; color: var(--dim); }
+.bh-kpi.is-let { border-color: rgba(233,199,103,.6); }
+.bh-kpi.is-let b { color: var(--glans); }
+.bh-op { color: #8fe0b6; font-style: normal; } .bh-neer { color: #f0b3a3; font-style: normal; }
+
+/* panelen */
+.bh-vandaag, .bh-account { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bh-paneel { background: var(--paneel); border: 1px solid var(--rand); padding: 18px 20px; min-width: 0; }
+.bh-paneel h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 500 1.15rem var(--serif); color: var(--ivoor); margin: 0 0 12px; }
+.bh-paneel h3 small { font: 400 12px var(--sans); color: var(--dim); }
+.bh-wide-paneel { grid-column: 1 / -1; }
+.bh-regel { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "b e" "s e"; gap: 2px 14px; width: 100%; text-align: left; padding: 10px 0; background: none; border: 0; border-top: 1px solid rgba(184,134,11,.12); color: var(--tekst); font: inherit; }
+button.bh-regel { cursor: pointer; } button.bh-regel:hover b { color: var(--glans); }
+.bh-regel:first-child { border-top: 0; padding-top: 0; }
+.bh-regel b { grid-area: b; color: var(--ivoor); font-weight: 500; }
+.bh-regel span { grid-area: s; font-size: 12.5px; color: var(--dim); min-width: 0; }
+.bh-regel em { grid-area: e; align-self: center; font-style: normal; font-size: 12px; color: var(--tekst); white-space: nowrap; }
+.bh-rood { color: #f0b3a3 !important; }
+.bh-leeg { color: var(--dim); font-size: 13px; margin: 0; }
+.bh-ok { color: #8fe0b6; }
+
+/* grafieken: één reeks in goud, dunne staven, tooltip per staaf */
+.bh-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bh-chart { margin: 0; background: var(--paneel); border: 1px solid var(--rand); padding: 18px 20px 16px; min-width: 0; }
+.bh-wide-chart { grid-column: 1 / -1; }
+.bh-chart figcaption { font: 500 1.05rem var(--serif); color: var(--ivoor); margin-bottom: 14px; }
+.bh-chart figcaption small { display: block; font: 400 12px var(--sans); color: var(--dim); margin-top: 2px; }
+.bh-bars-plot { height: 150px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; align-items: end; border-bottom: 1px solid rgba(184,134,11,.3);
+  background: repeating-linear-gradient(0deg, transparent 0 49px, rgba(184,134,11,.08) 49px 50px); }
+.bh-bar { height: var(--h); min-height: 1px; background: #d4a73c; border-radius: 3px 3px 0 0; outline: none; cursor: default; position: relative; }
+.bh-bar::after { content: ''; position: absolute; inset: -150px -1px 0; }
+.bh-bar:hover, .bh-bar:focus { background: var(--glans); }
+.bh-bar.is-nul { background: rgba(184,134,11,.18); }
+.bh-bars-as { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-top: 6px; }
+.bh-tip { position: absolute; z-index: 50; background: #0d0c0a; border: 1px solid rgba(233,199,103,.5); color: var(--ivoor); font-size: 12px; padding: 6px 10px; pointer-events: none; white-space: nowrap; }
+.bh-hbar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+.bh-hbar-label { color: var(--tekst); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bh-hbar-spoor { height: 8px; background: rgba(184,134,11,.1); border-radius: 0 4px 4px 0; }
+.bh-hbar-spoor span { display: block; height: 100%; background: #d4a73c; border-radius: 0 4px 4px 0; }
+.bh-hbar b { color: var(--ivoor); font-weight: 500; white-space: nowrap; }
+.bh-hbar b small { color: var(--dim); font-weight: 400; margin-left: 4px; }
+
+/* klantkaart */
+.bh-klant { cursor: pointer; }
+.bh-klant:hover { border-color: rgba(233,199,103,.45); }
+.bh-klant.is-open { border-color: var(--glans); cursor: default; }
+.bh-pill-notitie { border-color: rgba(233,199,103,.6); color: var(--glans); }
+.bh-kaart { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; padding-top: 14px; border-top: 1px solid var(--rand); }
+.bh-kaart h4 { font: 500 1rem var(--serif); color: var(--ivoor); margin: 0 0 8px; }
+.bh-kaart h4 small { display: block; font: 400 11.5px var(--sans); color: var(--dim); }
+.bh-kaart-regel { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; margin: 0; padding: 7px 0; border-top: 1px solid rgba(184,134,11,.1); font-size: 12.5px; }
+.bh-kaart-regel span:first-child { color: var(--dim); }
+.bh-kaart-regel em { font-style: normal; font-size: 10px; }
+.bh-kaart-notitie { width: 100%; padding: 10px 12px; background: var(--zwart); border: 1px solid var(--rand); color: var(--ivoor); resize: vertical; margin-bottom: 10px; }
+.bh-notitie small { color: var(--dim); font-size: 10.5px; margin-right: 4px; }
+.bh-notitie span:empty::before { content: attr(data-leeg); color: var(--dim); font-style: italic; }
+
+/* zoektermen */
+.bh-tagrij { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.bh-tag { display: inline-block; padding: 2px 8px; border: 1px solid rgba(233,199,103,.5); color: var(--glans); font-size: 11px; font-style: normal; margin: 0 4px 4px 0; }
+.bh-tagtabel { display: grid; gap: 6px; }
+.bh-tagregel { display: grid; grid-template-columns: minmax(160px, 30%) 1fr; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; background: var(--paneel); border: 1px solid var(--rand); color: var(--tekst); cursor: pointer; font: inherit; }
+.bh-tagregel:hover { border-color: var(--glans); }
+.bh-tagregel b { color: var(--ivoor); font-weight: 500; }
+
+/* account */
+.bh-qr { width: 200px; background: #fff; padding: 6px; margin: 10px 0; }
+.bh-qr svg { display: block; width: 100%; height: auto; }
+.bh-stappen { padding-left: 18px; display: grid; gap: 16px; }
+.bh-stappen code, .bh-herstel code { background: var(--zwart); border: 1px solid var(--rand); padding: 3px 7px; color: var(--ivoor); font-size: 13px; letter-spacing: .06em; }
+.bh-inline { display: flex; gap: 8px; margin-top: 8px; }
+.bh-inline input { padding: 10px; background: var(--zwart); border: 1px solid var(--rand); color: var(--ivoor); letter-spacing: .25em; width: 140px; }
+.bh-herstel { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 14px; margin: 12px 0 16px; }
+.bh-log { max-height: 420px; overflow: auto; }
+.bh-log p { display: grid; grid-template-columns: 130px 200px 1fr auto; gap: 12px; margin: 0; padding: 7px 0; border-top: 1px solid rgba(184,134,11,.1); font-size: 12.5px; }
+.bh-log span, .bh-log small { color: var(--dim); }
+.bh-log b { color: var(--ivoor); font-weight: 500; }
+.bh-log em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .bh-vandaag, .bh-account, .bh-charts { grid-template-columns: minmax(0, 1fr); }
+  .bh-kaart { grid-template-columns: minmax(0, 1fr); }
+  .bh-log p { grid-template-columns: 1fr; gap: 0; }
+  .bh-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bh-kpi b { font-size: 1.35rem; }
+  .bh-kaart-regel { grid-template-columns: 1fr auto; }
+  .bh-kaart-regel span:nth-child(2) { grid-column: 1 / -1; order: 3; }
+  .bh-tagregel { grid-template-columns: 1fr; }
+  .bh-main { padding-top: 22px; }
+  .bh-head h2 { font-size: 1.6rem; }
+  /* op de telefoon: knoppen en velden groot genoeg voor een duim */
+  .bh-btn { padding: 12px 16px; }
+  .bh-sm { padding: 10px 12px; }
+  .bh-select, .bh-tt, .bh-search { font-size: 16px; }
+}
+@media print { .bh-side, .bh-head, #acLog, .bh-btn { display: none !important; } }
+
+/* ── video bij een geur ── */
+.bh-video { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid rgba(212,167,60,.12); }
+.bh-video .bh-meta { margin: 0; flex: 1 1 200px; }
+.bh-upload { cursor: pointer; }
+.bh-video.is-bezig .bh-upload, .bh-video.is-bezig [data-videoweg] { opacity: .45; pointer-events: none; }
+.bh-voortgang { font-size: 12px; color: var(--goud, #d4a73c); font-variant-numeric: tabular-nums; }
+.bh-video-prev { position: relative; display: block; width: 72px; aspect-ratio: 1; background: #111; border: 1px solid rgba(212,167,60,.35); overflow: hidden; }
+.bh-video-prev img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+.bh-video-prev i { position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-left: 14px solid #e9c767; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+
+/* collectie als lijst, klikken opent het bewerkscherm */
+#baseList { display: grid; gap: 6px; }
+.bh-rij { display: grid; grid-template-columns: minmax(180px, 2fr) 90px minmax(170px, 1.4fr) minmax(120px, 1fr); gap: 12px; align-items: center; width: 100%; text-align: left; padding: 11px 16px; background: var(--paneel); border: 1px solid var(--rand); color: var(--tekst); font: inherit; cursor: pointer; scroll-margin-top: 12px; }
+.bh-rij:hover, .bh-rij.is-open { border-color: var(--glans); }
+.bh-rij b { color: var(--ivoor); font-weight: 500; }
+.bh-rij-voor { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.bh-rij-prijs { font-size: 13px; color: var(--dim); }
+.bh-rij-pillen { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.bh-editor { display: block; margin-bottom: 8px; border-color: var(--glans); }
+.bh-editor label { display: grid; gap: 5px; font-size: 11px; color: var(--dim); }
+.bh-editor label small { text-transform: none; letter-spacing: 0; }
+.bh-editor .bh-grid { margin-bottom: 16px; }
+.bh-editor input:not([type=checkbox]), .bh-editor select, .bh-editor textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; background: var(--zwart, #141414); border: 1px solid var(--rand); color: var(--ivoor); font: 14px var(--sans); }
+.bh-editor textarea { resize: vertical; line-height: 1.5; }
+.bh-editor .bh-base-fields input[inputmode] { width: 90px; }
+.bh-editor .bh-tags input { width: 240px; }
+.bh-editor .bh-review-add input, .bh-editor .bh-review-add select { width: auto; }
+.bh-breed2 { grid-column: span 2; }
+@media (max-width: 760px) {
+  .bh-rij { grid-template-columns: 1fr auto; }
+  .bh-rij-prijs { grid-column: 1; } .bh-rij-pillen { grid-column: 1 / -1; justify-content: flex-start; }
+  .bh-breed2 { grid-column: auto; }
+}
+
+.bh-maillog { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.bh-maillog li { padding: 6px 10px; background: var(--paneel); border: 1px solid var(--rand); }
+.bh-maillog li span { color: var(--dim); margin-right: 6px; }
+.bh-maillog li small { color: var(--dim); }
+.bh-maillog li.is-fout { border-color: #b4453c; }

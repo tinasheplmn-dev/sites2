@@ -1,0 +1,676 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/project-:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/kennisbank",
+      "permanent": true
+    },
+    {
+      "source": "/over-ons/ons-team",
+      "destination": "/over-ons",
+      "permanent": true
+    },
+    {
+      "source": "/over-ons/ons-team/:naam",
+      "destination": "/over-ons",
+      "permanent": true
+    },
+    {
+      "source": "/over-ons/vacature-:x",
+      "destination": "/werken-bij",
+      "permanent": true
+    },
+    {
+      "source": "/ervaringen-referenties",
+      "destination": "/ervaringen",
+      "permanent": true
+    },
+    {
+      "source": "/in-6-stappen-naar-uw-droomzwembad",
+      "destination": "/werkwijze",
+      "permanent": true
+    },
+    {
+      "source": "/veelgestelde-vragen-over-zwembaden",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/offerte-aanvragen",
+      "destination": "/offerte",
+      "permanent": true
+    },
+    {
+      "source": "/contact-zwembad-vraag-offerte",
+      "destination": "/offerte",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-onderhoud",
+      "destination": "/onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie",
+      "destination": "/onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/modellen",
+      "destination": "/zwembaden-modellen",
+      "permanent": true
+    },
+    {
+      "source": "/saunas",
+      "destination": "/wellness-saunas",
+      "permanent": true
+    },
+    {
+      "source": "/whirlpools",
+      "destination": "/wellness-whirlpools",
+      "permanent": true
+    },
+    {
+      "source": "/poolhouses",
+      "destination": "/wellness-poolhouses",
+      "permanent": true
+    },
+    {
+      "source": "/prijzen/prijs-poolhouses",
+      "destination": "/prijzen-prijs-poolhouses",
+      "permanent": true
+    },
+    {
+      "source": "/prijzen/prijs-whirlpools",
+      "destination": "/prijzen-prijs-whirlpools",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/hottub",
+      "destination": "/wellness-hottub",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/jacuzzi",
+      "destination": "/wellness-jacuzzi",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/poolhouses",
+      "destination": "/wellness-poolhouses",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/saunas",
+      "destination": "/wellness-saunas",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/saunas/sauna-tuin",
+      "destination": "/wellness-saunas-sauna-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/wellness/whirlpools",
+      "destination": "/wellness-whirlpools",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/binnenzwembad",
+      "destination": "/zwembad-aanleggen-binnenzwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/biopool",
+      "destination": "/zwembad-aanleggen-biopool",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/buitenzwembad",
+      "destination": "/zwembad-aanleggen-buitenzwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/inbouw-zwembad",
+      "destination": "/zwembad-aanleggen-inbouw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/infinity-pool",
+      "destination": "/zwembad-aanleggen-infinity-pool",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/kant-en-klaar-zwembad",
+      "destination": "/zwembad-aanleggen-kant-en-klaar-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/klein-zwembad",
+      "destination": "/zwembad-aanleggen-klein-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/overloopbaden",
+      "destination": "/zwembad-aanleggen-overloopbaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/prive-zwembad",
+      "destination": "/zwembad-aanleggen-prive-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/zwembad-inbouwen",
+      "destination": "/zwembad-aanleggen-zwembad-inbouwen",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/zwembad-isolatie",
+      "destination": "/zwembad-aanleggen-zwembad-isolatie",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen/zwemvijver",
+      "destination": "/zwembad-aanleggen-zwemvijver",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/betonnen-zwembad",
+      "destination": "/zwembaden-betonnen-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/bouwkundig-zwembad",
+      "destination": "/zwembaden-bouwkundig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/kunststof-zwembad",
+      "destination": "/zwembaden-kunststof-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/kunststof-zwembad/hdpe-zwembad",
+      "destination": "/zwembaden-kunststof-zwembad-hdpe-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/kunststof-zwembad/polyethyleen-zwembad",
+      "destination": "/zwembaden-kunststof-zwembad-polyethyleen-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/modellen",
+      "destination": "/zwembaden-modellen",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/modellen/rechthoekig-zwembad",
+      "destination": "/zwembaden-modellen-rechthoekig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/modellen/rond-zwembad",
+      "destination": "/zwembaden-modellen-rond-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/modellen/vierkant-zwembad",
+      "destination": "/zwembaden-modellen-vierkant-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/polyester-zwembad",
+      "destination": "/zwembaden-polyester-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/polyester-zwembad/polyester-zwembad-klein",
+      "destination": "/zwembaden-polyester-zwembad-polyester-zwembad-klein",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/polyester-zwembad/polyester-zwembad-ovaal",
+      "destination": "/zwembaden-polyester-zwembad-polyester-zwembad-ovaal",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/prefab-zwembad",
+      "destination": "/zwembaden-prefab-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/prefab-zwembad/kelder",
+      "destination": "/zwembaden-prefab-zwembad-kelder",
+      "permanent": true
+    },
+    {
+      "source": "/10x-voordelen-van-een-eigen-zwembad",
+      "destination": "/kennis-10x-voordelen-van-een-eigen-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/4-manieren-om-uw-binnenzwembad-thuis-te-gebruiken-van-ontspanning-tot-therapie",
+      "destination": "/kennis-4-manieren-om-uw-binnenzwembad-thuis-te-gebruiken-van-ontspanning-tot-therapie",
+      "permanent": true
+    },
+    {
+      "source": "/6-verrassende-voordelen-van-een-zwemvijver",
+      "destination": "/kennis-6-verrassende-voordelen-van-een-zwemvijver",
+      "permanent": true
+    },
+    {
+      "source": "/amarque-ontzorgt-van-a-tot-z",
+      "destination": "/kennis-amarque-ontzorgt-van-a-tot-z",
+      "permanent": true
+    },
+    {
+      "source": "/de-juiste-zwembadafdekking-voor-uw-zwembad",
+      "destination": "/kennis-de-juiste-zwembadafdekking-voor-uw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/de-voordelen-van-een-zoutwater-zwembad",
+      "destination": "/kennis-de-voordelen-van-een-zoutwater-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/deze-5-factoren-bepalen-welke-warmtepomp-bij-uw-zwembad-past",
+      "destination": "/kennis-deze-5-factoren-bepalen-welke-warmtepomp-bij-uw-zwembad-past",
+      "permanent": true
+    },
+    {
+      "source": "/een-werkdag-bij-amarque",
+      "destination": "/kennis-een-werkdag-bij-amarque",
+      "permanent": true
+    },
+    {
+      "source": "/een-zwembad-in-combinatie-met-een-poolhouse",
+      "destination": "/kennis-een-zwembad-in-combinatie-met-een-poolhouse",
+      "permanent": true
+    },
+    {
+      "source": "/een-zwembadpomp-kiezen-op-deze-factoren-let-je",
+      "destination": "/kennis-een-zwembadpomp-kiezen-op-deze-factoren-let-je",
+      "permanent": true
+    },
+    {
+      "source": "/evastream-move-de-ultieme-zwemmachine",
+      "destination": "/kennis-evastream-move-de-ultieme-zwemmachine",
+      "permanent": true
+    },
+    {
+      "source": "/filtratie",
+      "destination": "/kennis-filtratie",
+      "permanent": true
+    },
+    {
+      "source": "/geniet-ook-in-de-winter-met-een-whirlpool-of-een-zwemspa",
+      "destination": "/kennis-geniet-ook-in-de-winter-met-een-whirlpool-of-een-zwemspa",
+      "permanent": true
+    },
+    {
+      "source": "/groen-zwembadwater",
+      "destination": "/kennis-groen-zwembadwater",
+      "permanent": true
+    },
+    {
+      "source": "/heb-ik-een-vergunning-nodig-voor-het-laten-bouwen-van-een-zwembad",
+      "destination": "/kennis-heb-ik-een-vergunning-nodig-voor-het-laten-bouwen-van-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/het-hele-jaar-door-plezier-van-uw-zwembad",
+      "destination": "/kennis-het-hele-jaar-door-plezier-van-uw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/het-winterklaar-maken-van-je-zwembad",
+      "destination": "/kennis-het-winterklaar-maken-van-je-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/het-zomerklaar-maken-van-je-zwembad",
+      "destination": "/kennis-het-zomerklaar-maken-van-je-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-bepaalt-u-de-ligging-van-uw-zwembad",
+      "destination": "/kennis-hoe-bepaalt-u-de-ligging-van-uw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-blijft-een-zwemvijver-helder-zonder-chloor",
+      "destination": "/kennis-hoe-blijft-een-zwemvijver-helder-zonder-chloor",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-bouw-je-een-zwembad",
+      "destination": "/kennis-hoe-bouw-je-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-diep-mag-mijn-eigen-prive-zwembad-zijn",
+      "destination": "/kennis-hoe-diep-mag-mijn-eigen-prive-zwembad-zijn",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-houd-ik-mijn-zwembad-schoon",
+      "destination": "/kennis-hoe-houd-ik-mijn-zwembad-schoon",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-krijg-je-groen-zwembadwater-weer-helder",
+      "destination": "/kennis-hoe-krijg-je-groen-zwembadwater-weer-helder",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-kunt-u-uw-zwembad-winterklaar-maken",
+      "destination": "/kennis-hoe-kunt-u-uw-zwembad-winterklaar-maken",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-lang-blijft-zwembadwater-schoon-goed",
+      "destination": "/kennis-hoe-lang-blijft-zwembadwater-schoon-goed",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-maak-ik-mijn-zwembad-winterklaar",
+      "destination": "/kennis-hoe-maak-ik-mijn-zwembad-winterklaar",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-onderhoud-ik-mijn-binnenzwembad",
+      "destination": "/kennis-hoe-onderhoud-ik-mijn-binnenzwembad",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-repareer-je-een-lek-in-een-betonnen-zwembad",
+      "destination": "/kennis-hoe-repareer-je-een-lek-in-een-betonnen-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/hoe-werkt-een-zwembadwarmtepomp",
+      "destination": "/kennis-hoe-werkt-een-zwembadwarmtepomp",
+      "permanent": true
+    },
+    {
+      "source": "/hoelang-gaat-een-kunststof-zwembad-mee",
+      "destination": "/kennis-hoelang-gaat-een-kunststof-zwembad-mee",
+      "permanent": true
+    },
+    {
+      "source": "/ijsbaden-worden-steeds-populairder",
+      "destination": "/kennis-ijsbaden-worden-steeds-populairder",
+      "permanent": true
+    },
+    {
+      "source": "/is-uw-zwembad-toe-aan-een-renovatie",
+      "destination": "/kennis-is-uw-zwembad-toe-aan-een-renovatie",
+      "permanent": true
+    },
+    {
+      "source": "/kan-ik-mijn-zwembad-zelf-samenstellen",
+      "destination": "/kennis-kan-ik-mijn-zwembad-zelf-samenstellen",
+      "permanent": true
+    },
+    {
+      "source": "/polyester-of-een-betonnen-bouwkundig-zwembad",
+      "destination": "/kennis-polyester-of-een-betonnen-bouwkundig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/prefab-zwembad-6-feiten-en-fabels-die-u-moet-kennen",
+      "destination": "/kennis-prefab-zwembad-6-feiten-en-fabels-die-u-moet-kennen",
+      "permanent": true
+    },
+    {
+      "source": "/prefab-zwembad-plaatsen-zo-werkt-het-stap-voor-stap",
+      "destination": "/kennis-prefab-zwembad-plaatsen-zo-werkt-het-stap-voor-stap",
+      "permanent": true
+    },
+    {
+      "source": "/prefab-zwembad-versus-bouwkundig-zwembad",
+      "destination": "/kennis-prefab-zwembad-versus-bouwkundig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/raymond-over-zijn-passie-voor-het-bouwen-van-zwembaden",
+      "destination": "/kennis-raymond-over-zijn-passie-voor-het-bouwen-van-zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/renolit-alkorplan-zwembadfolie-t-b-v-een-bouwkundig-zwembad",
+      "destination": "/kennis-renolit-alkorplan-zwembadfolie-t-b-v-een-bouwkundig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/ruimte-geschikt-maken-voor-een-binnenzwembad-waar-let-u-op",
+      "destination": "/kennis-ruimte-geschikt-maken-voor-een-binnenzwembad-waar-let-u-op",
+      "permanent": true
+    },
+    {
+      "source": "/tips-voor-het-verwarmen-van-uw-zwembad",
+      "destination": "/kennis-tips-voor-het-verwarmen-van-uw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/training-tvr-confipool-bij-tvr-zwembaden",
+      "destination": "/kennis-training-tvr-confipool-bij-tvr-zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/transformeer-uw-zwembad-in-een-waar-zwemparadijs",
+      "destination": "/kennis-transformeer-uw-zwembad-in-een-waar-zwemparadijs",
+      "permanent": true
+    },
+    {
+      "source": "/uw-zwembad-schoonmaken-voor-de-zomer",
+      "destination": "/kennis-uw-zwembad-schoonmaken-voor-de-zomer",
+      "permanent": true
+    },
+    {
+      "source": "/verschil-tussen-polyethyleen-pe-en-polypropyleen-pp",
+      "destination": "/kennis-verschil-tussen-polyethyleen-pe-en-polypropyleen-pp",
+      "permanent": true
+    },
+    {
+      "source": "/waar-moet-ik-aan-denken-bij-het-aanleggen-van-een-zwembad",
+      "destination": "/kennis-waar-moet-ik-aan-denken-bij-het-aanleggen-van-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/waarom-amarque-leisure-solutions-de-juiste-keuze-is-voor-uw-eigen-zwembad",
+      "destination": "/kennis-waarom-amarque-leisure-solutions-de-juiste-keuze-is-voor-uw-eigen-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/waarom-kiezen-voor-een-kunststof-zwembad",
+      "destination": "/kennis-waarom-kiezen-voor-een-kunststof-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/waarom-kiezen-voor-een-prive-zwembad-de-voordelen-van-een-zwembad-in-eigen-tuin",
+      "destination": "/kennis-waarom-kiezen-voor-een-prive-zwembad-de-voordelen-van-een-zwembad-in-eigen-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/waarom-zwemmen-zo-goed-voor-u-is",
+      "destination": "/kennis-waarom-zwemmen-zo-goed-voor-u-is",
+      "permanent": true
+    },
+    {
+      "source": "/wanneer-is-een-prefab-zwembad-een-goede-keuze-voor-uw-tuin",
+      "destination": "/kennis-wanneer-is-een-prefab-zwembad-een-goede-keuze-voor-uw-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/wanneer-is-uw-binnenzwembad-toe-aan-renovatie-6-signalen-om-op-te-letten",
+      "destination": "/kennis-wanneer-is-uw-binnenzwembad-toe-aan-renovatie-6-signalen-om-op-te-letten",
+      "permanent": true
+    },
+    {
+      "source": "/wanneer-past-een-zwemvijver-goed-bij-uw-tuin",
+      "destination": "/kennis-wanneer-past-een-zwemvijver-goed-bij-uw-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/wat-heeft-een-zwembad-nodig-aan-onderhoud",
+      "destination": "/kennis-wat-heeft-een-zwembad-nodig-aan-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-de-beste-plaats-voor-een-zwembad-in-mijn-tuin",
+      "destination": "/kennis-wat-is-de-beste-plaats-voor-een-zwembad-in-mijn-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-een-bouwkundig-zwembad-2",
+      "destination": "/kennis-wat-is-een-bouwkundig-zwembad-2",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-een-infinity-pool",
+      "destination": "/kennis-wat-is-een-infinity-pool",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-een-kunststof-zwembad",
+      "destination": "/kennis-wat-is-een-kunststof-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-een-overloopzwembad",
+      "destination": "/kennis-wat-is-een-overloopzwembad",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-een-plunge-pool",
+      "destination": "/kennis-wat-is-een-plunge-pool",
+      "permanent": true
+    },
+    {
+      "source": "/wat-is-het-verschil-tussen-een-zwemvijver-en-een-biopool",
+      "destination": "/kennis-wat-is-het-verschil-tussen-een-zwemvijver-en-een-biopool",
+      "permanent": true
+    },
+    {
+      "source": "/wat-kost-een-bouwkundig-zwembad",
+      "destination": "/kennis-wat-kost-een-bouwkundig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/wat-kost-een-polyester-zwembad",
+      "destination": "/kennis-wat-kost-een-polyester-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/wat-kost-een-zwembad-per-jaar",
+      "destination": "/kennis-wat-kost-een-zwembad-per-jaar",
+      "permanent": true
+    },
+    {
+      "source": "/wat-kost-een-zwembad",
+      "destination": "/kennis-wat-kost-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/wat-vinden-wij-bij-amarque-belangrijk",
+      "destination": "/kennis-wat-vinden-wij-bij-amarque-belangrijk",
+      "permanent": true
+    },
+    {
+      "source": "/wat-zijn-de-voor-en-nadelen-van-een-polyester-zwembad",
+      "destination": "/kennis-wat-zijn-de-voor-en-nadelen-van-een-polyester-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/waterbalans-van-een-zwembad",
+      "destination": "/kennis-waterbalans-van-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/waterbehandeling-van-een-zwembad",
+      "destination": "/kennis-waterbehandeling-van-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/welk-zwembad-past-bij-uw-tuin",
+      "destination": "/kennis-welk-zwembad-past-bij-uw-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/welke-capaciteit-heeft-uw-zwembadpomp-nodig",
+      "destination": "/kennis-welke-capaciteit-heeft-uw-zwembadpomp-nodig",
+      "permanent": true
+    },
+    {
+      "source": "/welke-kennis-beroepen-komen-samen-bij-het-bouwen-van-een-zwembad",
+      "destination": "/kennis-welke-kennis-beroepen-komen-samen-bij-het-bouwen-van-een-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/welke-kleur-kies-ik-voor-mijn-zwembad",
+      "destination": "/kennis-welke-kleur-kies-ik-voor-mijn-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/wellness-in-eigen-achtertuin",
+      "destination": "/kennis-wellness-in-eigen-achtertuin",
+      "permanent": true
+    },
+    {
+      "source": "/zo-kiest-u-de-perfecte-zwembadpomp-voor-een-helder-en-energiezuinig-zwembad",
+      "destination": "/kennis-zo-kiest-u-de-perfecte-zwembadpomp-voor-een-helder-en-energiezuinig-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zo-verwarmt-u-uw-zwembad-zuinig",
+      "destination": "/kennis-zo-verwarmt-u-uw-zwembad-zuinig",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen-in-kleine-tuin",
+      "destination": "/kennis-zwembad-aanleggen-in-kleine-tuin",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-schoonhouden-zo-werkt-het-filter-terugspoelen",
+      "destination": "/kennis-zwembad-schoonhouden-zo-werkt-het-filter-terugspoelen",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-warmte-vasthouden-dit-maakt-het-verschil",
+      "destination": "/kennis-zwembad-warmte-vasthouden-dit-maakt-het-verschil",
+      "permanent": true
+    },
+    {
+      "source": "/zwembadtrends-2023",
+      "destination": "/kennis-zwembadtrends-2023",
+      "permanent": true
+    },
+    {
+      "source": "/zwemmen-in-glashelder-water",
+      "destination": "/kennis-zwemmen-in-glashelder-water",
+      "permanent": true
+    }
+  ]
+}

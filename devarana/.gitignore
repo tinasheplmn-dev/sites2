@@ -1,0 +1,7 @@
+# Ruwe bronbestanden blijven lokaal (honderden MB); de site gebruikt alleen assets/
+_bouw/bron/
+_bouw/insta/
+_bouw/insta-web/
+_bouw/clips/
+_bouw/image*.png
+_bouw/logo-origineel.png

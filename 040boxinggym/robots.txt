@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_bouw/
+
+Sitemap: https://040boxinggymeindhoven.nl/sitemap.xml

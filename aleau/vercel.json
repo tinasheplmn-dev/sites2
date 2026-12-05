@@ -1,0 +1,196 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pools/zwembaden",
+      "destination": "/nieuw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/pools/zwembaden/",
+      "destination": "/nieuw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/poolcategories/:slug*",
+      "destination": "/nieuw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/pool/demozwembad-nijlen/",
+      "destination": "/contact#demozwembad",
+      "permanent": true
+    },
+    {
+      "source": "/pool/toonzaalnijlen/",
+      "destination": "/contact#demozwembad",
+      "permanent": true
+    },
+    {
+      "source": "/pool/contact/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/pool/:slug*",
+      "destination": "/nieuw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/zwembaden/",
+      "destination": "/nieuw-zwembad",
+      "permanent": true
+    },
+    {
+      "source": "/technieken/:slug*",
+      "destination": "/onderhoud-en-techniek#techniek",
+      "permanent": true
+    },
+    {
+      "source": "/technieken/",
+      "destination": "/onderhoud-en-techniek#techniek",
+      "permanent": true
+    },
+    {
+      "source": "/product/renovatie-zwembadliner",
+      "destination": "/renovatie#liner",
+      "permanent": true
+    },
+    {
+      "source": "/product/renovatie-zwembadrolluik/",
+      "destination": "/renovatie#rolluik",
+      "permanent": true
+    },
+    {
+      "source": "/product/renovatie-polyester-zwembad",
+      "destination": "/renovatie",
+      "permanent": true
+    },
+    {
+      "source": "/product/renovatie-zwembadtechnieken/",
+      "destination": "/renovatie",
+      "permanent": true
+    },
+    {
+      "source": "/product/solar/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/product/winterzeil/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/product/zomerzeil/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/product/:slug*",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/product-categories/:slug*",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/robots/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/afdekking/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/services/lekdetectie/",
+      "destination": "/lekdetectie",
+      "permanent": true
+    },
+    {
+      "source": "/services/zomerwinterklaar/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/onderhoud-en-techniek",
+      "permanent": true
+    },
+    {
+      "source": "/infopages/:slug*",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/adres/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/onze-gegevens/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/toonzaalmodel/",
+      "destination": "/contact#demozwembad",
+      "permanent": true
+    },
+    {
+      "source": "/contacteer-ons/:slug*",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contacteer-ons/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/welkom-4/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie-polyester-zwembad-2/",
+      "destination": "/renovatie",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie-zwembadliner-2/",
+      "destination": "/renovatie#liner",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie-zwembadrolluik-2/",
+      "destination": "/renovatie#rolluik",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie-zwembadtechnieken-2/",
+      "destination": "/renovatie",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:pad*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

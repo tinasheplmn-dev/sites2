@@ -1,0 +1,211 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_old.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aanleg_van_zwembaden.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/aanleggen_zwembaden.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad_aanleg.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/complete_zwembaden.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie_zwembad.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/aanleg_zwemvijver.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/m_aanleg_zwembaden.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad_liners.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/alkorplan_zwembad_liners.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/elbe_blueline.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/alkorplan2000.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/alkorplan_Xtreme.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/alkorplan_touch.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/liner_renovatie.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/professioneel.php",
+      "destination": "/zwembad-aanleg",
+      "permanent": true
+    },
+    {
+      "source": "/zelfbouw_zwembad.php",
+      "destination": "/zelfbouw",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad_actiepakketten.php",
+      "destination": "/zelfbouw",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad_zelfbouwpakket.php",
+      "destination": "/zelfbouw",
+      "permanent": true
+    },
+    {
+      "source": "/details_zelfbouwpakket.php",
+      "destination": "/zelfbouw",
+      "permanent": true
+    },
+    {
+      "source": "/sugar-valley.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/sugar_valley.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/sugar_valley_oxilife.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/sugar_valley_hidrolife.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/sugar_valley_aquascenic.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad_afdekkingen.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/t-en-a.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/spectravision.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad_toebehoren.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/IntelliFloCalculator.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/intelliflo_calculator.php",
+      "destination": "/techniek",
+      "permanent": true
+    },
+    {
+      "source": "/foto_zwembad.php",
+      "destination": "/realisaties",
+      "permanent": true
+    },
+    {
+      "source": "/video.php",
+      "destination": "/realisaties",
+      "permanent": true
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact_2.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/7x.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/succes.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/error.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/downloads.php",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ]
+}

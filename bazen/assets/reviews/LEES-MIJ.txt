@@ -1,0 +1,27 @@
+DEELNEMER-FOTO'S BIJ DE VERHALEN
+================================
+
+Elk verhaal op de homepage heeft twee fotoslots die in elkaar overvloeien
+als je er met de muis overheen gaat (of erop tikt op mobiel):
+
+  1. Fotoshoot  — het portret van de deelnemer
+  2. Ringmoment — dezelfde persoon in actie in de ring
+
+Zolang een bestand hier ontbreekt, toont de site een net sjabloon met het
+logo en de tekst "Foto volgt". Zodra je het bestand met de juiste naam
+hier neerzet, verschijnt hij automatisch — er hoeft niets in de code te
+worden aangepast.
+
+BESTANDSNAMEN (exact overnemen, kleine letters):
+
+  michiel-shoot.webp   michiel-ring.webp
+  melanie-shoot.webp   melanie-ring.webp
+  henry-shoot.webp     henry-ring.webp
+
+FORMAAT
+  Staand (verhouding 3:4), minimaal 900 x 1200 pixels.
+  WebP heeft de voorkeur. JPG kan ook: hernoem dan in index.html
+  de extensie .webp naar .jpg bij de betreffende regels.
+
+Komt er een verhaal bij? Kopieer een <article class="story"> blok in
+index.html en pas data-slug en de twee bestandsnamen aan.

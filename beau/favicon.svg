@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f6efe4"/>
+  <!-- zakje (pocket) met stiksel -->
+  <path d="M16 14 h32 v22 l-16 12 -16 -12 z" fill="#eec3d0"/>
+  <path d="M16 14 h32 v22 l-16 12 -16 -12 z" fill="none" stroke="#a94f6f" stroke-width="2.4" stroke-dasharray="4.5 3.4" stroke-linecap="round"/>
+  <text x="32" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="24" fill="#a94f6f">b</text>
+</svg>

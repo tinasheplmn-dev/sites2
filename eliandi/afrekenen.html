@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afrekenen | Eliandi Parfum</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="/sites2/eliandi/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/sites2/eliandi/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script src="js/taal.js"></script>
+  <script src="js/meet.js" defer></script>
+  <script src="js/actie.js" defer></script>
+</head>
+<body class="quizpage" data-nocartfab>
+
+  <header class="qnav">
+    <a class="qnav-brand" href="index.html">
+      <img class="qnav-mark" src="assets/logo-eliandi-96.webp" width="34" height="42" alt="Eliandi Parfum logo">
+      <span class="qnav-wordmark">Eliandi<br><em>Parfum</em></span>
+    </a>
+    <a class="qnav-exit" href="shop.html">Verder winkelen</a>
+  </header>
+
+  <main class="co-main">
+    <h1 class="qtitle-l co-title">Afrekenen</h1>
+
+    <div class="co-empty" id="coEmpty" hidden>
+      <p>Je winkelmand is nog leeg.</p>
+      <a class="btn btn-gold" href="shop.html">Naar de shop</a>
+    </div>
+
+    <a class="co-mini" id="coMini" href="#coSamenvatting" hidden><span id="coMiniTekst">Jouw bestelling</span><b id="coMiniTotaal"></b><i>Bekijk</i></a>
+
+    <form class="co-grid" id="coForm" novalidate hidden>
+      <div class="co-left">
+        <fieldset class="co-block">
+          <legend>Jouw gegevens</legend>
+          <label class="ql-field"><span>Voor- en achternaam</span>
+            <input type="text" id="coName" autocomplete="name" required></label>
+          <label class="ql-field"><span>E-mailadres</span>
+            <input type="email" id="coEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+          <label class="ql-field"><span>Telefoonnummer</span>
+            <input type="tel" id="coPhone" autocomplete="tel" inputmode="tel"></label>
+        </fieldset>
+
+        <fieldset class="co-block">
+          <legend>Levering</legend>
+          <div class="co-options">
+            <label class="co-option">
+              <input type="radio" name="delivery" value="ship" checked>
+              <span><b>Thuisbezorgd</b><small>PostNL, Nederland en België</small></span>
+              <em id="coShipPrice">€4,95</em>
+            </label>
+            <label class="co-option">
+              <input type="radio" name="delivery" value="pickup">
+              <span><b>Ophalen in de winkel</b><small>Vughterstraat 70, Den Bosch</small></span>
+              <em>Gratis</em>
+            </label>
+          </div>
+          <div class="co-address" id="coAddress">
+            <label class="ql-field"><span>Straat en huisnummer</span>
+              <input type="text" id="coStreet" autocomplete="street-address"></label>
+            <div class="co-row">
+              <label class="ql-field"><span>Postcode</span>
+                <input type="text" id="coPostcode" autocomplete="postal-code" autocapitalize="characters" enterkeyhint="next"></label>
+              <label class="ql-field"><span>Plaats</span>
+                <input type="text" id="coCity" autocomplete="address-level2"></label>
+            </div>
+            <label class="ql-field"><span>Land</span>
+              <select id="coCountry" autocomplete="country"><option value="NL">Nederland</option><option value="BE">België</option></select></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="co-summary" id="coSamenvatting">
+        <p class="co-sum-title">Jouw bestelling</p>
+        <ul class="co-lines" id="coLines"></ul>
+        <details class="co-code" id="coCodeBox"><summary>Heb je een kortingscode?</summary>
+          <label class="ql-field"><span>Kortingscode <i>(optioneel)</i></span>
+            <div class="co-code-row"><input type="text" id="coCode" autocapitalize="characters" autocomplete="off" placeholder="CODE"><button type="button" class="btn btn-ghost" id="coCodeBtn">Toepassen</button></div></label>
+          <p class="co-code-msg" id="coCodeMsg"></p>
+        </details>
+        <p class="co-row-sum"><span>Subtotaal</span><b id="coSub"></b></p>
+        <p class="co-row-sum" id="coDiscRow" hidden><span id="coDiscLabel">Korting</span><b id="coDisc"></b></p>
+        <p class="co-row-sum"><span>Verzending</span><b id="coShip"></b></p>
+        <p class="co-free" id="coFree" hidden></p>
+        <p class="co-row-sum co-total"><span>Totaal</span><b id="coTotal"></b></p>
+        <button class="btn btn-gold co-pay" id="coPay" type="submit"><span id="coPayTekst">Betalen</span> <b id="coPayBedrag"></b></button>
+        <p class="ql-error" id="coError" role="alert"></p>
+        <p class="co-trust">Veilig betalen met iDEAL of kaart &middot; <a href="verzending-retour.html" target="_blank" rel="noopener">Verzending en retour</a></p>
+        <p class="co-trust co-privacy">Je gegevens gebruiken we alleen voor deze bestelling. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+      </aside>
+    </form>
+  </main>
+
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/zonder-server.js" defer></script>
+</body>
+</html>

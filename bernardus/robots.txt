@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bernardusgolf.com/sitemap.xml

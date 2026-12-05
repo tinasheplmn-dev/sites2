@@ -1,0 +1,16 @@
+{
+  "_uitleg": "Dagen en tijden voor de online afsprakenagenda. 0 = zondag ... 6 = zaterdag. Leeg = gesloten. VOORLOPIG: nog te bevestigen door Alexander.",
+  "duurMinuten": 30,
+  "dagenVooruit": 21,
+  "minimaalUrenVooraf": 20,
+  "dagen": {
+    "0": [],
+    "1": ["10:00", "17:00"],
+    "2": ["10:00", "17:00"],
+    "3": ["10:00", "17:00"],
+    "4": ["10:00", "17:00"],
+    "5": ["10:00", "17:00"],
+    "6": ["10:00", "15:00"]
+  },
+  "geslotenOp": []
+}

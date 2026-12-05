@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#17130d"/>
+  <!-- de 3 uit Barbi3r als bronzen zegel -->
+  <path fill="#c7a97c" transform="translate(18 12) scale(1.1)" d="M0 0h26v36H0V28h18v-6H4V14h14V8H0z"/>
+</svg>

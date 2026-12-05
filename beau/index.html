@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beau Reworked — Upcycled fashion, met de hand gemaakt. One of a kind.</title>
+  <meta name="description" content="Beau geeft bestaande kleding een tweede leven: met de hand herwerkt tot unieke stukken die niemand anders draagt. Bekijk het lookbook en stuur een DM.">
+  <meta property="og:title" content="Beau Reworked — niemand draagt wat jij draagt">
+  <meta property="og:description" content="Upcycled fashion, met de hand gemaakt. Elk stuk is er precies één. Shop via Instagram DM.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/tanktop-zwart-denim-logo-trap.jpg">
+  <meta name="theme-color" content="#f6efe4">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Homemade+Apple&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- intro: het wordmark stikt zich vast (1x per sessie) -->
+  <div id="intro" aria-hidden="true">
+    <svg class="intro-pocket" viewBox="0 0 64 64" aria-hidden="true">
+      <path class="vul" d="M12 12 h40 v26 l-20 15 -20 -15 z"/>
+      <path class="stiksel-lijn trek" pathLength="100" d="M12 12 h40 v26 l-20 15 -20 -15 z"/>
+    </svg>
+    <div class="intro-wm">Beau Reworked</div>
+    <div class="intro-sub">one of a kind</div>
+  </div>
+
+  <!-- ster-symbolen voor reviews -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="ster" viewBox="0 0 24 24">
+        <path d="M12 1.8l3 6.4 6.8.9-5 4.7 1.3 6.7L12 17.3 5.9 20.5l1.3-6.7-5-4.7 6.8-.9z"/>
+      </symbol>
+      <linearGradient id="halveSter" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="50%" stop-color="#9e4c68"/>
+        <stop offset="50%" stop-color="#f0cbd7"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="kader">
+      <a class="wordmark" href="index.html" aria-label="Beau Reworked — home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="#f0cbd7"/>
+          <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="none" stroke="#9e4c68" stroke-width="3" stroke-dasharray="5.5 4.2" stroke-linecap="round"/>
+          <text x="32" y="35" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#9e4c68">b</text>
+        </svg>
+        <span class="wm-tekst"><span class="wm-beau">Beau</span><span class="wm-rew">Reworked</span></span>
+      </a>
+      <nav class="nav" aria-label="Hoofdmenu">
+        <button class="nav-sluit" aria-label="Menu sluiten">✕</button>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="over-beau.html">Over Beau</a>
+        <a href="contact.html">Contact</a>
+        <a class="knop knop--roze" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Stuur een DM ↗</a>
+      </nav>
+      <button class="menu-knop" aria-expanded="false" aria-label="Menu openen">Menu</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="kader">
+        <div class="hero-tekst">
+          <p class="kicker reveal">Upcycled fashion · met de hand gemaakt</p>
+          <h1 class="reveal" style="--i:1">
+            <span class="r1">Niemand draagt</span>
+            <span class="r2">wat <em class="stik">jij</em> draagt.</span>
+          </h1>
+          <p class="hero-lead reveal" style="--i:2">
+            Ik ben Beau. Ik geef bestaande kleding een tweede leven: met de hand
+            herwerkt tot stukken met een eigen verhaal. Van elk item bestaat er
+            precies één — en die is van jou.
+          </p>
+          <div class="hero-cta reveal" style="--i:3">
+            <a class="knop knop--vol" href="lookbook.html">Bekijk het lookbook</a>
+            <a class="knop knop--lijn" href="contact.html">Stuur een berichtje</a>
+          </div>
+          <p class="hero-voetnoot reveal" style="--i:4">
+            <span class="sterretjes" aria-hidden="true">★★★★★</span>
+            <span>Meer dan twintig lieve berichtjes uit de DM&rsquo;s</span>
+          </p>
+        </div>
+
+        <div class="collage" aria-label="Reworked items van Beau">
+          <figure class="patch patch--a reveal" data-diepte="1">
+            <span class="speld" aria-hidden="true"></span>
+            <img src="assets/img/tanktop-creme-parijs.jpg" alt="Crème ribbed tanktop met handgestikte witte patch, gedragen op straat in Parijs" width="1170" height="1560" fetchpriority="high">
+            <figcaption><span>№ 02 — parijs</span><span>one of a kind</span></figcaption>
+          </figure>
+          <figure class="patch patch--b reveal" style="--i:1" data-diepte="1.6">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/img/tanktop-wit-denim-logo-portret.jpg" alt="Witte tanktop met denim patch, met de hand gestikt" width="1125" height="1500">
+            <figcaption><span>№ 07 — atelier</span><span>reworked</span></figcaption>
+          </figure>
+          <figure class="patch patch--c reveal" style="--i:2" data-diepte="2.2">
+            <span class="speld" aria-hidden="true"></span>
+            <img src="assets/img/jeans-monogram-backpocket.jpg" alt="Grijze jeans met roze monogram back pocket, detail van het stikwerk" width="1170" height="1560">
+            <figcaption><span>№ 04 — detail</span><span>handwerk</span></figcaption>
+          </figure>
+          <p class="hand reveal" style="--i:3" data-diepte="0.7"><span class="pijl" aria-hidden="true">⤵</span>elk stuk = er &eacute;&eacute;n&nbsp;&hearts;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-baan">
+        <span>one of a kind <i>✂</i></span>
+        <span>reworked by hand <i>♡</i></span>
+        <span>geen massaproductie <i>✂</i></span>
+        <span>met liefde gemaakt <i>♡</i></span>
+        <span>voor jou, door Beau <i>✂</i></span>
+        <span>duurzaam &amp; uniek <i>♡</i></span>
+      </div>
+    </div>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ MANIFEST ============ -->
+    <section class="sectie sectie--strak" id="manifest">
+      <div class="kader">
+        <p class="kicker reveal">Wat is reworked?</p>
+        <p class="manifest reveal" style="--i:1">
+          Bestaande kleding
+          <img class="inline-foto" src="assets/img/jeans-blauw-oranje-logo-detail.jpg" alt="Detail van een blauwe jeans met oranje handgestikte patch">
+          krijgt bij mij een tweede leven: ik torn, knip en stik
+          <img class="inline-foto" src="assets/img/tanktop-wit-monogram-pocket.jpg" alt="Witte tanktop met roze monogram-zakje">
+          tot er iets ontstaat dat niemand anders heeft
+          <img class="inline-foto" src="assets/img/jurkje-creme-denim-logo-detail.jpg" alt="Crème top met lichtblauwe denim patch en ruffle rokje">
+          — duurzaam, maar nooit saai.
+        </p>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ LOOKBOOK PREVIEW ============ -->
+    <section class="sectie" id="atelier">
+      <div class="kader">
+        <div class="kop-rij">
+          <div>
+            <p class="kicker reveal">Het lookbook</p>
+            <h2 class="reveal" style="--i:1">Uit het <span class="stik">atelier</span></h2>
+          </div>
+          <p class="kop-sub reveal" style="--i:2">Een greep uit recente stukken. Alles met de hand herwerkt — en op is echt op.</p>
+        </div>
+
+        <div class="preview-grid">
+          <a class="lb-kaart p1 reveal" href="lookbook.html">
+            <img src="assets/img/tanktop-zwart-denim-logo-trap.jpg" alt="Zwarte tanktop met grijze denim patch, gefotografeerd op een marmeren trap" loading="lazy" width="1170" height="1560">
+            <span class="lb-info"><span>№ 01 · tanktop</span><i>one of a kind</i></span>
+          </a>
+          <a class="lb-kaart p2 reveal" style="--i:1" href="lookbook.html" data-speed="-0.045">
+            <img src="assets/img/jurkje-creme-denim-logo-stoel.jpg" alt="Crème top met lichtblauwe denim patch en ruffle rokje, zittend op een groene fauteuil" loading="lazy" width="1170" height="1560">
+            <span class="lb-info"><span>№ 08 · setje</span><i>one of a kind</i></span>
+          </a>
+          <a class="lb-kaart p3 reveal" style="--i:2" href="lookbook.html" data-speed="0.05">
+            <img src="assets/img/jeans-monogram-riemlussen-detail.jpg" alt="Detail van jeans met roze monogram riemlussen onder een lichtroze shirt" loading="lazy" width="1170" height="1560">
+            <span class="lb-info"><span>№ 10 · denim</span><i>handwerk</i></span>
+          </a>
+          <a class="lb-kaart p4 reveal" href="lookbook.html" data-speed="0.035">
+            <img src="assets/img/tanktop-wit-roze-hart-portret.jpg" alt="Witte tanktop met roze satijnen hart-patch" loading="lazy" width="1170" height="1560">
+            <span class="lb-info"><span>№ 11 · tanktop</span><i>one of a kind</i></span>
+          </a>
+          <a class="lb-kaart p5 reveal" style="--i:1" href="lookbook.html" data-speed="-0.03">
+            <img src="assets/img/tanktop-oranje-logo-container.jpg" alt="Witte tanktop met oranje patch en denim minirok voor een blauwe container" loading="lazy" width="1170" height="1560">
+            <span class="lb-info"><span>№ 09 · op straat</span><i>one of a kind</i></span>
+          </a>
+          <a class="lb-kaart p6 reveal" style="--i:2" href="lookbook.html" data-speed="0.055">
+            <img src="assets/img/longsleeve-zwart-denim-hart-trap.jpg" alt="Zwarte longsleeve met lichtblauw denim hart, staand op een trap" loading="lazy" width="1170" height="1560">
+            <span class="lb-info"><span>№ 05 · longsleeve</span><i>one of a kind</i></span>
+          </a>
+        </div>
+
+        <p class="midden reveal"><a class="knop knop--vol" href="lookbook.html">Bekijk het volledige lookbook</a></p>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ PROCES ============ -->
+    <section class="sectie sectie--creme2" id="proces">
+      <div class="kader">
+        <div class="kop-rij">
+          <div>
+            <p class="kicker reveal">Van vondst tot statement</p>
+            <h2 class="reveal" style="--i:1">Zo ontstaat een <em>one of a kind</em></h2>
+          </div>
+          <a class="knop knop--lijn reveal" style="--i:2" href="over-beau.html">Lees over het proces</a>
+        </div>
+        <div class="proces-rij">
+          <article class="stap reveal">
+            <span class="nr">Stap 01</span>
+            <h3>De vondst</h3>
+            <p>Een item met potentie: een verwaarloosde klassieker, een mooie stof, een vergeten lieveling uit je kast.</p>
+          </article>
+          <article class="stap reveal" style="--i:1">
+            <span class="nr">Stap 02</span>
+            <h3>Het idee</h3>
+            <p>Kleuren, vormen en details bij elkaar zoeken tot het klopt. Soms brutaal, altijd doordacht.</p>
+          </article>
+          <article class="stap reveal" style="--i:2">
+            <span class="nr">Stap 03</span>
+            <h3>Tornen &amp; stikken</h3>
+            <p>Met de hand uit elkaar gehaald en opnieuw opgebouwd — met aandacht voor elk stiksel.</p>
+          </article>
+          <article class="stap reveal" style="--i:3">
+            <span class="nr">Stap 04</span>
+            <h3>One of a kind</h3>
+            <p>Eén stuk, één verhaal, één eigenaar. Zodra het weg is, komt het nooit meer terug.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ OVER TEASER ============ -->
+    <section class="sectie sectie--strak" id="over">
+      <div class="kader over-teaser">
+        <div class="portret-placeholder reveal">
+          <span class="label">portret volgt</span>
+          <p>Hier komt binnenkort een foto van Beau — het gezicht achter elk stiksel.</p>
+          <p class="hand">tot zo in het atelier&nbsp;♡</p>
+        </div>
+        <div>
+          <p class="kicker reveal">De maakster</p>
+          <blockquote class="groot reveal" style="--i:1">
+            &ldquo;In plaats van nieuwe kleding te produceren, laat ik zien hoeveel
+            potentie er al bestaat. Geen massaproductie, maar unieke stukken die
+            met aandacht zijn gemaakt.&rdquo;
+            <footer>— Beau · maakster &amp; oprichter</footer>
+          </blockquote>
+          <p class="reveal" style="--i:2; margin-top:1.6rem"><a class="knop knop--lijn" href="over-beau.html">Maak kennis met Beau</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="sectie" id="reviews" aria-label="Reviews van dragers">
+      <div class="kader">
+        <div class="kop-rij">
+          <div>
+            <p class="kicker reveal">Liefde uit de DM&rsquo;s</p>
+            <h2 class="reveal" style="--i:1">Wat dragers <span class="stik">zeggen</span></h2>
+          </div>
+          <p class="kop-sub reveal" style="--i:2">Elk berichtje verbatim, zoals het binnenkwam. Beweeg eroverheen om te pauzeren.</p>
+        </div>
+      </div>
+
+      <div class="review-marquee reveal">
+        <div class="review-baan">
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Super blij met mijn reworked item van Beau! Je merkt echt dat er veel aandacht en liefde in elk kledingstuk zit. Het leuke vind ik dat je iets draagt wat niemand anders heeft. Beau denkt goed mee over je wensen en het contact via DM is persoonlijk en fijn. Echt een aanrader als je houdt van unieke kleding met een verhaal.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Wat een leuk concept! Ik vind het heel tof dat oude kledingstukken een tweede leven krijgen en dat daar zulke mooie nieuwe items uit ontstaan. Beau heeft echt oog voor stijl en maakt iets wat helemaal bij je past. Het contact was gezellig en persoonlijk, precies wat je verwacht bij een klein merk.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Beau heeft echt talent om van een gewoon kledingstuk iets bijzonders te maken. Je ziet dat ze niet zomaar wat aanpast, maar echt kijkt naar kleuren, vormen en wat mooi bij elkaar past. Het eindresultaat voelt heel persoonlijk en uniek.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Echt een aanrader voor iedereen die van mode houdt maar ook bewuster wil shoppen. Beau maakt prachtige stukken en stopt duidelijk veel tijd in de details. Mijn kledingstuk voelt speciaal omdat ik weet dat het met de hand is aangepast en niet zomaar uit een winkel komt.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Ik ben echt fan van het idee achter Beau Reworked. Het is zo leuk om kleding te dragen die een verhaal heeft. Mijn item is uniek, mooi afgewerkt en precies de uitstraling die ik zocht. Ik ga zeker nog vaker iets laten maken.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Mijn bestelling kwam super mooi uit en ik ben er elke keer weer blij mee als ik het draag. Vooral het idee dat een bestaand kledingstuk opnieuw gebruikt wordt in plaats van weggegooid, vind ik heel waardevol. Daarnaast ziet het er gewoon ontzettend leuk uit.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="4,5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="url(#halveSter)"/></svg></span>
+            <p>&ldquo;Een heel mooi en creatief kledingstuk ontvangen. De stijl is precies wat ik hoopte en ik krijg er veel complimenten over. Contact via DM was persoonlijk en gezellig. Soms duurde een reactie iets langer, maar dat vind ik bij een klein bedrijfje ook wel begrijpelijk.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Beau maakt precies het soort kleding waar ik naar op zoek ben: uniek, stijlvol en niet hetzelfde als wat je overal in de winkels ziet. Het hele proces was leuk om mee te maken en het eindresultaat is nog mooier geworden dan ik had gedacht.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Een hele fijne ervaring gehad met Beau Reworked. Ze is ontzettend creatief, denkt goed mee en levert echt iets bijzonders af. Voor iedereen die houdt van fashion, maar ook graag iets unieks draagt, is dit echt een aanrader.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="4,5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="url(#halveSter)"/></svg></span>
+            <p>&ldquo;Super tevreden met mijn item van Beau. Het ziet er origineel uit en de kwaliteit is goed. Ik vind het leuk dat je via DM persoonlijk contact hebt en samen kunt kijken naar wat mogelijk is. Zeker een aanrader als je iets anders wilt dan de standaard kleding uit winkels.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Je merkt gewoon dat Beau plezier heeft in wat ze doet. Dat zie je terug in het eindresultaat. Elk detail klopt en het kledingstuk heeft echt een eigen uitstraling gekregen. Ik draag het met veel plezier.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+        </div>
+
+        <div class="review-baan review-baan--terug">
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Ik had al een tijdje gezocht naar iets unieks wat niet iedereen draagt en kwam toen Beau Reworked tegen. Het resultaat is nog mooier geworden dan ik had verwacht. De details, de afwerking en het idee achter het kledingstuk maken het echt bijzonder. Ik krijg er iedere keer complimenten over.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Mijn jas laten reworken door Beau en ik ben er echt heel blij mee. Ik had een jas die ik bijna niet meer droeg, maar nu is het één van mijn favoriete items geworden. Zo leuk om iets wat al in je kast hing weer helemaal nieuw te laten voelen.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Ik hou van kleding die net even anders is en dat is precies wat Beau maakt. Geen standaard fast fashion, maar echt een item met karakter. De communicatie verliep super makkelijk via DM en ik werd goed meegenomen in het proces. Heel blij met mijn aankoop!&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="4,5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="url(#halveSter)"/></svg></span>
+            <p>&ldquo;Heel blij met mijn bestelling! Het item is prachtig geworden en de stijl past perfect bij mij. Het enige kleine puntje was dat ik iets langer moest wachten dan verwacht, maar het resultaat maakte dat helemaal goed. Je merkt dat Beau kwaliteit belangrijker vindt dan snel iets afleveren.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Vanaf het eerste contact voelde het al goed. Beau luistert naar wat je mooi vindt en denkt mee zonder haar eigen creativiteit te verliezen. Dat maakt het juist zo leuk. Het eindresultaat is een kledingstuk dat helemaal eigen voelt.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Ik zag Beau Reworked voorbij komen en was meteen enthousiast. De combinatie van duurzaamheid en mode spreekt mij heel erg aan. Het item dat ik heb ontvangen is echt uniek en van goede kwaliteit. Je merkt dat Beau passie heeft voor wat ze doet.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Zo blij met mijn nieuwe favoriete kledingstuk! Het is echt leuk om iets te dragen waarvan je weet dat het met de hand gemaakt en aangepast is. Beau heeft een hele mooie kijk op mode en maakt echt items die eruit springen.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Wat een creatief en mooi merk. Ik vind het inspirerend hoe Beau bestaande kleding transformeert naar iets nieuws. Het voelt veel persoonlijker dan gewoon kleding kopen in een winkel. Mijn item heeft echt een speciaal plekje in mijn kast gekregen.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Mijn kledingstuk is helemaal geworden zoals ik hoopte. Ik vind vooral de kleine details heel mooi, omdat je ziet hoeveel aandacht erin zit. Het is niet zomaar een aangepast kledingstuk, maar echt een nieuw ontwerp.&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+          <article class="review-kaart">
+            <span class="sterren" aria-label="5 van 5 sterren"><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg><svg><use href="#ster" fill="currentColor"/></svg></span>
+            <p>&ldquo;Beau Reworked is echt een leuk voorbeeld van hoe duurzaam ook heel fashionable kan zijn. Mijn item is trendy, uniek en voelt veel specialer dan iets wat ik nieuw uit een winkel zou kopen. Heel blij mee!&rdquo;</p>
+            <span class="bron">via instagram dm</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ INSTAGRAM ============ -->
+    <section class="sectie sectie--strak" id="instagram">
+      <div class="kader">
+        <div class="kop-rij">
+          <div>
+            <p class="kicker reveal">@beaureworked</p>
+            <h2 class="reveal" style="--i:1">Volg het <span class="stik">atelier</span></h2>
+          </div>
+          <p class="kop-sub reveal" style="--i:2">Nieuwe stukken, passessies en behind-the-scenes: alles verschijnt eerst op Instagram.</p>
+        </div>
+        <div class="insta-grid">
+          <a class="reveal" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">
+            <img src="assets/img/koningsdag-vriendinnen-fun.jpg" alt="Twee vriendinnen op Koningsdag, één in een reworked tanktop" loading="lazy" width="1024" height="1367">
+          </a>
+          <a class="reveal" style="--i:1" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">
+            <img src="assets/img/knit-top-parel-letters-straat.jpg" alt="Witte knit top met roze parel-letters, selfie op straat met ijsje" loading="lazy" width="1170" height="1560">
+          </a>
+          <a class="reveal" style="--i:2" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">
+            <img src="assets/img/tanktop-oranje-logo-container-2.jpg" alt="Witte tanktop met oranje patch en denim minirok voor een blauwe container" loading="lazy" width="1170" height="1560">
+          </a>
+          <a class="reveal" style="--i:3" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">
+            <img src="assets/img/duo-monogram-pockets.jpg" alt="Twee reworked items met roze monogram-zakjes, samen gedragen" loading="lazy" width="1170" height="1560">
+          </a>
+        </div>
+        <div class="socials-rij">
+          <a class="knop knop--roze reveal" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="knop knop--lijn reveal" style="--i:1" href="https://www.tiktok.com/discover/beau-reworked" target="_blank" rel="noopener">TikTok ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="draad-oversteek" aria-hidden="true"></div>
+
+    <!-- ============ SLOT CTA ============ -->
+    <section class="sectie sectie--strak" id="cta">
+      <div class="kader">
+        <div class="slot-cta reveal">
+          <p class="kicker" style="justify-content:center">Alles op aanvraag · exclusief via dm</p>
+          <h2>Zag je iets moois? <em>Stuur een berichtje.</em></h2>
+          <p>Niet te formeel, wel persoonlijk: zo werkt het bij Beau. Vraag naar een item uit het
+            lookbook, of laat je eigen kledingstuk herwerken tot iets wat helemaal bij jou past.</p>
+          <div class="hero-cta">
+            <a class="knop knop--roze" href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Open Instagram DM ↗</a>
+            <a class="knop knop--lijn" href="contact.html">Custom request</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="kader">
+      <div class="footer-grid">
+        <div>
+          <a class="wordmark" href="index.html" aria-label="Beau Reworked — home">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="#f0cbd7"/>
+              <path d="M10 12 h44 v28 l-22 16 -22 -16 z" fill="none" stroke="#9e4c68" stroke-width="3" stroke-dasharray="5.5 4.2" stroke-linecap="round"/>
+              <text x="32" y="35" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#9e4c68">b</text>
+            </svg>
+            <span class="wm-tekst"><span class="wm-beau">Beau</span><span class="wm-rew">Reworked</span></span>
+          </a>
+          <p>Upcycled fashion uit Nederland. Bestaande kleding, met de hand herwerkt
+            tot items die je nergens anders vindt. Van elk stuk bestaat er precies één.</p>
+        </div>
+        <div>
+          <div class="footer-kop">Ontdek</div>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="over-beau.html">Over Beau &amp; het proces</a></li>
+            <li><a href="contact.html">Contact &amp; custom requests</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-kop">Volg Beau</div>
+          <ul>
+            <li><a href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Instagram — @beaureworked ↗</a></li>
+            <li><a href="https://www.tiktok.com/discover/beau-reworked" target="_blank" rel="noopener">TikTok ↗</a></li>
+            <li><a href="https://www.instagram.com/beaureworked/" target="_blank" rel="noopener">Bestellen via DM ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-onder">
+        <span>© 2026 Beau Reworked — alle stukken uniek</span>
+        <span>Met de hand gemaakt, met liefde ♡</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

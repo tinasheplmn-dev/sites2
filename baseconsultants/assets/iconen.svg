@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Eigen set voor Base Consultants: lijndikte 1.7, rechte uiteinden, scherpe hoeken (past bij radius 2px) -->
+  <defs>
+    <style>symbol{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}</style>
+  </defs>
+  <!-- het merkteken: drie lagen van een fundament -->
+  <symbol id="i-laag" viewBox="0 0 24 24"><path d="M3 19.5h18M5 15h14M8 10.5h8"/><path d="M11 6h2" stroke-width="2.4"/></symbol>
+  <symbol id="i-pijl" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pijl-op" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3.5h4l1.6 4.4-2.3 1.5a11 11 0 0 0 6.3 6.3l1.5-2.3 4.4 1.6v4a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-persoon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></symbol>
+  <symbol id="i-vast" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.6 3.2-5.6 6.2-5.6 2.1 0 3.9.9 5 2.6"/><path d="M15 15.5l2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-koers" viewBox="0 0 24 24"><path d="M12 3v18M12 5h7l2 2.5L19 10h-7M12 12.5H5l-2 2.5 2 2.5h7"/></symbol>
+  <symbol id="i-wolk" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.5 9.6 4.5 4.5 0 0 0 7 18.5z"/><path d="M12 11v5M9.8 13.8L12 16l2.2-2.2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5V19h18V8.5h-9l-2-2z"/><path d="M3 11h18"/></symbol>
+  <symbol id="i-grafiek" viewBox="0 0 24 24"><path d="M3.5 20.5h17M6 17v-4M10.5 17V9M15 17v-6M19.5 17V5"/></symbol>
+  <symbol id="i-procent" viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></symbol>
+  <symbol id="i-reken" viewBox="0 0 24 24"><path d="M5.5 3h13v18h-13z"/><path d="M8.5 6h7v3.5h-7zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01" stroke-width="2"/></symbol>
+  <symbol id="i-weegschaal" viewBox="0 0 24 24"><path d="M12 3.5v17M7 20.5h10M4.5 7.5h15"/><path d="M4.5 7.5l-2.5 6h5zM19.5 7.5l-2.5 6h5z"/></symbol>
+  <symbol id="i-sleutel" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M18.5 4.5L21 7"/></symbol>
+  <symbol id="i-huis" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9v11.5h12V9"/><path d="M10 20.5V15h4v5.5"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8V11c0 4.8-3.2 8.3-7.5 10-4.3-1.7-7.5-5.2-7.5-10V5.8z"/><path d="M8.7 12l2.3 2.3 4.4-4.5"/></symbol>
+  <symbol id="i-zegel" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="6"/><path d="M8.5 14.5L7 21l5-2.5 5 2.5-1.5-6.5"/><path d="M9.6 9.6l1.7 1.7 3.2-3.3"/></symbol>
+  <symbol id="i-splits" viewBox="0 0 24 24"><path d="M12 21v-7.5L5.5 7M12 13.5L18.5 7"/><path d="M4 11V5.5h5.5M20 11V5.5h-5.5"/></symbol>
+  <symbol id="i-locatie" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-vink" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 7"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17z"/><path d="M8 10.5V17M8 7.3v.01M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.4.9 2.4 2.7V17" stroke-width="1.9"/></symbol>
+  <symbol id="i-citaat" viewBox="0 0 24 24"><path d="M3 18.5v-5.2C3 9 5.2 6.4 9.5 5.5l.6 1.6C7.7 8 6.6 9.5 6.5 11.5H10v7zM13.5 18.5v-5.2c0-4.3 2.2-6.9 6.5-7.8l.6 1.6c-2.4.9-3.5 2.4-3.6 4.4h3.5v7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h11"/></symbol>
+  <symbol id="i-sluit" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+  <symbol id="i-gebouw" viewBox="0 0 24 24"><path d="M4.5 21V4h10v17M14.5 9h5v12M2.5 21h19"/><path d="M7.5 7.5h4M7.5 11h4M7.5 14.5h4M17 12.5v.01M17 16v.01" stroke-width="1.9"/></symbol>
+  <symbol id="i-hart" viewBox="0 0 24 24"><path d="M12 20s-8.5-4.9-8.5-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8.5 2.3C20.5 15.1 12 20 12 20z"/></symbol>
+  <symbol id="i-boek" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 3.5 4.5v14c4 0 6.5.5 8.5 2 2-1.5 4.5-2 8.5-2v-14c-4 0-6.5.5-8.5 2zM12 6.5v14"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M3.5 10.5h10M3.5 13.5h10"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-zandloper" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7.5 3c0 5 9 5 9 9s-9 4-9 9M16.5 3c0 5-9 5-9 9s9 4 9 9"/></symbol>
+  <symbol id="i-document" viewBox="0 0 24 24"><path d="M5.5 2.5h9l4 4v15h-13z"/><path d="M14.5 2.5v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
+  <symbol id="i-gesprek" viewBox="0 0 24 24"><path d="M3.5 4.5h12v8.5h-6l-3.5 3v-3H3.5z"/><path d="M15.5 8.5h5V17h-2.5v2.5L14.5 17h-4.5v-1.5"/></symbol>
+  <symbol id="i-loon" viewBox="0 0 24 24"><path d="M2.5 6.5h19v11h-19z"/><circle cx="12" cy="12" r="2.6"/><path d="M5.5 9.5v5M18.5 9.5v5"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12l-2.5 4 2.5 4H5"/></symbol>
+  <symbol id="i-kinderen" viewBox="0 0 24 24"><circle cx="8" cy="6.5" r="2.5"/><circle cx="16.5" cy="9" r="2"/><path d="M3.5 20.5c.3-4.5 2-7 4.5-7s4.2 2.5 4.5 7M13 20.5c.2-3.3 1.4-5.5 3.5-5.5s3.3 2.2 3.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
