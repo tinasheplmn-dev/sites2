@@ -69,12 +69,12 @@ em{font-style:italic}h1 em,h2 em{color:var(--tweede)}.donker h2 em,.hero h1 em,.
 .mobiel-menu nav a{display:block;padding:.62rem 0;font-family:var(--display);font-size:1.75rem;line-height:1.2;border-bottom:1px solid var(--lijn-d)}
 .mobiel-menu .knop{margin-top:auto}
 /* hero: schuifdeuren openen de kamer */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--inkt);color:#fff;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--inkt);color:#fff;overflow:hidden}
 .hero-beeld,.kop-beeld{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero picture,.kop picture{display:contents}
 @media (min-width:861px){.hero .hero-beeld{width:114%;max-width:none;left:0;object-position:0 40%}}
 .hero-sluier{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,26,25,.72) 0%,rgba(24,26,25,0) 22%),linear-gradient(90deg,rgba(24,26,25,.92) 0%,rgba(24,26,25,.8) 34%,rgba(24,26,25,.25) 62%,rgba(24,26,25,0) 78%),linear-gradient(0deg,rgba(24,26,25,.72) 0%,rgba(24,26,25,0) 42%)}
-.hero-in{position:relative;z-index:2;padding-block:11rem 8.5rem}
+.hero-in{position:relative;z-index:2;padding-block:9.5rem 10rem}
 .hero h1{font-size:var(--fs-hero);margin-bottom:1.4rem;color:#fff;line-height:1.02}.hero h1 .regel{display:block}
 .hero .punten{color:#fff;margin-bottom:.4rem}
 .bewijs{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin-top:1.5rem;font-size:1rem;color:#fff}
@@ -88,8 +88,8 @@ html.js:not(.klaar) .deur.r{animation-name:deurR}
 @keyframes deurL{to{transform:translateX(-101%);visibility:hidden}}@keyframes deurR{to{transform:translateX(101%);visibility:hidden}}
 html.js:not(.klaar) .hero [data-hero-item]{--hero-vertraging:1s}
 /* koppen subpagina's */
-.kop{position:relative;min-height:clamp(560px,82svh,860px);display:flex;align-items:flex-end;color:#fff;background:var(--inkt);overflow:hidden}
-.kop-in{position:relative;z-index:2;padding-block:10.5rem clamp(2.2rem,4vw,3.5rem)}
+.kop{position:relative;min-height:clamp(560px,82svh,860px);display:flex;align-items:center;color:#fff;background:var(--inkt);overflow:hidden}
+.kop-in{position:relative;z-index:2;padding-block:9rem 4rem}
 .kop h1{color:#fff;margin-bottom:1rem}.kop .lead{color:#f1f0ea;max-width:52ch}
 .kop .hero-sluier{background:linear-gradient(180deg,rgba(24,26,25,.68) 0%,rgba(24,26,25,0) 24%),linear-gradient(90deg,rgba(24,26,25,.88) 0%,rgba(24,26,25,.7) 40%,rgba(24,26,25,.15) 72%),linear-gradient(0deg,rgba(24,26,25,.62) 0%,rgba(24,26,25,0) 50%)}
 /* USP: stalenlabels */
@@ -223,7 +223,7 @@ dialog.groot{border:0;background:rgba(20,22,21,.96);width:100vw;height:100dvh;ma
 @media (max-width:860px){
  .nav{display:none}.menuknop{display:grid}.topbalk .links{display:none}.topbalk .wrap{justify-content:center}.hoofd{min-height:72px}.logo img{height:54px}
  .hero-sluier,.kop .hero-sluier{background:linear-gradient(0deg,rgba(24,26,25,.95) 0%,rgba(24,26,25,.86) 52%,rgba(24,26,25,.1) 76%,rgba(24,26,25,.3) 100%)}
- .hero-in{padding-top:9rem;padding-bottom:4.8rem}.buiten-mobiel{display:none!important}.kop-in{padding-top:9rem}.twee,.team,.slot-rooster,.bord-rooster{grid-template-columns:minmax(0,1fr)}
+ .hero-in{padding-top:7.5rem;padding-bottom:5.5rem}.buiten-mobiel{display:none!important}.kop-in{padding-top:9rem}.twee,.team,.slot-rooster,.bord-rooster{grid-template-columns:minmax(0,1fr)}
  .labels,.stemmen,.stem-rij{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:1rem;scrollbar-width:none}.labels::-webkit-scrollbar,.stemmen::-webkit-scrollbar{display:none}
  .labels>*,.stem-rij>*,.stemmen>.stem-groot{flex:0 0 84%;scroll-snap-align:center}.stem-rij{display:contents}.labels{margin-top:-3.2rem}
  .stem-groot{border-radius:var(--r);padding-top:2rem}

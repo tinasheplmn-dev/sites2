@@ -138,6 +138,13 @@
 
      Verschil met reveal.js: dat toonde na 1,2 s hoe dan ook ALLES, ook
      onder de vouw, waardoor daar niets meer bewoog bij het scrollen. */
+  /* Vangnet: een stagger-ouder zonder data-rev zou zijn kinderen voor altijd
+     verborgen houden (de CSS wacht op .in, en alleen [data-rev] krijgt .in).
+     Geef zo'n ouder daarom hier alsnog data-rev. Dit ging twee keer mis
+     (dec 2026): kaartrijen bleven leeg terwijl de koppen er wel stonden. */
+  [].slice.call(document.querySelectorAll('[data-stagger]:not([data-rev])')).forEach(function (el) {
+    el.setAttribute('data-rev', '');
+  });
   var wachtend = [].slice.call(document.querySelectorAll('[data-rev]'));
 
   /* Na de reveal (600 ms plus maximaal 560 ms stagger) zet .af de
@@ -155,8 +162,10 @@
   }
 
   function inBeeld(el, grens) {
+    /* Alles wat boven de grens ligt telt, dus ook wat al voorbij gescrold is:
+       wie snel doorscrolt en terugkomt mag geen lege plek aantreffen. */
     var r = el.getBoundingClientRect();
-    return r.top < grens && r.bottom > -40;
+    return r.top < grens;
   }
 
   function controleer() {
@@ -206,6 +215,9 @@
     /* Vangnet 4b: na 1,2 s mag niets dat in beeld staat nog verborgen zijn.
        Is dat toch zo, dan is er iets mis en tonen we alles. */
     setTimeout(function () {
+      /* Eerst nog een gewone controle: zo telt alleen wat daarna nog vastzit
+         als storing, en blijft de rest van de pagina gewoon animeren. */
+      controleer();
       var vast = [].slice.call(document.querySelectorAll('[data-rev]:not(.in)'))
         .some(function (el) { return inBeeld(el, window.innerHeight); });
       if (vast) {
