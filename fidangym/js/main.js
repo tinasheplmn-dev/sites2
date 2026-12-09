@@ -9,6 +9,12 @@
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var R = window.FG_ROOSTER || {};
 
+  /* wie al een proefles heeft gepland, ziet in het menu "Mijn proefles" */
+  try {
+    var pl = JSON.parse(localStorage.getItem('fidangym-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
+
   /* menu sluiten met het kruisje */
   var sluit = document.querySelector('[data-menusluit]');
   if (sluit) sluit.addEventListener('click', function () { var k = document.querySelector('[data-menuknop]'); if (k) k.click(); });
