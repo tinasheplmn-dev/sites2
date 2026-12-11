@@ -138,7 +138,9 @@
 
      Verschil met reveal.js: dat toonde na 1,2 s hoe dan ook ALLES, ook
      onder de vouw, waardoor daar niets meer bewoog bij het scrollen. */
-  var wachtend = [].slice.call(document.querySelectorAll('[data-rev]'));
+  /* ook [data-stagger] zonder eigen data-rev: anders wachten die kinderen
+     op een .in die nooit komt en blijven ze onzichtbaar */
+  var wachtend = [].slice.call(document.querySelectorAll('[data-rev], [data-stagger]'));
 
   /* Na de reveal (600 ms plus maximaal 560 ms stagger) zet .af de
      reveal-transitie uit, zodat .lift en [data-kantel] hun eigen korte
@@ -163,7 +165,9 @@
     if (!wachtend.length) return;
     var grens = window.innerHeight * 0.92;
     wachtend = wachtend.filter(function (el) {
-      if (inBeeld(el, grens)) { onthul(el); return false; }
+      /* ook wat al voorbij is: bij snel vegen op iPad en iPhone komen er
+         onderweg te weinig scroll-events, en dan bleef een sectie leeg */
+      if (el.getBoundingClientRect().top < grens) { onthul(el); return false; }
       return true;
     });
   }
@@ -206,10 +210,10 @@
     /* Vangnet 4b: na 1,2 s mag niets dat in beeld staat nog verborgen zijn.
        Is dat toch zo, dan is er iets mis en tonen we alles. */
     setTimeout(function () {
-      var vast = [].slice.call(document.querySelectorAll('[data-rev]:not(.in)'))
+      var vast = [].slice.call(document.querySelectorAll('[data-rev]:not(.in), [data-stagger]:not(.in)'))
         .some(function (el) { return inBeeld(el, window.innerHeight); });
       if (vast) {
-        document.querySelectorAll('[data-rev]:not(.in)').forEach(onthul);
+        document.querySelectorAll('[data-rev]:not(.in), [data-stagger]:not(.in)').forEach(onthul);
         wachtend = [];
         geefOp();
       }
