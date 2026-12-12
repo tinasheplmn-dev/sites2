@@ -175,6 +175,22 @@ strong { font-weight: 650; color: var(--inkt); }
 .hoofdnav ul a:hover::after, .hoofdnav ul a[aria-current="page"]::after { transform: scaleX(1); }
 .hoofdnav ul a[aria-current="page"] { color: var(--merk-tekst); }
 .hoofdnav .knop { min-height: 50px; padding: .75rem 1.3rem; font-size: .98rem; }
+.balk .logo { flex: none; }
+.hoofdnav ul li { flex: none; }
+.hoofdnav ul a, .hoofdnav .knop { white-space: nowrap; }
+/* smaller dan iPad liggend: menuknop, anders past het menu niet op één regel */
+@media (max-width: 1010px) {
+  .hoofdnav ul, .hoofdnav .knop { display: none; }
+  .menuknop { display: inline-flex; }
+}
+/* tablet liggend (iPad): menu compacter zodat elk item op één regel past */
+@media (min-width: 1011px) and (max-width: 1240px) {
+  .balk .wrap { gap: 1rem; }
+  .hoofdnav { gap: 1rem; }
+  .hoofdnav ul { gap: .9rem; }
+  .hoofdnav ul a { font-size: .94rem; }
+  .hoofdnav .knop { min-height: 46px; padding: .6rem 1rem; font-size: .93rem; gap: .45rem; }
+}
 .menuknop { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; color: var(--inkt); border: 1.5px solid var(--lijn); border-radius: var(--radius); }
 .menuknop .ikoon { width: 24px; height: 24px; }
 
