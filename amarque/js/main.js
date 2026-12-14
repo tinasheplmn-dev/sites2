@@ -384,9 +384,9 @@
     else {
       if (stip) stip.classList.add('dicht');
       var morgen = (dag + 1) % 7;
-      if (werkdag && uur < 8) open.textContent = 'Vandaag bereikbaar vanaf 08.00 uur';
-      else if (morgen >= 1 && morgen <= 5 && !(dag === 5)) open.textContent = 'Morgen weer bereikbaar vanaf 08.00 uur';
-      else open.textContent = 'Maandag weer bereikbaar vanaf 08.00 uur';
+      if (werkdag && uur < 8) open.textContent = 'Vandaag bereikbaar vanaf 08.00';
+      else if (morgen >= 1 && morgen <= 5 && !(dag === 5)) open.textContent = 'Morgen bereikbaar vanaf 08.00';
+      else open.textContent = 'Maandag bereikbaar vanaf 08.00';
     }
   }
 

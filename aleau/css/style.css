@@ -569,3 +569,38 @@ td.bedrag { white-space: nowrap; font-weight: 700; color: var(--inkt); }
 @media (max-width: 860px) { .kenmerken.drie { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 641px) and (max-width: 860px) { .kenmerken.drie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .gegevens .lijst a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* ---------- feedback 7 dec: hero-inhoud hoger, bullets onder elkaar; subpagina's: titel op één regel, bullets naast elkaar ---------- */
+.hero { align-items: start; }
+.hero .wrap { padding-block: calc(42px + 88px + clamp(1.5rem, 5vh, 3.2rem)) clamp(3rem, 8vh, 6rem); }
+.hero .hero-bullets { grid-template-columns: minmax(0, max-content); gap: .7rem; }
+.paginakop { align-items: start; }
+.paginakop .wrap { padding-block: calc(42px + 88px + clamp(1.5rem, 5vh, 3.2rem)) clamp(2.8rem, 7vh, 5rem); }
+.paginakop h1 { max-width: none; }
+.paginakop .hero-bullets { display: flex; flex-wrap: wrap; gap: .8rem 2.2rem; }
+@media (min-width: 861px) {
+  .paginakop h1 { white-space: nowrap; font-size: clamp(2.5rem, 4.3vw + .3rem, 4.4rem); }
+}
+@media (max-width: 860px) {
+  .hero .wrap, .paginakop .wrap { padding-top: calc(42px + 74px + 2rem); }
+  .paginakop .hero-bullets { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+}
+@media (max-width: 640px) {
+  .hero::before { background: linear-gradient(180deg, rgba(5, 12, 30, .92) 0%, rgba(5, 12, 30, .8) 58%, rgba(5, 12, 30, .35) 100%); }
+  .sonar { top: 82%; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .paginakop .hero-bullets { gap: .6rem 1.1rem; flex-wrap: nowrap; }
+  .paginakop .hero-bullets li { font-size: .92rem; gap: .5rem; }
+  .paginakop .hero-bullets .mt { width: 30px; height: 30px; }
+  .paginakop .hero-bullets .mt .icoon { width: 16px; height: 16px; }
+}
+@media (min-width: 861px) { .slot h2, .sectie h2, .lekzoeker h2 { white-space: nowrap; } }
+.slot h2 { max-width: none; font-size: clamp(2rem, 2.8vw + .5rem, 3.2rem); }
+.lekzoeker h2 { font-size: clamp(1.8rem, 2vw + .5rem, 2.5rem); }
+.kenmerk h3 { font-size: 1.3rem; }
+@media (min-width: 861px) and (max-width: 1100px) { .split-tekst h2, .meta h2, .lekzoeker h2 { font-size: 1.7rem; } }
+@media (max-width: 860px) {
+  .paginakop h1 { white-space: nowrap; font-size: clamp(1.7rem, 7.7vw, 3.4rem); }
+}
+@media (max-width: 640px) { .hero h1 { font-size: clamp(1.75rem, 8.1vw, 2.6rem); } }

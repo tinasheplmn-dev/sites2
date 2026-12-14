@@ -238,6 +238,92 @@
   window.addEventListener('hashchange', openDoel);
   openDoel();
 
+  /* ---------- Guestplan op de site zelf ----------
+     Het reserveerscherm van Guestplan staat in een eigen kader: onderaan elke
+     pagina (desktop) en in een dialoog die elke reserveerknop opent. Elke knop
+     blijft een echte link naar hetzelfde scherm: zonder JavaScript, of als de
+     dialoog niet kan openen, gaat de bezoeker daar gewoon naartoe. Het iframe
+     wordt pas gevuld als de bezoeker erbij is, zodat de pagina licht blijft. */
+  var gpUrls = {};
+  try { gpUrls = JSON.parse(document.getElementById('gpdata').textContent); } catch (e) {}
+
+  function vulWidget(blok, moment) {
+    var url = gpUrls[moment] || gpUrls.diner;
+    var venster = blok && blok.querySelector('[data-gp-venster]');
+    if (!url || !venster) return false;
+    blok.querySelectorAll('[data-gp-moment]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.gpMoment === moment ? 'true' : 'false');
+    });
+    var extern = blok.querySelector('[data-gp-extern]');
+    if (extern) extern.href = url;
+    var frame = venster.querySelector('iframe');
+    if (frame && frame.dataset.moment === moment) return true;
+    venster.classList.add('laadt');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.title = 'Reserveren bij Barbu, via Guestplan';
+      frame.setAttribute('allow', 'payment');
+      frame.addEventListener('load', function () { venster.classList.remove('laadt'); });
+      venster.textContent = '';
+      venster.appendChild(frame);
+    }
+    frame.dataset.moment = moment;
+    frame.src = url;
+    /* laadt het scherm niet (netwerk), dan verdwijnt de laadtekst toch */
+    setTimeout(function () { venster.classList.remove('laadt'); }, 6000);
+    return true;
+  }
+
+  document.querySelectorAll('[data-gp]').forEach(function (blok) {
+    blok.querySelectorAll('[data-gp-moment]').forEach(function (b) {
+      b.addEventListener('click', function () { vulWidget(blok, b.dataset.gpMoment); });
+    });
+  });
+
+  /* het kader onderaan de pagina: vullen zodra het in de buurt komt */
+  var inlineGp = document.querySelector('[data-gp="inline"]');
+  if (inlineGp && 'IntersectionObserver' in window) {
+    var gpKijker = new IntersectionObserver(function (items) {
+      if (!items.some(function (it) { return it.isIntersecting; })) return;
+      gpKijker.disconnect();
+      if (window.matchMedia('(min-width: 901px)').matches) vulWidget(inlineGp, 'diner');
+    }, { rootMargin: '500px 0px' });
+    gpKijker.observe(inlineGp);
+  }
+
+  var dialoog = document.querySelector('[data-reserveer-dialoog]');
+  var dialoogGp = dialoog && dialoog.querySelector('[data-gp]');
+  if (dialoog && typeof dialoog.showModal === 'function') {
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[data-reserveer]');
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (link.hasAttribute('data-gp-extern')) return;          /* bewust in een nieuw tabblad */
+      var moment = link.dataset.reserveer;
+      var eigenBlok = link.closest('[data-gp]');
+      if (eigenBlok) {                                          /* de knop in het lege kader */
+        if (vulWidget(eigenBlok, moment)) e.preventDefault();
+        return;
+      }
+      if (!vulWidget(dialoogGp, moment)) return;
+      e.preventDefault();
+      if (menu && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        if (knop) knop.setAttribute('aria-expanded', 'false');
+      }
+      try { dialoog.showModal(); document.body.style.overflow = 'hidden'; }
+      catch (fout) { window.open(link.href, '_blank', 'noopener'); }
+    });
+    dialoog.addEventListener('close', function () { document.body.style.overflow = ''; });
+    /* een link als barbudenbosch.nl/#reserveer (of #reserveer-lunch) opent het scherm meteen */
+    var direct = /^#reserveer(?:-(diner|lunch|borrel))?$/.exec(location.hash);
+    if (direct && vulWidget(dialoogGp, direct[1] || 'diner')) {
+      try { dialoog.showModal(); document.body.style.overflow = 'hidden'; } catch (fout) {}
+    }
+    dialoog.addEventListener('click', function (e) {
+      if (e.target === dialoog || e.target.closest('[data-rd-sluit]')) dialoog.close();
+    });
+  }
+
   /* ---------- Contactformulier: nette mailto ----------
      Zonder JavaScript werkt de gewone mailto-action van het formulier;
      met JavaScript bouwen we een leesbaar bericht op. */

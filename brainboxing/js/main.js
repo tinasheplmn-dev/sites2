@@ -55,34 +55,6 @@
     });
   }
 
-  /* ---------- De ronde: klok telt terug van 3:00 terwijl je scrolt ---------- */
-  var ronde = document.querySelector('[data-ronde]');
-  if (ronde) {
-    var klok = ronde.querySelector('.klok');
-    var tijd = ronde.querySelector('[data-klok]');
-    var stappen = [].slice.call(ronde.querySelectorAll('[data-rstap]'));
-    var vorige = -1;
-    var zet = function () {
-      var lijst = ronde.querySelector('.stappen-ronde') || ronde;
-      var r = lijst.getBoundingClientRect();
-      var vh = window.innerHeight;
-      /* 0 als de eerste stap op 60% van het scherm staat, 1 als de laatste daar voorbij is */
-      var p = (vh * 0.6 - r.top) / Math.max(1, r.height);
-      p = Math.max(0, Math.min(1, p));
-      if (klok) klok.style.setProperty('--rp', p.toFixed(4));
-      var rest = Math.round(180 - p * 180);
-      if (tijd) tijd.textContent = Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0');
-      var n = Math.min(stappen.length - 1, Math.floor(p * stappen.length));
-      if (n !== vorige) {
-        stappen.forEach(function (s, k) { s.classList.toggle('nu', k === n); });
-        vorige = n;
-      }
-    };
-    window.addEventListener('scroll', zet, { passive: true });
-    window.addEventListener('resize', zet, { passive: true });
-    zet();
-  }
-
   /* ---------- Carrousel-pijlen (mobiel) ---------- */
   function schuif(id, richting) {
     var rij = document.getElementById(id);
@@ -115,36 +87,24 @@
     document.querySelectorAll('details[data-mobiel-dicht]').forEach(function (d) { d.open = false; });
   }
 
-  /* ---------- Proefles-formulier: bericht klaarzetten voor WhatsApp of mail ---------- */
-  var form = document.querySelector('[data-proefles]');
+  /* ---------- Wie al een proefles heeft staan, ziet in het menu "Mijn proefles" ---------- */
+  try {
+    var pl = JSON.parse(localStorage.getItem('brainboxing-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
+
+  /* ---------- Vraagformulier: bericht klaarzetten voor WhatsApp of mail ---------- */
+  var form = document.querySelector('[data-vraag]');
   if (form) {
-    var params = new URLSearchParams(location.search);
-    var les = params.get('les');
-    var select = form.querySelector('[name="les"]');
-    if (les && select) {
-      [].forEach.call(select.options, function (o) { if (o.value === les) select.value = les; });
-    }
     var bericht = function () {
       var d = new FormData(form);
-      var regels = [
-        'Hoi Peter, ik wil graag een gratis proefles bij BrainBoxing.',
-        '',
-        'Naam: ' + (d.get('naam') || '').trim(),
-        'Telefoon: ' + (d.get('telefoon') || '').trim(),
-        'Les: ' + (select ? select.options[select.selectedIndex].text : ''),
-        'Voorkeur: ' + (d.get('voorkeur') || 'maakt niet uit')
-      ];
-      var opm = (d.get('opmerking') || '').trim();
-      if (opm) regels.push('Opmerking: ' + opm);
-      return regels.join('\n');
+      return ['Hoi Peter, ik heb een vraag over BrainBoxing.', '', 'Naam: ' + (d.get('naam') || '').trim(), 'Telefoon: ' + (d.get('telefoon') || '').trim(), 'Vraag: ' + (d.get('vraag') || '').trim()].join('\n');
     };
     var controleer = function () {
       var ok = true;
       form.querySelectorAll('[required]').forEach(function (veld) {
         var fout = document.getElementById(veld.getAttribute('aria-describedby'));
-        var leeg = !veld.value.trim();
-        var fout2 = veld.type === 'tel' && veld.value.replace(/\D/g, '').length < 9;
-        var mis = leeg || fout2;
+        var mis = !veld.value.trim() || (veld.type === 'tel' && veld.value.replace(/\D/g, '').length < 9);
         veld.setAttribute('aria-invalid', mis ? 'true' : 'false');
         if (fout) fout.hidden = !mis;
         if (mis && ok) { veld.focus(); ok = false; }
@@ -165,7 +125,7 @@
     var mail = form.querySelector('[data-mail]');
     if (mail) mail.addEventListener('click', function () {
       if (!controleer()) return;
-      location.href = 'mailto:peter@brainboxing.nl?subject=' + encodeURIComponent('Proefles BrainBoxing') + '&body=' + encodeURIComponent(bericht());
+      location.href = 'mailto:peter@brainboxing.nl?subject=' + encodeURIComponent('Vraag over BrainBoxing') + '&body=' + encodeURIComponent(bericht());
       klaar();
     });
   }

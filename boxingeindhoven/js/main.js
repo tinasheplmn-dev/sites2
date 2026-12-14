@@ -6,8 +6,6 @@
   var minuten = nu.getHours() * 60 + nu.getMinutes();
   var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
-  var muis = window.matchMedia('(pointer: fine)').matches;
-  var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* menu sluiten met het kruisje */
   var sluit = document.querySelector('[data-menusluit]');
@@ -45,33 +43,6 @@
         chip.innerHTML = '<span class="stip' + (gevonden.i === 0 ? '' : ' dicht') + '" aria-hidden="true"></span><span>Volgende training: <strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>';
       });
     }
-  }
-
-  /* vechtkaart: de foto zweeft mee met de muis */
-  var lijst = document.querySelector('[data-lijst]');
-  var zweef = document.querySelector('.partij-zweef');
-  if (lijst && zweef && muis && !kalm) {
-    var foto = zweef.querySelector('img');
-    var sectie = lijst.closest('section');
-    sectie.style.position = 'relative';
-    var x = 0, y = 0, tx = 0, ty = 0, loopt = false;
-    var stap = function () {
-      x += (tx - x) * .18; y += (ty - y) * .18;
-      zweef.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      if (Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) requestAnimationFrame(stap); else loopt = false;
-    };
-    lijst.addEventListener('pointermove', function (e) {
-      var r = sectie.getBoundingClientRect();
-      tx = e.clientX - r.left + 30; ty = e.clientY - r.top - 120;
-      if (!loopt) { loopt = true; requestAnimationFrame(stap); }
-    });
-    lijst.querySelectorAll('a[data-beeld]').forEach(function (a) {
-      a.addEventListener('pointerenter', function () {
-        if (foto.getAttribute('src') !== a.dataset.beeld) foto.src = a.dataset.beeld;
-        zweef.classList.add('aan');
-      });
-    });
-    lijst.addEventListener('pointerleave', function () { zweef.classList.remove('aan'); });
   }
 
   /* carrousel-pijlen */

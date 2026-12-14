@@ -434,3 +434,19 @@
     });
   }
 })();
+
+/* De kaart: een springknop klapt zijn deel open en scrolt ernaartoe */
+(function () {
+  function open(id, scroll) {
+    var d = id && document.getElementById(id);
+    if (!d || d.tagName !== 'DETAILS') return false;
+    d.open = true;
+    document.querySelectorAll('[data-mk-nav] a').forEach(function (a) { a.classList.toggle('actief', a.getAttribute('href') === '#' + id); });
+    if (scroll) { var y = d.getBoundingClientRect().top + window.pageYOffset - 96; window.scrollTo({ top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    return true;
+  }
+  document.querySelectorAll('[data-mk-nav] a').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (open(a.getAttribute('href').slice(1), true)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); } });
+  });
+  if (location.hash) open(location.hash.slice(1), false);
+})();

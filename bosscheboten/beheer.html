@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beheer reserveringen | Bossche Boten</title>
+<meta name="description" content="Beheer van de reserveringen van Bossche Boten. Alleen voor de eigenaar.">
+<meta name="theme-color" content="#1d1716">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/beheer.css">
+</head>
+<body class="beheer">
+<header class="b-kop">
+  <a class="b-logo" href="index.html" aria-label="Naar de website"><img src="assets/logo-wit.png" alt="Bossche Boten" width="600" height="169"></a>
+  <strong>Reserveringen</strong>
+  <span class="b-demo" data-demo hidden>Demostand</span>
+  <span class="b-ruimte"></span>
+  <span class="b-stand" data-stand aria-live="polite"></span>
+  <a class="knop knop-room knop-klein" href="reserveren.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg><span>Nieuwe reservering</span></a>
+  <button class="b-uit" type="button" data-uit hidden>Uitloggen</button>
+</header>
+
+<main class="b-main">
+  <form class="b-login" data-login>
+    <span class="b-slot" aria-hidden="true"><svg class="ico"><use href="assets/iconen.svg#i-slot"/></svg></span>
+    <h1>Beheer</h1>
+    <p>Vul de beheercode in om de reserveringen te zien.</p>
+    <label class="veld"><span>Beheercode</span><input type="password" name="code" autocomplete="current-password" required></label>
+    <p class="boek-fout" data-login-fout role="alert" hidden></p>
+    <button class="knop knop-rood" type="submit"><span>Inloggen</span></button>
+  </form>
+
+  <div data-app hidden>
+    <nav class="b-tabs" aria-label="Onderdelen">
+      <button type="button" data-tab="plan" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg>Planbord</button>
+      <button type="button" data-tab="lijst" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-sloep"/></svg>Reserveringen <b data-tel-lijst></b></button>
+      <button type="button" data-tab="aanvragen" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-koffer"/></svg>Aanvragen <b data-tel-aanvragen></b></button>
+      <button type="button" data-tab="blokkades" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-slot"/></svg>Blokkades</button>
+    </nav>
+
+    <section data-paneel="plan">
+      <div class="b-dagnav">
+        <button type="button" class="b-rond" data-dag="-1" aria-label="Vorige dag"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-pijl-links"/></svg></button>
+        <h2 data-dagtitel></h2>
+        <button type="button" class="b-rond" data-dag="1" aria-label="Volgende dag"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+        <input type="date" data-datum aria-label="Kies een dag">
+        <button type="button" class="knop knop-lijn knop-klein" data-vandaag>Vandaag</button>
+      </div>
+      <div class="b-tegels" data-tegels></div>
+      <div class="b-bord-kader"><div class="b-bord" data-bord></div></div>
+      <p class="b-week" data-week></p>
+      <h3 class="b-sub">Vaarten op deze dag</h3>
+      <div class="b-kaarten" data-daglijst></div>
+    </section>
+
+    <section data-paneel="lijst" hidden>
+      <div class="b-filter">
+        <label class="b-zoek"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-zoek"/></svg><input type="search" data-zoek placeholder="Zoek op naam, nummer of arrangement" aria-label="Zoeken"></label>
+        <div class="b-chips" data-filter>
+          <button type="button" data-f="komend" aria-pressed="true">Komend</button>
+          <button type="button" data-f="onbetaald" aria-pressed="false">Nog te betalen</button>
+          <button type="button" data-f="geweest" aria-pressed="false">Geweest</button>
+          <button type="button" data-f="geannuleerd" aria-pressed="false">Geannuleerd</button>
+        </div>
+      </div>
+      <div class="b-tabel-kader"><table class="b-tabel"><thead><tr><th>Wanneer</th><th>Arrangement</th><th>Gast</th><th>Groep</th><th>Bedrag</th><th>Status</th></tr></thead><tbody data-tabel></tbody></table></div>
+    </section>
+
+    <section data-paneel="aanvragen" hidden><div class="b-kaarten" data-aanvragen></div></section>
+
+    <section data-paneel="blokkades" hidden>
+      <form class="b-blok-form" data-blok-form>
+        <h2>Dag sluiten of boten uit de vaart</h2>
+        <div class="b-blok-rij">
+          <label class="veld"><span>Datum</span><input type="date" name="datum" required></label>
+          <label class="veld"><span>Wat gaat dicht?</span><select name="boot"><option value="alles">De hele dag, alle boten</option><option value="sloep">Sloepen</option><option value="salon">Salonboten</option></select></label>
+          <label class="veld"><span>Aantal boten (0 = allemaal)</span><input type="number" name="aantal" min="0" max="10" value="1"></label>
+          <label class="veld"><span>Reden</span><input type="text" name="reden" placeholder="Bijvoorbeeld: onderhoud of besloten feest"></label>
+        </div>
+        <button class="knop knop-rood" type="submit"><span>Blokkade toevoegen</span></button>
+      </form>
+      <div class="b-kaarten" data-blokkades></div>
+    </section>
+  </div>
+</main>
+
+<aside class="b-lade" data-lade hidden aria-label="Reservering"></aside>
+<div class="b-toast" data-toast role="status" hidden></div>
+<script src="js/beheer.js" defer></script>
+</body>
+</html>

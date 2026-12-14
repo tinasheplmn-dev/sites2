@@ -49,8 +49,8 @@
     <section class="paginakop" data-hero aria-label="Reserveren">
       <div class="wrap">
         <p class="eyebrow" data-hero-item><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Reserveren</p>
-        <h1 data-hero-item>Zeker van je plek? Reserveer een stoel.</h1>
-        <p data-hero-item>Kies wat je wilt, kies een moment, en Les weet dat je komt. Duurt een halve minuut.</p>
+        <h1 data-hero-item>Reserveer een <span class="rood-fel">stoel</span></h1>
+        <p data-hero-item>Kies een tijd, vul je naam in, klaar. Binnen een halve minuut geregeld.</p>
       </div>
     </section>
 
@@ -58,80 +58,13 @@
       <div class="wrap">
         <div class="binnenlopen" data-rev>
           <span class="teken" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-deur"/></svg></span>
-          <p>Geen zin om te plannen? Binnenlopen kan altijd tijdens de openingstijden. Reserveren is er voor wie zeker wil zijn van een tijd.</p>
+          <p>Binnenlopen kan altijd tijdens de openingstijden. Reserveren is er voor wie zeker wil zijn van een tijd.</p>
         </div>
 
-        <form class="boek-grid" id="boekformulier" data-boek novalidate>
-          <div>
-            <div class="stap" data-rev>
-              <div class="stap-kop"><span class="nr" aria-hidden="true">1</span><h2>Wat wil je laten doen?</h2></div>
-              <div class="keuzes" role="radiogroup" aria-label="Behandeling">
-                <div class="keuze"><input type="radio" name="behandeling" id="b-knippen" value="Knippen" data-prijs="25" data-duur="30" checked><label for="b-knippen"><b>Knippen</b><span>Heren en dames, wassen en in model</span><span class="bedrag">€ 25</span></label></div>
-                <div class="keuze"><input type="radio" name="behandeling" id="b-kids" value="Kids knippen" data-prijs="21" data-duur="30"><label for="b-kids"><b>Kids knippen</b><span>Tot en met 12 jaar</span><span class="bedrag">€ 21</span></label></div>
-                <div class="keuze"><input type="radio" name="behandeling" id="b-baard" value="Baard" data-prijs="17" data-duur="30"><label for="b-baard"><b>Baard</b><span>Trimmen en in model</span><span class="bedrag">€ 17</span></label></div>
-              </div>
-            </div>
-
-            <div class="stap" data-rev>
-              <div class="stap-kop"><span class="nr" aria-hidden="true">2</span><h2>Wanneer kom je?</h2></div>
-              <div class="chips" data-dagen role="group" aria-label="Kies een dag"></div>
-              <div class="veld" data-datum-veld style="margin-top:1rem">
-                <label for="datum">Of kies een andere datum</label>
-                <input type="date" id="datum" name="datum" required>
-              </div>
-              <div class="tijden-raster" data-tijden role="group" aria-label="Kies een tijd"></div>
-              <p class="dim" data-tijd-noot style="margin-top:.8rem;font-size:.95rem">Kies eerst een dag, dan zie je de vrije tijden.</p>
-              <div class="veld" data-tijd-veld hidden>
-                <label for="tijd">Tijd</label>
-                <select id="tijd" name="tijd" required></select>
-              </div>
-            </div>
-
-            <div class="stap" data-rev>
-              <div class="stap-kop"><span class="nr" aria-hidden="true">3</span><h2>Wie mag Les verwachten?</h2></div>
-              <div class="veld-rij">
-                <div class="veld"><label for="naam">Je naam</label><input type="text" id="naam" name="naam" autocomplete="name" required><span class="fout" data-fout-voor="naam" hidden>Vul je naam in, dan weet Les wie er komt.</span></div>
-                <div class="veld"><label for="telefoon">Je telefoonnummer</label><input type="tel" id="telefoon" name="telefoon" autocomplete="tel" inputmode="tel" required><span class="fout" data-fout-voor="telefoon" hidden>Een telefoonnummer is nodig, voor als er iets verandert.</span></div>
-              </div>
-              <div class="veld"><label for="opmerking">Iets wat Les moet weten? <span class="dim" style="font-weight:600">(niet verplicht)</span></label><textarea id="opmerking" name="opmerking" placeholder="Bijvoorbeeld: mijn zoon van 6 komt mee, of: graag de tondeuse."></textarea></div>
-            </div>
-          </div>
-
-          <aside class="samenvatting tegel" data-rev="schaal">
-            <div class="tegel-binnen">
-              <h3>Je reservering</h3>
-              <dl>
-                <div><dt>Behandeling</dt><dd data-sv-behandeling>Knippen</dd></div>
-                <div><dt>Dag</dt><dd data-sv-datum>Nog kiezen</dd></div>
-                <div><dt>Tijd</dt><dd data-sv-tijd>Nog kiezen</dd></div>
-                <div><dt>Prijs</dt><dd data-sv-prijs>€ 25</dd></div>
-              </dl>
-              <p class="fout" data-fout-algemeen hidden style="margin-bottom:.8rem"></p>
-              <button class="knop knop-vol knop-groot" type="submit">Bevestig je reservering</button>
-              <p class="dim" style="margin-top:.9rem;font-size:.95rem">Je krijgt direct een bevestiging op je scherm. Les belt of appt alleen als het toch niet past.</p>
-              <p class="powered">Reserveren powered by Mettafel</p>
-            </div>
-          </aside>
-        </form>
-
-        <noscript>
-          <div class="stap"><p><b>Reserveren via dit formulier werkt alleen met JavaScript.</b> Bel of app Les even, dat werkt net zo goed.</p><div class="knoppen mt"><a class="knop knop-vol" href="tel:+31655307514">Bel 06 55 30 75 14</a><a class="knop knop-lijn" href="https://wa.me/31655307514?text=Hoi%20Les%2C%20ik%20wil%20graag%20reserveren%20voor%20">WhatsApp</a></div></div>
-        </noscript>
-
-        <div class="bevestiging" data-bevestiging hidden>
-          <span class="cirkel" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-vink"/></svg></span>
-          <h2>Staat genoteerd, <span class="rood" data-bv-naam>tot dan</span>!</h2>
-          <p>Je stoel is gereserveerd. Kom een paar minuten van tevoren, dan zit je zo.</p>
-          <dl>
-            <dt>Nummer</dt><dd data-bv-id></dd>
-            <dt>Behandeling</dt><dd data-bv-behandeling></dd>
-            <dt>Wanneer</dt><dd data-bv-wanneer></dd>
-            <dt>Adres</dt><dd>Snellestraat 17a, Den Bosch</dd>
-          </dl>
-          <p class="dim">Verhinderd? Bel of app Les even, dan komt er iemand anders op jouw tijd.</p>
-          <div class="knoppen mt" style="justify-content:center">
-            <a class="knop knop-lijn" data-bv-ics href="#" download="les-barbershop.ics"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Zet in mijn agenda</a>
-            <a class="knop knop-vol" href="index.html">Terug naar de homepage</a>
+        <div class="bk" data-boek data-opslag="les" data-rev>
+          <div class="bk-terugval">
+            <p><b>Reserveren kan ook gewoon met een belletje of een appje.</b> Laat weten wanneer je wilt komen, dan zet Les je in de agenda.</p>
+            <div class="knoppen"><a class="knop knop-vol" href="tel:+31655307514"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel 06 55 30 75 14</a><a class="knop knop-lijn" href="https://wa.me/31655307514?text=Hoi%20Les%2C%20ik%20wil%20graag%20reserveren%20voor%20" target="_blank" rel="noopener"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> WhatsApp</a></div>
           </div>
         </div>
       </div>
@@ -150,13 +83,8 @@
     </div>
   </footer>
 
-  <div class="actiebalk zichtbaar" data-mobielcta aria-label="Snel contact">
-    <a href="tel:+31655307514"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bellen</a>
-    <a href="https://wa.me/31655307514?text=Hoi%20Les%2C%20ik%20heb%20een%20vraag%3A%20" target="_blank" rel="noopener"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> WhatsApp</a>
-    <a class="vol" href="#boekformulier"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Reserveer</a>
-  </div>
 
   <script src="js/main.js" defer></script>
-  <script src="js/reserveren.js" defer></script>
+  <script src="js/boeken.js" defer></script>
 </body>
 </html>

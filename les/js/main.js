@@ -406,3 +406,68 @@
     });
   }
 })();
+
+/* ---------- Le's: eerste vrije plek in de hero ----------
+   Haalt de eerste vrije tijd op en zet hem als knop bij de belofte
+   "Vandaag nog goed geknipt". Lukt het ophalen niet, dan blijft de chip weg. */
+(function () {
+  'use strict';
+  var chips = document.querySelectorAll('[data-eerste-plek]');
+  if (!chips.length) return;
+  var DAG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  fetch('/api/vrij?behandeling=knippen&dagen=10').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok || !j.eerste) return;
+    var p = j.eerste.datum.split('-'), d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var v = j.vandaag.split('-'), morgen = new Date(Number(v[0]), Number(v[1]) - 1, Number(v[2]) + 1);
+    var wanneer = j.eerste.datum === j.vandaag ? 'vandaag' : d.getTime() === morgen.getTime() ? 'morgen' : DAG[d.getDay()];
+    chips.forEach(function (c) {
+      c.querySelector('[data-eerste-tekst]').textContent = 'Eerste vrije plek: ' + wanneer + ' ' + j.eerste.tijd.replace(':', '.') + ' uur';
+      c.href = 'reserveren.html?datum=' + j.eerste.datum + '&tijd=' + encodeURIComponent(j.eerste.tijd);
+      c.hidden = false;
+    });
+  }).catch(function () {});
+})();
+
+/* ---------- Sluitingsdagen: melding bovenaan ----------
+   Komt uit de instellingen van het boekingssysteem. De zaak voegt een dag toe
+   op het dagoverzicht; site en boekpagina volgen vanzelf. */
+(function () {
+  'use strict';
+  var kop = document.querySelector('[data-balk]');
+  if (!kop) return;
+  var DAG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  fetch('/api/boek-config').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok || !j.dicht || !j.dicht.length) return;
+    var tekst = j.dicht.slice(0, 3).map(function (d) {
+      var p = d.datum.split('-'), x = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      return DAG[x.getDay()] + ' ' + x.getDate() + ' ' + MND[x.getMonth()] + (d.reden ? ' (' + d.reden + ')' : '');
+    }).join(', ');
+    var el = document.createElement('p');
+    el.className = 'sluitmelding';
+    el.setAttribute('role', 'status');
+    el.textContent = 'Let op: gesloten op ' + tekst + '.';
+    kop.parentNode.insertBefore(el, kop);
+  }).catch(function () {});
+})();
+
+/* ---------- Le's: hoe druk is het nu ----------
+   Les tikt op zijn telefoon (/drukte) op vrij, één wachtende of druk. De stand
+   staat een uur op de site en verdwijnt daarna vanzelf. */
+(function () {
+  'use strict';
+  var els = document.querySelectorAll('[data-drukte]');
+  if (!els.length) return;
+  function haal() {
+    fetch('/api/drukte').then(function (r) { return r.json(); }).then(function (j) {
+      els.forEach(function (el) {
+        if (!j.ok || !j.stand) { el.hidden = true; return; }
+        el.className = 'chip chip-drukte is-' + j.stand;
+        el.innerHTML = '<span class="stip" aria-hidden="true"></span> ' + j.tekst;
+        el.hidden = false;
+      });
+    }).catch(function () {});
+  }
+  haal();
+  setInterval(haal, 120000);
+})();

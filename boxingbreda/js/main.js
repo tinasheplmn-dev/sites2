@@ -9,6 +9,12 @@
   var muis = window.matchMedia('(pointer: fine)').matches;
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* wie al een proefles heeft staan, ziet in het menu "Mijn proefles" */
+  try {
+    var pl = JSON.parse(localStorage.getItem('boxingbreda-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
+
   /* menu sluiten met het kruisje */
   var sluit = document.querySelector('[data-menusluit]');
   if (sluit) sluit.addEventListener('click', function () { var k = document.querySelector('[data-menuknop]'); if (k) k.click(); });

@@ -14,9 +14,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
-  <link rel="preload" href="assets/fonts/cormorantgaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/service.webp" imagesrcset="assets/img/service-640.webp 640w, assets/img/service.webp 1100w" imagesizes="(max-width: 860px) 92vw, 40vw">
+  <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-smal.webp" media="(max-width: 700px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Barbu","servesCuisine":"Frans","description":"Een moderne interpretatie van de klassiek Franse keuken midden in ’s-Hertogenbosch.","image":"https://www.barbudenbosch.nl/assets/img/binnentuin.webp","url":"https://www.barbudenbosch.nl/","telephone":"+31737370070","email":"info@barbudenbosch.nl","priceRange":"€€€","address":{"@type":"PostalAddress","streetAddress":"Vughterstraat 102","postalCode":"5211 GL","addressLocality":"’s-Hertogenbosch","addressCountry":"NL"},"geo":{"@type":"GeoCoordinates","latitude":51.6865377,"longitude":5.2993514},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"16:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday"],"opens":"15:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"12:30","closes":"00:00"}],"acceptsReservations":"https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"180"},"sameAs":["https://www.instagram.com/barbudenbosch","https://www.facebook.com/barbudenbosch"]}</script>
 </head>
@@ -42,10 +43,10 @@
       <a href="menukaart.html">Menukaart</a>
       <a href="wijnkaart.html">Wijnkaart</a>
       <a href="fruits-de-mer.html">Fruits de Mer</a>
-      <a href="ruimtes.html">Theehuis & tuin</a>
+      <a href="ruimtes.html">Ruimtes</a>
       <a href="vacatures.html">Vacatures</a>
       <a href="contact.html">Contact</a>
-      <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener">Reserveer</a>
+      <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener">Reserveer</a>
     </nav>
     <button class="menuknop" data-menuknop aria-expanded="false" aria-controls="mobielmenu" aria-label="Menu openen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -64,29 +65,33 @@
     <a href="menukaart.html">Menukaart</a>
       <a href="wijnkaart.html">Wijnkaart</a>
       <a href="fruits-de-mer.html">Fruits de Mer</a>
-      <a href="ruimtes.html">Theehuis & tuin</a>
+      <a href="ruimtes.html">Ruimtes</a>
       <a href="vacatures.html">Vacatures</a>
       <a href="contact.html">Contact</a>
   </nav>
   <div class="voet">
-    <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener">Reserveer een tafel</a>
+    <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener">Reserveer een tafel</a>
     <a class="knop knop-lijn" href="tel:+31737370070"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bel 073 737 00 70</a>
   </div>
 </div>
 
 <main id="inhoud">
 <section class="hero" data-hero aria-label="Introductie">
+  <picture class="hero-beeld">
+    <source media="(max-width: 700px)" srcset="assets/img/hero-smal.webp" width="880" height="1200">
+    <img src="assets/img/hero.webp" alt="De binnentuin van Barbu met gedekte tafels onder de parasols" width="2000" height="1120" fetchpriority="high" data-hero-beeld>
+  </picture>
   <div class="wrap">
-    <div>
-      <span class="eyebrow" data-hero-item>Aperitif &middot; bar &middot; diner &middot; aan de Dieze</span>
-      <h1 data-hero-item>De Franse keuken, <span class="accent">zonder oubolligheid</span></h1>
+    <div class="hero-tekst">
+      <span class="eyebrow" data-hero-item>Frans restaurant in Den Bosch</span>
+      <h1 data-hero-item><span class="regel">Franse delicatessen</span> <span class="regel">aan de <span class="accent">Dieze</span></span></h1>
       <ul class="heropunten" data-hero-item>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Elke 5 à 6 weken een nieuwe kaart</li>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Lunchmenu: 2 gangen voor 29 euro</li>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Besloten binnentuin aan de Dieze</li>
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-kaart"/></svg></span>Elke 5 à 6 weken een nieuwe kaart</li>
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-cloche"/></svg></span>Lunchmenu: 2 gangen voor 29 euro</li>
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-parasol"/></svg></span>Besloten binnentuin aan de Dieze</li>
       </ul>
       <div class="knoppenrij" data-hero-item>
-        <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener">Reserveer een tafel</a>
+        <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener">Reserveer een tafel</a>
         <a class="knop knop-lijn" href="menukaart.html">Bekijk de kaart</a>
       </div>
       <p class="herobewijs" data-hero-item>
@@ -94,17 +99,6 @@
         <span><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg>9,1 op TheFork</span>
       </p>
     </div>
-    <figure class="herobeeld kader-beeld" data-hero-item data-sectie-p>
-      <div class="venster" data-zweef="5">
-        <img src="assets/img/service.webp" srcset="assets/img/service-640.webp 640w, assets/img/service.webp 1100w" sizes="(max-width: 860px) 92vw, 40vw" alt="Gastvrouw dekt een tafel in de zaal van Barbu" width="1100" height="1650" fetchpriority="high" data-hero-beeld>
-      </div>
-      <svg class="kaderlijn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1"/></svg>
-      <div class="kaartje" data-hero-item data-zweef="7">
-        <span class="kop">Op de kaart</span>
-        <span class="prijsregel"><span>Lunch, 2 gangen</span><span class="stip"></span><span class="prijs">&euro; 29</span></span>
-        <span class="prijsregel"><span>Zondag, 3 gangen</span><span class="stip"></span><span class="prijs">&euro; 41</span></span>
-      </div>
-    </figure>
   </div>
 </section>
 
@@ -123,7 +117,7 @@
           <span class="prijsregel"><span>2 gangen, vr t/m zo</span><span class="stip"></span><span class="prijs">&euro; 29</span></span>
           <span class="meer">Reserveer voor lunch<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
         </div>
-        <a class="vlak" href="https://widget.guestplan.com/?id=SnBtVFn045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener" aria-label="Reserveer voor de lunch"></a>
+        <a class="vlak" href="https://widget.guestplan.com/?id=SnBtVFn045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="lunch" target="_blank" rel="noopener" aria-label="Reserveer voor de lunch"></a>
       </article>
       <article class="moment">
         <div class="beeld"><img src="assets/img/aperitif.webp" alt="Tafel vol aperitiefhappen en witte wijn in de binnentuin" width="720" height="834" loading="lazy"></div>
@@ -133,7 +127,7 @@
           <span class="prijsregel"><span>Garnalenkroketjes, 3 stuks</span><span class="stip"></span><span class="prijs">&euro; 12</span></span>
           <span class="meer">Reserveer voor de borrel<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
         </div>
-        <a class="vlak" href="https://widget.guestplan.com/?id=L5pCVBg045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener" aria-label="Reserveer voor de borrel"></a>
+        <a class="vlak" href="https://widget.guestplan.com/?id=L5pCVBg045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="borrel" target="_blank" rel="noopener" aria-label="Reserveer voor de borrel"></a>
       </article>
       <article class="moment">
         <div class="beeld"><img src="assets/img/gerecht.webp" alt="Gazpacho met stracciatella en nectarine, met focaccia" width="720" height="896" loading="lazy"></div>
@@ -143,7 +137,7 @@
           <span class="prijsregel"><span>Steak grillée met frites</span><span class="stip"></span><span class="prijs">&euro; 29</span></span>
           <span class="meer">Reserveer voor diner<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
         </div>
-        <a class="vlak" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener" aria-label="Reserveer voor het diner"></a>
+        <a class="vlak" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener" aria-label="Reserveer voor het diner"></a>
       </article>
     </div>
   </div>
@@ -159,12 +153,12 @@
     </figure>
     <div class="tekst" data-rev>
       <span class="eyebrow">Bij Barbu</span>
-      <h2>Klassiek Frans, met een moderne blik</h2>
+      <h2>Modern klassiek Frans</h2>
       <div class="goudlijn" aria-hidden="true"></div>
       <p>Wij kijken met een moderne blik naar de klassiek Franse keuken: binnen het seizoen, streekgebonden en met respect voor de verfijnde Franse technieken.</p>
       <p>De chef staat in de open keuken en serveert geregeld zelf uit. Gasten noemen in hun reviews steeds hetzelfde: de wijnen, de aandacht, en de binnentuin waar de rondvaartbootjes langsvaren.</p>
       <div class="knoppenrij later">
-        <a class="knop knop-donker" href="ruimtes.html">Bekijk theehuis en binnentuin<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-donker" href="ruimtes.html">Theehuis en binnentuin<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
       </div>
     </div>
   </div>
@@ -242,22 +236,22 @@
       <div class="goudlijn" aria-hidden="true"></div>
       <div class="puntenraster rij-carrousel" data-rev data-stagger aria-roledescription="carrousel">
         <div class="punt">
-          <svg aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg>
+          <span class="ruit"><svg aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg></span>
           <h3>Dieetwensen</h3>
           <p>Een allergie of dieetwens? Meld het bij je reservering, dan passen wij het menu aan.</p>
         </div>
         <div class="punt">
-          <svg aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg>
+          <span class="ruit"><svg aria-hidden="true"><use href="assets/iconen.svg#i-haard"/></svg></span>
           <h3>Groepen</h3>
           <p>Privé dineren of vergaderen kan in het theehuis boven de Dieze, met eigen open haard.</p>
         </div>
         <div class="punt">
-          <svg aria-hidden="true"><use href="assets/iconen.svg#i-auto"/></svg>
+          <span class="ruit"><svg aria-hidden="true"><use href="assets/iconen.svg#i-auto"/></svg></span>
           <h3>Parkeren</h3>
           <p>Midden in het centrum aan de Vughterstraat. Parkeren doe je in de centrumgarages.</p>
         </div>
         <div class="punt">
-          <svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>
+          <span class="ruit"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>
           <h3>Openingstijden</h3>
           <p>Dinsdag gesloten. Lunch op vrijdag, zaterdag en zondag van 12.30 tot 15.30 uur.</p>
         </div>
@@ -273,24 +267,64 @@
 </section>
 </main>
 
-<section class="sectie donker slot" aria-label="Reserveren">
+<section class="sectie donker slot" id="reserveren" aria-label="Reserveren">
   <div class="wrap">
-    <div data-rev>
-      <span class="eyebrow">A table</span>
-      <h2>Reserveer <span class="accent">jouw</span> tafel</h2>
-      <p class="dim">Je reserveert online in een minuut. Groepen, dieetwensen of vragen? Bel of mail ons gerust, of loop even binnen.</p>
+    <div class="slot-tekst" data-rev>
+      <span class="eyebrow">Reserveren</span>
+      <h2>Reserveer je <span class="accent">tafel</span></h2>
+      <ul class="gegevens">
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-cloche"/></svg></span><span>Lunch van vrijdag tot en met zondag</span></li>
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg></span><span>Privé dineren kan in het theehuis</span></li>
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg></span><span>Dieetwens? Meld het bij je reservering</span></li>
+        <li><span class="ruit licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><span>Vughterstraat 102, hartje Den Bosch</span></li>
+      </ul>
       <div class="knoppenrij later">
-        <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener">Reserveer een tafel</a>
+        <a class="knop knop-vol alleen-smal" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener">Reserveer een tafel</a>
         <a class="knop knop-lijn" href="tel:+31737370070"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bel 073 737 00 70</a>
       </div>
     </div>
-    <ul class="gegevens" data-rev data-stagger>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg><span>Vughterstraat 102, 5211 GL 's-Hertogenbosch</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg><span>Ma vanaf 16.00 &middot; wo en do vanaf 15.00 &middot; vr t/m zo vanaf 12.30 &middot; di gesloten</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><span>4,6 op Google (180 reviews) &middot; 9,1 op TheFork</span></li>
-    </ul>
+    <div class="widgetkaart" data-rev>
+      <div class="gp" data-gp="inline">
+      <div class="gp-tabs" role="group" aria-label="Kies je moment">
+        <button type="button" data-gp-moment="diner" aria-pressed="true">Diner</button>
+        <button type="button" data-gp-moment="lunch" aria-pressed="false">Lunch</button>
+        <button type="button" data-gp-moment="borrel" aria-pressed="false">Borrel</button>
+      </div>
+      <div class="gp-venster" data-gp-venster>
+        <div class="gp-leeg">
+          <p>Kies je datum, tijd en aantal gasten in het reserveerscherm.</p>
+          <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener">Open het reserveerscherm</a>
+        </div>
+      </div>
+      <p class="gp-voet">Reserveren loopt via Guestplan. <a href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener" data-gp-extern>Open in een nieuw tabblad<svg aria-hidden="true"><use href="assets/iconen.svg#i-extern"/></svg></a></p>
+    </div>
+    </div>
   </div>
 </section>
+
+<dialog class="reserveerdialoog" data-reserveer-dialoog aria-labelledby="rd-titel">
+  <div class="rd-kop">
+    <div>
+      <span class="eyebrow">Barbu, Vughterstraat 102</span>
+      <h2 id="rd-titel">Reserveer je tafel</h2>
+    </div>
+    <button type="button" class="rd-sluit" data-rd-sluit aria-label="Reserveren sluiten"><svg aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg></button>
+  </div>
+  <div class="gp" data-gp="dialoog">
+      <div class="gp-tabs" role="group" aria-label="Kies je moment">
+        <button type="button" data-gp-moment="diner" aria-pressed="true">Diner</button>
+        <button type="button" data-gp-moment="lunch" aria-pressed="false">Lunch</button>
+        <button type="button" data-gp-moment="borrel" aria-pressed="false">Borrel</button>
+      </div>
+      <div class="gp-venster" data-gp-venster>
+        <div class="gp-leeg">
+          <p>Kies je datum, tijd en aantal gasten in het reserveerscherm.</p>
+          <a class="knop knop-vol" href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener">Open het reserveerscherm</a>
+        </div>
+      </div>
+      <p class="gp-voet">Reserveren loopt via Guestplan. <a href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener" data-gp-extern>Open in een nieuw tabblad<svg aria-hidden="true"><use href="assets/iconen.svg#i-extern"/></svg></a></p>
+    </div>
+</dialog>
 
 <footer class="voet">
   <div class="wrap">
@@ -337,12 +371,14 @@
 
 <nav class="mobielcta" data-mobielcta aria-label="Snelle acties">
   <a href="tel:+31737370070"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bellen</a>
-  <a href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>Reserveer</a>
+  <a href="https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl" data-reserveer="diner" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-cloche"/></svg>Reserveer</a>
   <a href="menukaart.html"><svg aria-hidden="true"><use href="assets/iconen.svg#i-kaart"/></svg>Menukaart</a>
 </nav>
 
-<!-- Reserveren loopt via de Guestplan-links op de knoppen; de zwevende widget is bewust weggelaten:
-     die legde op mobiel een open paneel over de hero en maakte de pagina breder dan het scherm. -->
+<!-- Guestplan staat op de site zelf: het reserveerscherm opent in een eigen venster (dialoog) en
+     staat onderaan elke pagina in een kader. De zwevende Guestplan-knop blijft bewust weg:
+     die legde op mobiel een open paneel over de hero. -->
+<script type="application/json" id="gpdata">{"diner":"https://widget.guestplan.com/?id=CZKbxRi045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl","lunch":"https://widget.guestplan.com/?id=SnBtVFn045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl","borrel":"https://widget.guestplan.com/?id=L5pCVBg045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl","fdm":"https://widget.guestplan.com/?id=HWkXrY045c69080eb65704a204bc9474eec35ed8f8e5240&locale=nl&mid=mIUngRVmUxIF"}</script>
 <script src="js/main.js"></script>
 </body>
 </html>

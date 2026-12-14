@@ -378,58 +378,54 @@
     });
   });
 
-  /* Behandelgroepen in stap 1 van het boeken: in de HTML staan ze allemaal open (leesbaar
-     zonder script en voor zoekmachines). Op een smal scherm klappen we alles behalve de
-     eerste dicht; js/boeken.js opent een groep weer zodra er iets in gekozen is. */
-  if (window.matchMedia('(max-width: 640px)').matches) {
-    document.querySelectorAll('.keuzegroep').forEach(function (d, i) {
-      if (i > 0) d.removeAttribute('open');
-    });
-  }
+  /* Openstatus in de hero: "Nu open tot 18.00 uur" of wanneer de salon weer opengaat.
+     De tijden komen uit dezelfde tabel als het boeken (#boekdata). Zonder script, of zonder
+     die tabel, blijft de vaste openingstijdenregel staan. */
+  (function () {
+    var chip = document.querySelector('[data-open-status]');
+    var bron = document.getElementById('boekdata');
+    if (!chip || !bron) return;
+    var opening;
+    try { opening = JSON.parse(bron.textContent).opening; } catch (e) { return; }
+    var tekstEl = chip.querySelector('[data-open-tekst]');
+    var dagNamen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    var mooi = function (t) { return t.replace(/^0/, '').replace(':', '.'); };
+    var nu = new Date();
+    var dag = nu.getDay();
+    var hhmm = ('0' + nu.getHours()).slice(-2) + ':' + ('0' + nu.getMinutes()).slice(-2);
+    var vandaag = opening[dag];
+    if (vandaag && hhmm >= vandaag[0] && hhmm < vandaag[1]) {
+      chip.classList.add('open');
+      tekstEl.textContent = 'Nu open tot ' + mooi(vandaag[1]) + ' uur';
+      return;
+    }
+    chip.classList.add('dicht');
+    if (vandaag && hhmm < vandaag[0]) {
+      tekstEl.textContent = 'Vandaag open vanaf ' + mooi(vandaag[0]) + ' uur';
+      return;
+    }
+    for (var i = 1; i <= 7; i++) {
+      var d = (dag + i) % 7;
+      if (opening[d]) {
+        tekstEl.textContent = (i === 1 ? 'Morgen' : dagNamen[d].charAt(0).toUpperCase() + dagNamen[d].slice(1)) + ' weer open vanaf ' + mooi(opening[d][0]) + ' uur';
+        return;
+      }
+    }
+  })();
 
-  /* Het ritueel: een pad van medaillon naar medaillon. Hier meten we alleen de middelpunten
-     en zetten d; hoeveel er getekend is, regelt de CSS met --sectie-p (zie hierboven).
-     Gemeten via offsetLeft/offsetTop, niet via getBoundingClientRect: de kaarten staan
-     tijdens hun reveal nog 28 px lager en dat mag niet in het pad terechtkomen.
-     Zonder script blijft d leeg en staan de kaarten gewoon zonder lijn. */
-  var ritueel = document.querySelector('[data-ritueel]');
-  if (ritueel) {
-    var ritueelSvg = ritueel.querySelector('[data-ritueel-pad]');
-    var ritueelPad = ritueelSvg ? ritueelSvg.querySelector('path') : null;
-    var medaillons = [].slice.call(ritueel.querySelectorAll('.stapicoon'));
-    var positie = function (el) {
-      /* offset ten opzichte van [data-ritueel], door de offsetParent-keten heen */
-      var x = 0, y = 0;
-      while (el && el !== ritueel) {
-        x += el.offsetLeft; y += el.offsetTop;
-        el = el.offsetParent;
-      }
-      return { x: x, y: y };
+  /* WhatsApp-widget: knop rechtsonder die een klein kaartje opent. Geen chatbot: het
+     gesprek zelf gebeurt in WhatsApp. */
+  (function () {
+    var wa = document.querySelector('[data-wa]');
+    if (!wa) return;
+    var waKnop = wa.querySelector('[data-wa-knop]');
+    var kaart = wa.querySelector('[data-wa-kaart]');
+    var zet = function (open) {
+      kaart.hidden = !open;
+      waKnop.setAttribute('aria-expanded', String(open));
     };
-    var tekenPad = function () {
-      if (!ritueelPad || medaillons.length < 2) return;
-      var W = Math.max(1, Math.round(ritueel.offsetWidth));
-      var H = Math.max(1, Math.round(ritueel.offsetHeight));
-      ritueelSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var pts = medaillons.map(function (m) {
-        var p = positie(m);
-        return { x: p.x + m.offsetWidth / 2, y: p.y + m.offsetHeight / 2 };
-      });
-      var smal = window.matchMedia('(max-width: 860px)').matches;
-      var f = function (n) { return n.toFixed(1); };
-      var d = 'M' + f(pts[0].x) + ' ' + f(pts[0].y);
-      for (var i = 1; i < pts.length; i++) {
-        var a = pts[i - 1], b = pts[i];
-        if (smal) { d += ' L' + f(b.x) + ' ' + f(b.y); continue; }
-        /* een boog die boven de bovenrand van de kaart blijft en in het volgende medaillon landt */
-        var dx = b.x - a.x, boog = 72;
-        d += ' C' + f(a.x + dx * .38) + ' ' + f(a.y - boog) + ' ' + f(b.x - dx * .38) + ' ' + f(b.y - boog) + ' ' + f(b.x) + ' ' + f(b.y);
-      }
-      ritueelPad.setAttribute('d', d);
-    };
-    tekenPad();
-    window.addEventListener('resize', perFrame(tekenPad), { passive: true });
-    window.addEventListener('load', tekenPad);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(tekenPad);
-  }
+    waKnop.addEventListener('click', function () { zet(kaart.hidden); });
+    wa.querySelector('[data-wa-sluit]').addEventListener('click', function () { zet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zet(false); });
+  })();
 })();

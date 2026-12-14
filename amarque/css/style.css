@@ -77,7 +77,7 @@ h1 { font-size: var(--fs-h1); line-height: 1.04; }
 h2 { font-size: var(--fs-h2); line-height: 1.08; }
 h3 { font-size: var(--fs-h3); line-height: 1.2; }
 h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
-.accent { color: var(--merk-diep); font-style: italic; }
+.accent { color: var(--merk-diep); }
 .donker .accent, .hero .accent, .paginakop .accent { color: var(--merk); }
 .label {
   display: inline-flex; align-items: center; gap: .7rem;
@@ -167,7 +167,7 @@ body:not(.met-hero) .kopbalk { background: var(--inkt); }
 .mobiel-menu-voet { margin-top: auto; display: grid; gap: .8rem; padding-top: 2rem; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: min(100svh, 980px); color: #fff; background: var(--inkt); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.hero { position: relative; min-height: min(100svh, 980px); color: #fff; background: var(--inkt); display: grid; align-items: center; overflow: hidden; isolation: isolate; }
 .hero-beeld { position: absolute; inset: 0; z-index: -2; }
 .hero-beeld img { width: 100%; height: 100%; object-fit: cover; }
 .hero-beeld::after {
@@ -177,7 +177,7 @@ body:not(.met-hero) .kopbalk { background: var(--inkt); }
     linear-gradient(0deg, rgba(8, 14, 15, .92) 0%, rgba(8, 14, 15, 0) 46%),
     linear-gradient(180deg, rgba(8, 14, 15, .7) 0%, rgba(8, 14, 15, 0) 22%);
 }
-.hero-inhoud { padding-block: calc(var(--kopbalk) + 3rem) clamp(2.5rem, 5vw, 4.5rem); position: relative; }
+.hero-inhoud { padding-block: calc(var(--kopbalk) + 1.5rem) clamp(5rem, 11vh, 8.5rem); position: relative; }
 .hero h1 { font-size: var(--fs-hero); line-height: 1.02; max-width: 22ch; margin-block: 1.1rem 1.6rem; }
 .hero h1 .regel { display: block; }
 .hero-lijst { display: grid; gap: .7rem; margin-bottom: 1.9rem; }
@@ -333,16 +333,22 @@ html.js:not(.klaar) .vul { animation: vullen 1.9s var(--vlot) .15s both; }
 .bon-totaal output.tik { animation: tik .45s var(--vlot); }
 @keyframes tik { 40% { color: var(--merk); transform: translateY(-3px); } }
 
-/* ---------- stappen als zwembaanlijnen ---------- */
-.banen { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-left: 1px solid var(--lijn); }
-.baan { position: relative; padding: 0 clamp(.9rem, 1.4vw, 1.4rem) 0; border-right: 1px solid var(--lijn); display: grid; gap: .8rem; align-content: start; }
-.baan-nr { font-family: var(--display); font-size: clamp(3rem, 4vw, 4.6rem); line-height: .9; color: var(--merk-diep); }
-.baan-lijn { height: 120px; position: relative; margin-block: .4rem .6rem; }
-.baan-lijn::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 16px; width: 5px; translate: -50% 0; background: var(--merk-diep); transform: scaleY(var(--baan-p, 1)); transform-origin: top; transition: transform 1s var(--vlot); }
-.baan-lijn::after { content: ""; position: absolute; left: 50%; bottom: 11px; width: 34px; height: 5px; translate: -50% 0; background: var(--merk-diep); }
-html.js:not(.klaar) [data-rev]:not(.in) .baan-lijn::before { transform: scaleY(0); }
-.baan h3 { font-size: 1.3rem; }
-.baan p { font-size: 1rem; color: var(--dim); line-height: 1.6; }
+/* ---------- werkwijze: zes fotokaarten ---------- */
+.stappen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); counter-reset: stap; }
+.stap { padding: 1px; background: linear-gradient(150deg, rgba(9, 74, 85, .55), rgba(203, 189, 159, .55) 55%, rgba(12, 20, 22, .14)); transition: transform .3s var(--vlot), box-shadow .3s; }
+.stap:hover { transform: translateY(-4px); box-shadow: 0 26px 54px rgba(12, 20, 22, .14); }
+.stap-binnen { background: #fff; height: 100%; display: flex; flex-direction: column; }
+.stap-foto { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--papier-2); }
+.stap-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--vlot); }
+.stap:hover .stap-foto img { transform: scale(1.05); }
+.stap-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 14, 15, .7), rgba(8, 14, 15, 0) 55%); }
+.stap-nr { position: absolute; left: 1.3rem; bottom: .7rem; z-index: 1; font-family: var(--display); font-size: clamp(3rem, 3.4vw, 4.2rem); line-height: 1; color: #fff; }
+.stap-tekst { padding: 1.5rem 1.5rem 1.7rem; display: grid; grid-template-columns: auto 1fr; gap: .9rem 1rem; align-items: center; align-content: start; }
+.stap-icoon { width: 52px; height: 52px; display: grid; place-items: center; background: var(--inkt); color: var(--merk); }
+.stap-icoon .i { width: 24px; height: 24px; stroke-width: 1.5; }
+.stap-label { display: block; font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--steen-diep); line-height: 1.3; }
+.stap-tekst h3 { font-size: 1.55rem; }
+.stap-tekst p { grid-column: 1 / -1; color: var(--dim); font-size: 1rem; line-height: 1.6; }
 
 /* ---------- reviews ---------- */
 .reviews-raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr); gap: clamp(1rem, 2vw, 1.6rem); align-items: start; }
@@ -430,7 +436,7 @@ html.js:not(.klaar) [data-rev]:not(.in) .baan-lijn::before { transform: scaleY(0
 .voet-onder { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--lijn-op-donker); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .88rem; }
 
 /* ---------- subpagina-kop ---------- */
-.paginakop { position: relative; background: var(--inkt); color: #fff; padding-block: calc(var(--kopbalk) + clamp(3rem, 7vw, 6rem)) clamp(3rem, 6vw, 5rem); overflow: hidden; isolation: isolate; min-height: 520px; display: grid; align-items: end; }
+.paginakop { position: relative; background: var(--inkt); color: #fff; padding-block: calc(var(--kopbalk) + clamp(3rem, 7vw, 6rem)) clamp(3rem, 6vw, 5rem); overflow: hidden; isolation: isolate; min-height: 520px; display: grid; align-items: center; }
 .paginakop .hero-beeld::after { background: linear-gradient(90deg, rgba(8, 14, 15, .9), rgba(8, 14, 15, .5) 60%, rgba(8, 14, 15, .2)), linear-gradient(0deg, rgba(8, 14, 15, .85), transparent 55%); }
 .paginakop h1 { max-width: 22ch; margin-block: 1rem 1.4rem; }
 .paginakop .lead { color: var(--dim-op-donker); }
@@ -594,7 +600,7 @@ html.js:not(.klaar) [data-rev]:not(.in) .baan-lijn::before { transform: scaleY(0
 /* ---------- responsief ---------- */
 @media (max-width: 1020px) {
   .usp-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .banen { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.6rem; }
+  .stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reviews-raster { grid-template-columns: 1fr; }
   .review-groot { position: relative; top: 0; }
   .voet-raster { grid-template-columns: 1fr 1fr; }
@@ -631,7 +637,6 @@ html.js:not(.klaar) [data-rev]:not(.in) .baan-lijn::before { transform: scaleY(0
 }
 @media (max-width: 640px) {
   .usp-rij.rij-carrousel > * { flex-basis: 84%; }
-  .banen { grid-template-columns: 1fr 1fr; }
   .kaarten, .projectenlijst, .team, .wellrij { grid-template-columns: 1fr; }
   .team.rij-carrousel > *, .wellrij.rij-carrousel > *, .kaarten.rij-carrousel > * { flex-basis: 80%; }
   .fotowand { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }

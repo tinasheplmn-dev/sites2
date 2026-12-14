@@ -228,45 +228,54 @@
       </div>
     </div>
 
-    <h3 style="margin-top:clamp(2.5rem,5vw,3.5rem)" data-rev>Welke arts werkt wanneer?</h3>
-    <div class="week" data-rev data-stagger data-week>
-      <article class="dag" data-dag="1">
-        <h3>Maandag <small>Vandaag</small></h3>
-        <dl>
-          <dt>Spreekuur</dt><dd>Dr. Huizenga-Janssen</dd><dd>Dr. Din</dd><dd>Dr. Rutten</dd>
-          <dt>Telefonisch, 11.00</dt><dd>Dr. Din <span class="toets">5</span></dd><dd>Dr. Rutten <span class="toets">7</span></dd><dd>Dr. Huizenga belt 's middags terug</dd>
-        </dl>
-      </article>
-      <article class="dag" data-dag="2">
-        <h3>Dinsdag <small>Vandaag</small></h3>
-        <dl>
-          <dt>Spreekuur</dt><dd>Dr. Van Helvert</dd><dd>Dr. Din</dd><dd>PA De Rouw</dd>
-          <dt>Telefonisch, 11.00</dt><dd>Dr. Din <span class="toets">5</span></dd><dd>Dr. Van Helvert <span class="toets">6</span></dd><dd>PA De Rouw <span class="toets">4</span></dd>
-        </dl>
-      </article>
-      <article class="dag" data-dag="3">
-        <h3>Woensdag <small>Vandaag</small></h3>
-        <dl>
-          <dt>Spreekuur</dt><dd>Dr. Huizenga-Janssen</dd><dd>Dr. Rutten</dd><dd>PA De Rouw ('s middags)</dd>
-          <dt>Telefonisch, 11.00</dt><dd>Dr. Rutten <span class="toets">7</span></dd><dd>Dr. Huizenga belt 's middags terug</dd>
-        </dl>
-      </article>
-      <article class="dag" data-dag="4">
-        <h3>Donderdag <small>Vandaag</small></h3>
-        <dl>
-          <dt>Spreekuur</dt><dd>Dr. Huizenga-Janssen</dd><dd>Dr. Van Helvert</dd><dd>Dr. Din</dd>
-          <dt>Telefonisch, 11.00</dt><dd>Dr. Din <span class="toets">5</span></dd><dd>Dr. Van Helvert <span class="toets">6</span></dd><dd>Dr. Huizenga belt 's middags terug</dd>
-        </dl>
-      </article>
-      <article class="dag" data-dag="5">
-        <h3>Vrijdag <small>Vandaag</small></h3>
-        <dl>
-          <dt>Spreekuur</dt><dd>Dr. Van Helvert</dd><dd>Dr. Rutten</dd><dd>PA De Rouw</dd>
-          <dt>Telefonisch, 11.00</dt><dd>Dr. Van Helvert <span class="toets">6</span></dd><dd>Dr. Rutten <span class="toets">7</span></dd><dd>PA De Rouw <span class="toets">4</span></dd>
-        </dl>
-      </article>
+    <div class="rooster-kop" data-rev>
+      <h3>Welke arts werkt wanneer?</h3>
+      <p class="rooster-legenda"><span><i class="leg-aan"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg></i>Spreekuur op afspraak</span><span><i class="toets">5</i>Keuzetoets als u 013-4551416 belt</span></p>
     </div>
-    <p class="lead" style="margin-top:1.2rem;font-size:var(--fs-klein)" data-rev>Het cijfer is de keuzetoets als u 013-4551416 belt. Dr. Van Helvert belt tot 11.20 uur, de anderen tot 11.30 uur. <a class="onderstreept" href="afspraak.html#telefonisch">Alles over het telefonisch spreekuur</a></p>
+    <div class="rooster-wrap" data-rev>
+      <table class="rooster" data-week>
+        <caption class="vh">Weekrooster van de huisartsen en de physician assistant, met de keuzetoets voor het telefonisch spreekuur</caption>
+        <thead>
+          <tr>
+            <th scope="col">Zorgverlener</th>
+            <th scope="col" data-dag="1">Ma<small>Vandaag</small></th>
+            <th scope="col" data-dag="2">Di<small>Vandaag</small></th>
+            <th scope="col" data-dag="3">Wo<small>Vandaag</small></th>
+            <th scope="col" data-dag="4">Do<small>Vandaag</small></th>
+            <th scope="col" data-dag="5">Vr<small>Vandaag</small></th>
+            <th scope="col">Telefonisch spreekuur</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row"><span class="rooster-arts"><img src="assets/img/team-huizenga.webp" alt="" width="56" height="56" loading="lazy"><span><b>Dr. Huizenga-Janssen</b><small>Huisarts</small></span></span></th>
+          <td class="is-aan" data-dag="1" data-kort="Ma"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op maandag</span></span></td><td data-dag="2" data-kort="Di"><span class="afwezig"><span class="vh">Niet aanwezig op dinsdag</span></span></td><td class="is-aan" data-dag="3" data-kort="Wo"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op woensdag</span></span></td><td class="is-aan" data-dag="4" data-kort="Do"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op donderdag</span></span></td><td data-dag="5" data-kort="Vr"><span class="afwezig"><span class="vh">Niet aanwezig op vrijdag</span></span></td>
+          <td class="rooster-tel"><span class="tel-inhoud"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-terugbel"></use></svg><span><b>Terugbelafspraak</b><small>Belt u 's middags terug</small></span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="rooster-arts"><img src="assets/img/team-van-helvert.webp" alt="" width="56" height="56" loading="lazy"><span><b>Dr. Van Helvert</b><small>Huisarts</small></span></span></th>
+          <td data-dag="1" data-kort="Ma"><span class="afwezig"><span class="vh">Niet aanwezig op maandag</span></span></td><td class="is-aan" data-dag="2" data-kort="Di"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op dinsdag</span></span></td><td data-dag="3" data-kort="Wo"><span class="afwezig"><span class="vh">Niet aanwezig op woensdag</span></span></td><td class="is-aan" data-dag="4" data-kort="Do"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op donderdag</span></span></td><td class="is-aan" data-dag="5" data-kort="Vr"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op vrijdag</span></span></td>
+          <td class="rooster-tel"><span class="tel-inhoud"><span class="toets">6</span><span><b>Toets 6</b><small>11.00-11.20 uur</small></span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="rooster-arts"><img src="assets/img/team-din.webp" alt="" width="56" height="56" loading="lazy"><span><b>Dr. Din</b><small>Huisarts</small></span></span></th>
+          <td class="is-aan" data-dag="1" data-kort="Ma"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op maandag</span></span></td><td class="is-aan" data-dag="2" data-kort="Di"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op dinsdag</span></span></td><td data-dag="3" data-kort="Wo"><span class="afwezig"><span class="vh">Niet aanwezig op woensdag</span></span></td><td class="is-aan" data-dag="4" data-kort="Do"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op donderdag</span></span></td><td data-dag="5" data-kort="Vr"><span class="afwezig"><span class="vh">Niet aanwezig op vrijdag</span></span></td>
+          <td class="rooster-tel"><span class="tel-inhoud"><span class="toets">5</span><span><b>Toets 5</b><small>11.00-11.30 uur</small></span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="rooster-arts"><img src="assets/img/team-rutten.webp" alt="" width="56" height="56" loading="lazy"><span><b>Dr. Rutten</b><small>Huisarts</small></span></span></th>
+          <td class="is-aan" data-dag="1" data-kort="Ma"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op maandag</span></span></td><td data-dag="2" data-kort="Di"><span class="afwezig"><span class="vh">Niet aanwezig op dinsdag</span></span></td><td class="is-aan" data-dag="3" data-kort="Wo"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op woensdag</span></span></td><td data-dag="4" data-kort="Do"><span class="afwezig"><span class="vh">Niet aanwezig op donderdag</span></span></td><td class="is-aan" data-dag="5" data-kort="Vr"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op vrijdag</span></span></td>
+          <td class="rooster-tel"><span class="tel-inhoud"><span class="toets">7</span><span><b>Toets 7</b><small>11.00-11.30 uur</small></span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="rooster-arts"><img src="assets/img/team-christiaan.webp" alt="" width="56" height="56" loading="lazy"><span><b>Dhr. De Rouw</b><small>Physician assistant</small></span></span></th>
+          <td data-dag="1" data-kort="Ma"><span class="afwezig"><span class="vh">Niet aanwezig op maandag</span></span></td><td class="is-aan" data-dag="2" data-kort="Di"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op dinsdag</span></span></td><td class="is-aan" data-dag="3" data-kort="Wo"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op woensdag , alleen de middag</span><small>middag</small></span></td><td data-dag="4" data-kort="Do"><span class="afwezig"><span class="vh">Niet aanwezig op donderdag</span></span></td><td class="is-aan" data-dag="5" data-kort="Vr"><span class="aanwezig"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"></use></svg><span class="vh">Aanwezig op vrijdag</span></span></td>
+          <td class="rooster-tel"><span class="tel-inhoud"><span class="toets">4</span><span><b>Toets 4</b><small>di en vr, 11.00-11.30 uur</small></span></span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rooster-voet" data-rev>Spreekuren: 8.00-10.30 en 14.00-16.00 uur, alleen op afspraak. <a class="onderstreept" href="afspraak.html#telefonisch">Alles over het telefonisch spreekuur</a></p>
   </div>
 </section>
 
@@ -388,23 +397,44 @@
 </section>
 <footer class="voet">
   <div class="wrap">
+    <div class="voet-contact">
+      <div class="voet-blok">
+        <span class="voet-ico"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-telefoon"></use></svg></span>
+        <div>
+          <h2>Bel de praktijk</h2>
+          <a class="voet-groot" href="tel:+31134551416">013-4551416</a>
+          <dl class="voet-tijden">
+            <dt>Assistente</dt><dd>8.00-10.30 en 11.00-11.45</dd>
+            <dt>Digitaal</dt><dd>11.45-17.00</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="voet-blok is-spoed">
+        <span class="voet-ico"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-spoed"></use></svg></span>
+        <div>
+          <h2>Spoed</h2>
+          <dl class="voet-tijden">
+            <dt>Overdag</dt><dd><a href="tel:+31134551416">013-4551416, toets 1</a></dd>
+            <dt>Avond en weekend</dt><dd><a href="tel:+31855360300">Huisartsenpost 085 536 0300</a></dd>
+            <dt>Levensgevaar</dt><dd><a href="tel:112">Bel 112</a></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="voet-blok">
+        <span class="voet-ico"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-locatie"></use></svg></span>
+        <div>
+          <h2>Bezoekadres</h2>
+          <p>Beethovenlaan 334<br>5011 LN Tilburg</p>
+          <p class="voet-links-rij"><a href="contact.html"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-route"></use></svg>Route</a><a href="mailto:info@mcbeethoven.nl"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-envelop"></use></svg>info@mcbeethoven.nl</a></p>
+        </div>
+      </div>
+    </div>
     <div class="voet-raster">
-      <div>
+      <div class="voet-merk">
         <a class="logo" href="index.html" aria-label="Praktijk Beethoven, naar de startpagina"><img src="assets/img/logo-beethoven.webp" width="488" height="200" alt="Beethoven Medisch Centrum" loading="lazy"></a>
-        <p style="margin-top:1rem"><strong>Praktijk Beethoven</strong><br>Beethovenlaan 334<br>5011 LN Tilburg</p>
-        <p style="margin-top:.6rem"><a href="tel:+31134551416"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-telefoon"></use></svg>013-4551416</a><br><a href="mailto:info@mcbeethoven.nl"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-envelop"></use></svg>info@mcbeethoven.nl</a></p>
+        <p>Huisartsenpraktijk in Tilburg Noord. Open op werkdagen van 8.00 tot 17.00 uur.</p>
       </div>
-      <div>
-        <h2>Bereikbaar</h2>
-        <dl class="voet-tijden">
-          <dt>Praktijk</dt><dd>ma-vr 8.00-17.00</dd>
-          <dt>Assistente</dt><dd>8.00-10.30 en 11.00-11.45</dd>
-          <dt>Digitaal</dt><dd>11.45-17.00</dd>
-          <dt>Spoed</dt><dd>8.00-17.00, toets 1</dd>
-        </dl>
-        <p style="margin-top:.8rem">Avond, nacht, weekend:<br><a href="tel:+31855360300"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-maan"></use></svg>Huisartsenpost 085 536 0300</a></p>
-      </div>
-      <div>
+      <nav aria-label="Regelen">
         <h2>Regelen</h2>
         <ul>
           <li><a href="afspraak.html">Afspraak maken</a></li>
@@ -412,10 +442,9 @@
           <li><a href="recepten.html#herhaal">Herhaalrecept</a></li>
           <li><a href="recepten.html#econsult">E-consult</a></li>
           <li><a href="recepten.html#bloedprikken">Bloedprikken</a></li>
-          <li><a href="spoed.html">Spoed</a></li>
         </ul>
-      </div>
-      <div>
+      </nav>
+      <nav aria-label="Praktijk">
         <h2>Praktijk</h2>
         <ul>
           <li><a href="team.html">Ons team</a></li>
@@ -423,9 +452,18 @@
           <li><a href="praktijk.html#inschrijven">Inschrijven</a></li>
           <li><a href="vragen.html">Veelgestelde vragen</a></li>
           <li><a href="klachten.html">Klachten</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Online">
+        <h2>Online</h2>
+        <ul>
+          <li><a href="https://home.mijngezondheid.net/inloggen/" rel="noopener" target="_blank">MijnGezondheid.net <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-extern"></use></svg></a></li>
+          <li><a href="https://www.thuisarts.nl/" rel="noopener" target="_blank">Thuisarts.nl <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-extern"></use></svg></a></li>
+          <li><a href="https://www.huisartsenposttilburg.nl" rel="noopener" target="_blank">Huisartsenpost Tilburg <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-extern"></use></svg></a></li>
+          <li><a href="spoed.html#twijfel">Moet ik naar de dokter?</a></li>
           <li><a href="contact.html">Contact en route</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="voet-onder">
       <p>&copy; 2026 Praktijk Beethoven, Tilburg</p>

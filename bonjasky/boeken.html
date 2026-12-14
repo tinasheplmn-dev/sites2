@@ -179,21 +179,25 @@
     <div data-rev>
       <div class="touwen" aria-hidden="true"><i></i><i></i><i></i></div>
       <span class="eyebrow">Aanvragen</span>
-      <h2 style="margin-bottom:1rem">Vertel ons wat je organiseert</h2>
-      <ul class="bullets" style="display:grid;gap:.9rem;margin-top:1rem">
-        <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span>Je vult het formulier in, in twee minuten</li>
-        <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-telefoon"/></svg></span>Het team van Remy belt of mailt je met een voorstel en prijs</li>
-        <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-trofee"/></svg></span>Datum vast, Remy staat in jouw hoek</li>
-      </ul>
-      <blockquote class="quote" style="margin-top:2rem">
+      <h2 style="margin-bottom:1.2rem">Vertel ons wat je organiseert</h2>
+      <ol class="stappenlijst" data-rev data-stagger>
+        <li><span class="nr">01</span><div><strong>Jij vult het formulier in</strong><span>Twee minuten: het format, de datum of periode en de groep.</span></div></li>
+        <li><span class="nr">02</span><div><strong>Mijn team belt of mailt je</strong><span>Met een voorstel en een prijs. Je zit nergens aan vast.</span></div></li>
+        <li><span class="nr">03</span><div><strong>Datum vast, ik sta in jouw hoek</strong><span>Op je event, in de Academy of op jouw locatie.</span></div></li>
+      </ol>
+      <div class="contactkaartje" data-rev>
+        <span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span><div><strong>Liever direct mailen?</strong><a href="mailto:pa@remybonjasky.com">pa@remybonjasky.com</a></div>
+      </div>
+      <blockquote class="quote" style="margin-top:1.4rem">
         <p>Het is mijn passie geworden om mijn ervaringen aan anderen mee te geven.</p>
         <cite>Remy Bonjasky</cite>
       </blockquote>
     </div>
     <div data-rev>
-      <form class="formulier" data-aanvraag method="post" action="/sites2/bonjasky/api/boeking" novalidate>
+      <form class="formulier formkaart" data-aanvraag method="post" action="/sites2/bonjasky/api/boeking" novalidate>
+        <div class="formkop"><span class="eyebrow">Je aanvraag</span><h3>Boek Remy</h3></div>
         <fieldset class="veld">
-          <legend style="font-weight:600;color:#fff;margin-bottom:.4rem">Wat wil je boeken?</legend>
+          <legend>Wat wil je boeken?</legend>
           <div class="keuzes">
             <label class="keuze"><input type="radio" name="format" value="Keynote" checked><span><span class="bullet-ikoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-microfoon"/></svg></span><span>Keynote<small>45 minuten</small></span></span></label>
             <label class="keuze"><input type="radio" name="format" value="Business workout"><span><span class="bullet-ikoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-handschoen"/></svg></span><span>Business workout<small>60 minuten, Academy</small></span></span></label>

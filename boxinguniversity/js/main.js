@@ -7,6 +7,12 @@
   var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
 
+  /* wie al een proefweek heeft staan, ziet in het menu "Mijn proefweek" */
+  try {
+    var pl = JSON.parse(localStorage.getItem('boxinguniversity-proefweek'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefweek'; });
+  } catch (e) {}
+
   var sluit = document.querySelector('[data-menusluit]');
   if (sluit) sluit.addEventListener('click', function () { var k = document.querySelector('[data-menuknop]'); if (k) k.click(); });
 

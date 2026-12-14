@@ -13,7 +13,16 @@
   if (sluit) sluit.addEventListener('click', function () { var k = document.querySelector('[data-menuknop]'); if (k) k.click(); });
 
   /* vandaag markeren in de weekbalk en de tijdenlijst */
-  document.querySelectorAll('.dag[data-dag="' + dag + '"], .tijden li[data-dag="' + dag + '"]').forEach(function (el) { el.classList.add('vandaag'); });
+  document.querySelectorAll('.rooster-rij[data-dag="' + dag + '"], .tijden li[data-dag="' + dag + '"]').forEach(function (el) {
+    el.classList.add('vandaag');
+    if (el.classList.contains('rooster-rij') && !el.querySelector('.rooster-nu')) { var n = document.createElement('span'); n.className = 'rooster-nu'; n.textContent = 'Vandaag'; el.appendChild(n); }
+  });
+
+  /* wie al een proefles heeft gepland, ziet "Mijn proefles" in het menu */
+  try {
+    var pl = JSON.parse(localStorage.getItem('g040-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
 
   /* chip: is er vanavond training? */
   var T = window.G040_TIJDEN || {};
@@ -127,35 +136,23 @@
 
   /* ---------- Weekbalk op mobiel: niets te doen, staat als lijst ---------- */
 
-  /* ---------- Proefles: maakt een kant-en-klare mail ---------- */
-  var form = document.querySelector('[data-proefles]');
+  /* ---------- Contact: maakt een kant-en-klare mail met de vraag ---------- */
+  var form = document.querySelector('[data-vraag]');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = new FormData(form);
       var naam = (f.get('naam') || '').toString().trim();
+      var vraag = (f.get('bericht') || '').toString().trim();
       var melding = form.querySelector('[data-formmelding]');
-      if (!naam) {
-        var veld = form.querySelector('#naam');
-        veld.focus();
-        if (melding) melding.innerHTML = 'Vul even je naam in, dan weten we wie er komt.';
+      if (!naam || !vraag) {
+        form.querySelector(naam ? '#bericht' : '#naam').focus();
+        if (melding) melding.textContent = naam ? 'Typ je vraag in het vak hierboven.' : 'Vul even je naam in.';
         return;
       }
-      var dagen = f.getAll('dag').join(', ') || 'maakt niet uit';
-      var regels = [
-        'Hoi Patrick,', '',
-        'Ik wil graag een keer gratis meetrainen bij 040 Boxing Gym.', '',
-        'Naam: ' + naam,
-        'Telefoon: ' + ((f.get('telefoon') || '').toString().trim() || '-'),
-        'Wat ik wil proberen: ' + f.get('les'),
-        'Dagen die passen: ' + dagen
-      ];
-      var extra = (f.get('bericht') || '').toString().trim();
-      if (extra) regels.push('', extra);
-      regels.push('', 'Groet, ' + naam);
-      var adres = form.dataset.mail || 'bestuur040boxinggym@gmail.com';
-      window.location.href = 'mailto:' + adres + '?subject=' + encodeURIComponent('Gratis proefles: ' + naam) + '&body=' + encodeURIComponent(regels.join('\n'));
-      if (melding) melding.innerHTML = 'Je mailprogramma opent met je aanvraag. Opent er niets? Bel <a href="tel:+31646808125">06 46 80 81 25</a>.';
+      var regels = ['Hoi Patrick,', '', vraag, '', 'Naam: ' + naam, 'Telefoon: ' + ((f.get('telefoon') || '').toString().trim() || '-')];
+      window.location.href = 'mailto:bestuur040boxinggym@gmail.com?subject=' + encodeURIComponent('Vraag van ' + naam) + '&body=' + encodeURIComponent(regels.join('\n'));
+      if (melding) melding.innerHTML = 'Je mailprogramma opent met je vraag. Opent er niets? Bel <a href="tel:+31646808125">06 46 80 81 25</a>.';
     });
   }
 })();

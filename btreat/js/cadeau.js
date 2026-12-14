@@ -84,7 +84,7 @@
 
     var knop = form.querySelector('[data-cadeau-verstuur]');
     knop.setAttribute('aria-busy', 'true');
-    fetch('/api/cadeaubon', {
+    fetch('api/cadeaubon', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ bedrag: bedrag, van: van, voor: voor, boodschap: boodschap, email: email }),

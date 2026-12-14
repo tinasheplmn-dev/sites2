@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#fdfbf6">
   <link rel="icon" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
-  <link rel="preload" href="assets/fonts/prata-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tenorsans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
@@ -40,6 +40,7 @@
       <img src="assets/img/logo.svg" alt="Logo BTREAT" width="128" height="24">
     </a>
     <nav class="nav" aria-label="Hoofdmenu">
+      <a class="streep" href="index.html#feetial">De Feetial</a>
       <a class="streep" href="index.html#boeken">Behandelingen</a>
       <a class="streep" href="cadeau.html">Cadeaubon</a>
       <a class="streep" href="index.html#babette">Babette</a>
@@ -61,7 +62,8 @@
     </button>
   </div>
   <nav aria-label="Mobiel menu">
-    <a class="streep" href="index.html#boeken">Behandelingen</a>
+    <a class="streep" href="index.html#feetial">De Feetial</a>
+      <a class="streep" href="index.html#boeken">Behandelingen</a>
       <a class="streep" href="cadeau.html">Cadeaubon</a>
       <a class="streep" href="index.html#babette">Babette</a>
       <a class="streep" href="index.html#reviews">Reviews</a>
@@ -75,7 +77,8 @@
 
 <main id="inhoud">
 <section class="sectie zand cadeau-blad" id="cadeau" aria-label="Cadeaubon bestellen" data-hero>
-  <div class="wrap">
+  <div class="wrap cadeau-raster">
+   <div class="cadeau-hoofd">
     <div class="sectiekop">
       <span class="eyebrow" data-hero-item>Cadeautip</span>
       <h1 data-hero-item>Geef een Feetial cadeau</h1>
@@ -146,6 +149,15 @@
         <p class="mettafel">Cadeaubonnen powered by Mettafel</p>
       </div>
     </div>
+   </div>
+   <aside class="cadeau-zij" data-hero-item aria-label="Zo werkt de cadeaubon">
+     <figure class="cadeau-beeld"><img src="assets/img/stock/handdoek.webp" alt="Crèmekleurige handdoek over een rieten mand" width="800" height="1000"></figure>
+     <ul class="cadeau-punten">
+       <li><span class="nagel" aria-hidden="true"><svg><use href="assets/iconen.svg#i-label"/></svg></span>Elk bedrag van 10 tot 150 euro</li>
+       <li><span class="nagel" aria-hidden="true"><svg><use href="assets/iconen.svg#i-handen"/></svg></span>Met jouw persoonlijke boodschap</li>
+       <li><span class="nagel" aria-hidden="true"><svg><use href="assets/iconen.svg#i-mail"/></svg></span>Per e-mail naar jou of de ontvanger</li>
+     </ul>
+   </aside>
   </div>
 </section>
 </main>
@@ -169,6 +181,7 @@
     <div>
       <h3>Menu</h3>
       <ul>
+        <li><a href="index.html#feetial">De Feetial</a></li>
         <li><a href="index.html#boeken">Behandelingen &amp; online boeken</a></li>
         <li><a href="cadeau.html">Cadeaubon</a></li>
         <li><a href="index.html#babette">Babette</a></li>
@@ -201,13 +214,24 @@
   </div>
 </footer>
 
+<div class="wa" data-wa>
+  <div class="wa-kaart" id="wa-kaart" data-wa-kaart hidden>
+    <button type="button" class="wa-sluit" data-wa-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="wa-naam">Babette van BTREAT</p>
+    <p class="wa-tekst">Hoi! Twijfel je welke Feetial bij je past, of heb je een vraag? Stuur me gerust een berichtje.</p>
+    <a class="knop knop-vol" href="https://wa.me/31631540848?text=Hoi%20Babette%2C%20ik%20wil%20graag%20een%20afspraak%20maken%20voor%20een%20Feetial." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg>Chat openen</a>
+  </div>
+  <button type="button" class="wa-knop" data-wa-knop aria-expanded="false" aria-controls="wa-kaart" aria-label="WhatsApp met Babette"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg></button>
+</div>
+
 <nav class="mobielcta" data-mobielcta aria-label="Snelle acties">
   <a href="tel:+31631540848"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bellen</a>
-  <a href="index.html#boeken"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>Boeken</a>
+  <a href="index.html#boeken"><svg aria-hidden="true"><use href="assets/iconen.svg#i-agenda"/></svg>Boeken</a>
   <a href="https://wa.me/31631540848?text=Hoi%20Babette%2C%20ik%20wil%20graag%20een%20afspraak%20maken%20voor%20een%20Feetial." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg>WhatsApp</a>
 </nav>
 
 <script src="js/main.js"></script>
+<script src="js/demo-api.js"></script>
 <script src="js/cadeau.js"></script>
 </body>
 </html>

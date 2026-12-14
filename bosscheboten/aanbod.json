@@ -1,0 +1,306 @@
+{
+ "vloot": {
+  "sloep": {
+   "aantal": 5,
+   "plekken": 12,
+   "naam": "sloep",
+   "meervoud": "sloepen"
+  },
+  "salon": {
+   "aantal": 2,
+   "plekken": 12,
+   "naam": "salonboot",
+   "meervoud": "salonboten"
+  }
+ },
+ "tijden": {
+  "eerste": "10:00",
+  "laatste": "21:00",
+  "stap": 30,
+  "buffer": 30,
+  "uiterlijkTerug": "23:30",
+  "vooruitDagen": 365,
+  "minimaalVoorafUur": 24,
+  "annulerenTotUur": 48
+ },
+ "producten": [
+  {
+   "id": "bbq",
+   "naam": "BBQ-boot",
+   "boot": "sloep",
+   "img": "bbq",
+   "min": 6,
+   "kindVast": 25.75,
+   "opties": [
+    {
+     "naam": "BBQ Basis",
+     "duur": 150,
+     "prijs": 62.5
+    },
+    {
+     "naam": "BBQ Luxe",
+     "duur": 150,
+     "prijs": 68.5
+    }
+   ]
+  },
+  {
+   "id": "borrel",
+   "naam": "Borrelboot",
+   "boot": "sloep",
+   "img": "borrel",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Borrelboot Luxe",
+     "duur": 90,
+     "prijs": 47
+    },
+    {
+     "naam": "Captain's Choice",
+     "duur": 120,
+     "prijs": 52.5
+    }
+   ]
+  },
+  {
+   "id": "bier",
+   "naam": "Speciaalbierboot",
+   "boot": "sloep",
+   "img": "bier",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Bierboot",
+     "duur": 90,
+     "prijs": 47.45
+    },
+    {
+     "naam": "Bierboot met borrelplank",
+     "duur": 90,
+     "prijs": 53.95
+    }
+   ]
+  },
+  {
+   "id": "varen",
+   "naam": "Varen met kapitein",
+   "boot": "sloep",
+   "img": "varen",
+   "min": 6,
+   "kindFactor": 0.5,
+   "opties": [
+    {
+     "naam": "1 uur varen",
+     "duur": 60,
+     "prijs": 20
+    },
+    {
+     "naam": "1,5 uur varen",
+     "duur": 90,
+     "prijs": 27.5
+    },
+    {
+     "naam": "2 uur varen",
+     "duur": 120,
+     "prijs": 35
+    }
+   ]
+  },
+  {
+   "id": "drankjes",
+   "naam": "Drankjesboot",
+   "boot": "sloep",
+   "img": "drankjes",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "1 uur varen",
+     "duur": 60,
+     "prijs": 34.5
+    },
+    {
+     "naam": "1,5 uur varen",
+     "duur": 90,
+     "prijs": 41.5
+    },
+    {
+     "naam": "2 uur varen",
+     "duur": 120,
+     "prijs": 46.5
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "naam": "Lunchboot",
+   "boot": "sloep",
+   "img": "lunch",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Lunchboot Luxe",
+     "duur": 90,
+     "prijs": 41.5
+    },
+    {
+     "naam": "Captain's Choice",
+     "duur": 120,
+     "prijs": 47.5
+    }
+   ]
+  },
+  {
+   "id": "burger",
+   "naam": "Burgerboot",
+   "boot": "sloep",
+   "img": "burger",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Hamburgerarrangement",
+     "duur": 120,
+     "prijs": 54.75
+    }
+   ]
+  },
+  {
+   "id": "koffie",
+   "naam": "Koffieboot",
+   "boot": "sloep",
+   "img": "koffie",
+   "min": 4,
+   "venster": [
+    "10:00",
+    "11:30"
+   ],
+   "opties": [
+    {
+     "naam": "Koffie of thee met Bossche bol",
+     "duur": 60,
+     "prijs": 27.5
+    }
+   ]
+  },
+  {
+   "id": "salon-varen",
+   "naam": "Salonboot varen",
+   "boot": "salon",
+   "img": "admar",
+   "min": 2,
+   "perBoot": true,
+   "opties": [
+    {
+     "naam": "1,5 uur varen",
+     "duur": 90,
+     "prijs": 300
+    },
+    {
+     "naam": "2 uur varen",
+     "duur": 120,
+     "prijs": 370
+    },
+    {
+     "naam": "2,5 uur varen",
+     "duur": 150,
+     "prijs": 440
+    }
+   ]
+  },
+  {
+   "id": "bruin-cafe",
+   "naam": "Varend bruin café",
+   "boot": "salon",
+   "img": "bruin-cafe",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "All-inclusive, 2 uur varen",
+     "duur": 120,
+     "prijs": 48.5
+    }
+   ]
+  },
+  {
+   "id": "luxe-lunch",
+   "naam": "Luxe lunch of high tea",
+   "boot": "salon",
+   "img": "lunch",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Luxe, 1,5 uur varen",
+     "duur": 90,
+     "prijs": 41.5
+    },
+    {
+     "naam": "Captain's Choice, 2 uur varen",
+     "duur": 120,
+     "prijs": 47.5
+    }
+   ]
+  },
+  {
+   "id": "stoofboot",
+   "naam": "Stoofboot",
+   "boot": "salon",
+   "img": "stoof",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Stoofvlees met friet",
+     "duur": 90,
+     "prijs": 42.5
+    }
+   ]
+  },
+  {
+   "id": "pizzaboot",
+   "naam": "Pizzaboot",
+   "boot": "salon",
+   "img": "winter",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "Een pizza per persoon",
+     "duur": 90,
+     "prijs": 49.5
+    }
+   ]
+  },
+  {
+   "id": "bbq-salon",
+   "naam": "BBQ-salonboot",
+   "boot": "salon",
+   "img": "bbq-2",
+   "min": 6,
+   "kindVast": 25.75,
+   "opties": [
+    {
+     "naam": "BBQ Basis",
+     "duur": 150,
+     "prijs": 62.5
+    },
+    {
+     "naam": "BBQ Luxe",
+     "duur": 150,
+     "prijs": 68.5
+    }
+   ]
+  },
+  {
+   "id": "drankjes-salon",
+   "naam": "Drankjes op de salonboot",
+   "boot": "salon",
+   "img": "diner",
+   "min": 6,
+   "opties": [
+    {
+     "naam": "1 uur varen",
+     "duur": 60,
+     "prijs": 30
+    }
+   ]
+  }
+ ]
+}
