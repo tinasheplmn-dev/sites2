@@ -341,9 +341,10 @@
   /* ---------- Vaste actiebalk op mobiel ----------
      Verschijnt zodra de hero uit beeld is, verdwijnt bij de footer. */
   var actiebalk = document.querySelector('[data-mobielcta]');
-  if (actiebalk && hero) {
+  var start = hero || document.querySelector('[data-balkstart]');
+  if (actiebalk && start) {
     var toon = function () {
-      var voorbij = hero.getBoundingClientRect().bottom < 0;
+      var voorbij = start.getBoundingClientRect().bottom < 0;
       var footer = document.querySelector('footer');
       var bijFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
       actiebalk.classList.toggle('zichtbaar', voorbij && !bijFooter);

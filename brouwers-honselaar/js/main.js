@@ -12,7 +12,7 @@
       return { dag: dag < 0 ? new Date().getDay() : dag, min: parseInt(d.hour, 10) * 60 + parseInt(d.minute, 10) };
     } catch (e) { var n = new Date(); return { dag: n.getDay(), min: n.getHours() * 60 + n.getMinutes() }; }
   }
-  document.querySelectorAll('[data-open-status]').forEach(function (chip) {
+  function openStatus() {
     var t = nu(), werkdag = t.dag >= 1 && t.dag <= 5, open = false, tekst;
     if (werkdag && t.min >= 540 && t.min < 750) { open = true; tekst = 'Kantoor nu open, tot 12.30 uur'; }
     else if (werkdag && t.min >= 810 && t.min < 1050) { open = true; tekst = 'Kantoor nu open, tot 17.30 uur'; }
@@ -20,7 +20,12 @@
     else if (werkdag && t.min < 540) tekst = 'Kantoor vandaag open vanaf 9.00 uur';
     else if (t.dag === 5 || t.dag === 6) tekst = 'Maandag weer open, daarbuiten op afspraak';
     else tekst = 'Morgen weer open vanaf 9.00 uur';
-    chip.innerHTML = '<span class="stip' + (open ? '' : ' dicht') + '" aria-hidden="true"></span> ' + tekst;
+    return { open: open, tekst: tekst };
+  }
+  window.BHOpen = openStatus;
+  document.querySelectorAll('[data-open-status]').forEach(function (chip) {
+    var s = openStatus();
+    chip.innerHTML = '<span class="stip' + (s.open ? '' : ' dicht') + '" aria-hidden="true"></span> ' + s.tekst;
   });
 
   /* ---------- aanbodfilter (start op "te koop") ---------- */
@@ -49,17 +54,28 @@
     if (location.hash) { var doel = document.querySelector(location.hash); if (doel && doel.hidden) { filter.querySelector('[data-filter="alles"]').click(); doel.scrollIntoView(); } }
   }
 
-  /* ---------- bezichtiging: woning voorinvullen ---------- */
+  /* ---------- bezichtiging: woning voorinvullen in de agenda ---------- */
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-woning]');
-    if (!a) return;
-    var sel = document.querySelector('select[name="woning"]');
-    if (!sel) return;
-    e.preventDefault();
-    [].forEach.call(sel.options, function (o) { if (o.textContent === a.dataset.woning) sel.value = o.value; });
-    document.getElementById('bezichtiging').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var naam = document.querySelector('#bezichtiging input[name="naam"]');
-    if (naam) setTimeout(function () { naam.focus({ preventScroll: true }); }, 700);
+    var a = e.target.closest('[data-woning]:not([data-planner])');
+    var el = document.querySelector('[data-planner]');
+    if (!a || !el || !el.bhPlanner) return;
+    e.preventDefault(); el.bhPlanner.woning(a.dataset.woning);
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* ---------- adresbalk: adres meenemen naar de waardecheck ---------- */
+  document.querySelectorAll('[data-adresbalk]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      try { sessionStorage.setItem('bh-adres', JSON.stringify({ postcode: f.postcode.value.trim(), nummer: f.nummer.value.trim() })); } catch (err) {}
+      location.href = f.getAttribute('action');
+    });
+  });
+
+  /* ---------- woningpagina: foto of luchtfoto ---------- */
+  document.querySelectorAll('[data-beeldkeuze]').forEach(function (el) {
+    var knoppen = el.querySelectorAll('button'), beelden = el.querySelectorAll('.wp-beeld');
+    knoppen.forEach(function (k, i) { k.addEventListener('click', function () { knoppen.forEach(function (x, j) { x.setAttribute('aria-pressed', String(i === j)); beelden[j].hidden = i !== j; }); }); });
   });
 
   /* ---------- mobiel menu: sluitknop ---------- */

@@ -18,8 +18,10 @@
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/pand-panorama.webp" imagesrcset="assets/img/pand-panorama.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/functies.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,6 +140,7 @@
           <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-marker"/></svg></span><span><b>Adres</b>Kerkwijk 1, 5258 KA Berlicum</span></li>
           <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-telefoon"/></svg></span><span><b>Kantoor</b><a href="tel:+31735032062">073 503 2062</a></span></li>
           <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg></span><span><b>Direct naar je makelaar</b><a href="tel:+31654725190">Jacques Brouwers RM · 06 547 251 90</a><br><a href="tel:+31654725191">George Honselaar RM · 06 547 251 91</a></span></li>
+          <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-whatsapp"/></svg></span><span><b>WhatsApp</b><a href="https://wa.me/31654725190?text=Hallo%2C%20ik%20heb%20een%20vraag%20via%20de%20website." target="_blank" rel="noopener">Stuur ons een app</a></span></li>
           <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span><span><b>E-mail</b><a href="mailto:info@brouwershonselaar.nl">info@brouwershonselaar.nl</a></span></li>
           <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span><span><b>Openingstijden</b>Ma t/m vr 9.00-12.30 en 13.30-17.30 · daarbuiten op afspraak</span></li>
         </ul>
@@ -150,7 +153,7 @@
         <form class="formulier" data-soort="aanvraag" data-verplicht="naam,email" data-klaar="bericht-klaar" novalidate>
           <div class="kop-blok" style="margin-bottom:.2rem">
             <h2 style="font-size: clamp(1.8rem, 3vw, 2.4rem)">Stuur een bericht</h2>
-            <p>Een vraag over een woning, verkopen, kopen of taxeren? Voor een waardebepaling ga je sneller via <a class="rood" href="verkopen.html#waardebepaling">het waardebepalingsformulier</a>.</p>
+            <p>Een vraag over een woning, verkopen, kopen of taxeren? Voor een waardebepaling ga je sneller via <a class="rood" href="verkopen.html#waardebepaling">de waardecheck</a>.</p>
           </div>
           <label>Waar gaat het over<select name="onderwerp"><option>Een vraag over een woning</option><option>Mijn huis verkopen</option><option>Een huis kopen</option><option>Taxatie</option><option>Verhuur of bedrijfsruimte</option><option>Nieuwbouw</option><option>Hypotheek</option><option>Iets anders</option></select></label>
           <div class="twee">
@@ -224,6 +227,7 @@
         <ul>
           <li><a href="tel:+31654725190">Jacques Brouwers RM · 06 547 251 90</a></li>
           <li><a href="tel:+31654725191">George Honselaar RM · 06 547 251 91</a></li>
+          <li><a href="https://wa.me/31654725190?text=Hallo%2C%20ik%20heb%20een%20vraag%20via%20de%20website." target="_blank" rel="noopener">Stuur een WhatsApp</a></li>
         </ul>
       </div>
       <div>
@@ -232,12 +236,15 @@
           <li><a href="aanbod.html">Woningaanbod</a></li>
           <li><a href="aanbod.html#bedrijf">Bedrijfsruimte te huur</a></li>
           <li><a href="verkopen.html#huiszekerplan">Het HuisZekerPlan</a></li>
+          <li><a href="verkopen.html#waardebepaling">Waardecheck</a></li>
+          <li><a href="verkocht.html">Verkocht in jouw straat</a></li>
           <li><a href="aankopen.html#zoekopdracht">Zoekopdracht</a></li>
           <li><a href="aankopen.html#faq">Tien vragen over kopen</a></li>
           <li><a href="contact.html">Contact en route</a></li>
         </ul>
       </div>
     </div>
+    <nav class="voet-dorpen" aria-label="Makelaar per plaats"><span>Makelaar in</span><a href="makelaar-berlicum.html">Berlicum</a><a href="makelaar-rosmalen.html">Rosmalen</a><a href="makelaar-den-bosch.html">Den Bosch</a><a href="makelaar-sint-michielsgestel.html">Sint-Michielsgestel</a><a href="makelaar-heeswijk-dinther.html">Heeswijk-Dinther</a><a href="makelaar-nuland-en-geffen.html">Nuland en Geffen</a></nav>
     <div class="onder">
       <span>© 2026 Brouwers Honselaar Makelaars B.V. · Kerkwijk 1, Berlicum · lid van de NVM · <a href="https://www.brouwershonselaar.nl/wp-content/uploads/2025/01/nvm-privacyverklaring-december-2022-versie-7-1.pdf" rel="noopener" target="_blank">Privacyverklaring</a></span>
       <span>Website powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></span>
@@ -246,13 +253,17 @@
 </footer>
 
 <div class="actiebalk" data-mobielcta>
+  <a class="knop knop-lijn knop-wa" href="https://wa.me/31654725190?text=Hallo%2C%20ik%20heb%20een%20vraag%20via%20de%20website." target="_blank" rel="noopener" aria-label="App ons op WhatsApp"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-whatsapp"/></svg></a>
   <a class="knop knop-lijn" href="tel:+31735032062">Bellen</a>
   <a class="knop knop-vol" href="#formulier">Bericht</a>
 </div>
 
 <script src="js/motion.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/agenda-regels.js" defer></script>
 <script src="js/demo-api.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
 <script src="js/formulier.js" defer></script>
+<script src="js/assistent.js" defer></script>
 </body>
 </html>
