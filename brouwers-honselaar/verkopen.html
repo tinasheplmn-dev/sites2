@@ -76,8 +76,9 @@
       <a href="aanbod.html">Aanbod</a>
       <a href="verkopen.html" aria-current="page">Verkopen</a>
       <a href="aankopen.html">Aankopen</a>
-      <a href="taxatie-en-verhuur.html">Taxatie en nieuwbouw</a>
+      <a href="taxatie-en-verhuur.html">Taxatie</a>
       <a href="over-ons.html">Over ons</a>
+      <a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a>
       <a class="knop knop-vol" href="verkopen.html#waardebepaling">Gratis waardebepaling</a>
     </nav>
@@ -94,9 +95,10 @@
     <a href="aanbod.html"><span>01</span>Aanbod</a>
     <a href="verkopen.html"><span>02</span>Verkopen</a>
     <a href="aankopen.html"><span>03</span>Aankopen</a>
-    <a href="taxatie-en-verhuur.html"><span>04</span>Taxatie en nieuwbouw</a>
+    <a href="taxatie-en-verhuur.html"><span>04</span>Taxatie</a>
     <a href="over-ons.html"><span>05</span>Over ons</a>
-    <a href="contact.html"><span>06</span>Contact</a>
+    <a href="blog.html"><span>06</span>Blog</a>
+    <a href="contact.html"><span>07</span>Contact</a>
   </nav>
   <div class="voet">
     <a class="knop knop-vol" href="verkopen.html#waardebepaling">Gratis waardebepaling</a>
@@ -199,70 +201,42 @@
     </div>
   </section>
 
-  <section class="sectie" id="waardebepaling" aria-label="Waardecheck">
-    <div class="wrap">
-      <div class="kop-blok center" data-rev>
-        <span class="eyebrow">Gratis waardecheck</span>
-        <h2>Wat is je huis <em>nu waard</em>?</h2>
-        <p>Vul je adres in en je ziet meteen een indicatie. Daarna kies je zelf wanneer we langskomen voor het echte getal.</p>
-      </div>
-      <div class="wc" data-waardecheck>
-        <ol class="wc-stappen"><li>Je adres</li><li>Klopt dit?</li><li>De indicatie</li></ol>
-        <div class="wc-stap" data-stap="1">
-          <form class="wc-adres" data-adres novalidate>
-            <h3 data-focus>Waar staat je huis?</h3>
-            <div class="wc-velden">
+  <section class="sectie" id="waardebepaling" aria-label="Waardebepaling aanvragen">
+    <div class="wrap wb-vak" data-rev>
+      <div class="wb" data-waarde>
+        <div class="wb-uitleg">
+          <span class="eyebrow">Gratis en vrijblijvend</span>
+          <h2>Waardebepaling aanvragen</h2>
+          <p>Een goede vraagprijs komt niet uit een computer. We komen je huis bekijken en vertellen je daarna wat het waard is.</p>
+          <ol>
+            <li><b>Je vraagt hem hier aan</b><span>Adres, naam en telefoonnummer is genoeg.</span></li>
+            <li><b>We bellen je binnen één werkdag</b><span>Samen kiezen we een moment, ook 's avonds.</span></li>
+            <li><b>Jacques of George komt langs</b><span>Je krijgt een onderbouwd advies over de prijs.</span></li>
+          </ol>
+        </div>
+        <div class="wb-form">
+          <form novalidate>
+            <div class="wb-twee">
               <label>Postcode<input name="postcode" autocomplete="postal-code" placeholder="5258 AB" maxlength="7"></label>
               <label>Huisnummer<input name="nummer" placeholder="12" maxlength="8"></label>
-              <button class="knop knop-vol" type="submit">Zoek mijn huis</button>
             </div>
+            <div class="kd" data-huis aria-live="polite" hidden></div>
+            <div class="wb-twee">
+              <label>Naam<input name="naam" autocomplete="name"></label>
+              <label>Telefoonnummer<input name="telefoon" type="tel" inputmode="tel" autocomplete="tel"></label>
+            </div>
+            <label>E-mailadres <span class="optioneel">(niet verplicht)</span><input name="email" type="email" autocomplete="email"></label>
+            <button class="knop knop-vol" type="submit">Waardebepaling aanvragen</button>
             <p class="fout" role="alert" hidden></p>
-            <fieldset data-toevoegingen hidden></fieldset>
+            <p class="wb-bron"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-certificaat"/></svg> Huisgegevens komen uit het Kadaster</p>
           </form>
-          <ul class="wc-belofte">
-            <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ogen"/></svg></span><span><b>Meteen resultaat</b>Je ziet de indicatie zonder dat je je naam of nummer achterlaat.</span></li>
-            <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-waarde"/></svg></span><span><b>Onze eigen cijfers</b>We rekenen met de vraagprijzen van 25 huizen uit ons aanbod.</span></li>
-            <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-certificaat"/></svg></span><span><b>Eerlijk over de marge</b>Je leest erbij hoe vaak de rekenregel klopte.</span></li>
-          </ul>
-        </div>
-        <div class="wc-stap" data-stap="2" hidden>
-          <div class="wc-huis">
-            <div class="wc-lucht" data-lucht></div>
-            <form class="wc-gegevens" data-gegevens novalidate>
-              <div><h3 data-focus data-adresregel></h3><p class="dim" data-plaatsregel></p></div>
-              <fieldset><legend>Wat voor huis is het?</legend><div class="keuzes">
-                <label><input type="radio" name="type" value="rij"> Tussen- of hoekwoning</label>
-                <label><input type="radio" name="type" value="kap"> Twee-onder-een-kap</label>
-                <label><input type="radio" name="type" value="vrijstaand"> Vrijstaand</label>
-                <label><input type="radio" name="type" value="appartement"> Appartement</label>
-              </div></fieldset>
-              <div class="twee">
-                <label>Wonen in m²<input name="woon" inputmode="numeric" maxlength="4"></label>
-                <label data-perceel>Perceel in m²<input name="perceel" inputmode="numeric" maxlength="5"></label>
-              </div>
-              <label>Energielabel<select name="label"><option value="">Weet ik niet</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
-              <button class="knop knop-vol" type="submit">Bekijk de indicatie</button>
-              <p class="fout" role="alert" hidden></p>
-              <p class="wc-bron">Oppervlakte en perceel komen uit het Kadaster. Klopt er iets niet? Pas het hier aan.</p>
-              <button type="button" class="wc-terug" data-terug="1">Ander adres</button>
-            </form>
+          <div class="wb-klaar" data-klaar hidden>
+            <span class="pl-vink"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span>
+            <h3>Je aanvraag is binnen</h3>
+            <p>We bellen je binnen één werkdag over <b data-voor>je huis</b>. Dan spreken we af wanneer we langskomen.</p>
+            <p class="dim" data-nummer></p>
           </div>
-        </div>
-        <div class="wc-stap" data-stap="3" hidden>
-          <div class="wc-resultaat">
-            <div class="wc-links">
-              <div data-uitkomst></div>
-              <button type="button" class="wc-terug" data-terug="2">Gegevens aanpassen</button>
-            </div>
-            <div class="wc-rechts">
-              <div class="wc-ziet"><h3>Dit zien we pas bij je thuis</h3><ul class="bullets">
-                <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kraan"/></svg></span> Keuken en badkamer</li>
-                <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-raam"/></svg></span> Onderhoud en afwerking</li>
-                <li><span class="bol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-marker"/></svg></span> Je plek in de straat</li>
-              </ul></div>
-              <div data-wc-planner></div>
-            </div>
-          </div>
+          <p class="mettafel-noot">Aanvraagsysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></p>
         </div>
       </div>
     </div>
@@ -327,15 +301,15 @@
           <li><a href="aanbod.html">Woningaanbod</a></li>
           <li><a href="aanbod.html#bedrijf">Bedrijfsruimte te huur</a></li>
           <li><a href="verkopen.html#huiszekerplan">Het HuisZekerPlan</a></li>
-          <li><a href="verkopen.html#waardebepaling">Waardecheck</a></li>
-          <li><a href="verkocht.html">Verkocht in jouw straat</a></li>
+          <li><a href="verkopen.html#waardebepaling">Waardebepaling aanvragen</a></li>
           <li><a href="aankopen.html#zoekopdracht">Zoekopdracht</a></li>
-          <li><a href="aankopen.html#faq">Tien vragen over kopen</a></li>
+          <li><a href="aankopen.html#hypotheek">Hypotheek</a></li>
+          <li><a href="verkocht.html">Kaart met verkochte woningen</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact en route</a></li>
         </ul>
       </div>
     </div>
-    <nav class="voet-dorpen" aria-label="Makelaar per plaats"><span>Makelaar in</span><a href="makelaar-berlicum.html">Berlicum</a><a href="makelaar-rosmalen.html">Rosmalen</a><a href="makelaar-den-bosch.html">Den Bosch</a><a href="makelaar-sint-michielsgestel.html">Sint-Michielsgestel</a><a href="makelaar-heeswijk-dinther.html">Heeswijk-Dinther</a><a href="makelaar-nuland-en-geffen.html">Nuland en Geffen</a></nav>
     <div class="onder">
       <span>© 2026 Brouwers Honselaar Makelaars B.V. · Kerkwijk 1, Berlicum · lid van de NVM · <a href="https://www.brouwershonselaar.nl/wp-content/uploads/2025/01/nvm-privacyverklaring-december-2022-versie-7-1.pdf" rel="noopener" target="_blank">Privacyverklaring</a></span>
       <span>Website powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></span>
@@ -346,16 +320,16 @@
 <div class="actiebalk" data-mobielcta>
   <a class="knop knop-lijn knop-wa" href="https://wa.me/31654725190?text=Hallo%2C%20ik%20heb%20een%20vraag%20via%20de%20website." target="_blank" rel="noopener" aria-label="App ons op WhatsApp"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-whatsapp"/></svg></a>
   <a class="knop knop-lijn" href="tel:+31735032062">Bellen</a>
-  <a class="knop knop-vol" href="#waardebepaling">Waardecheck</a>
+  <a class="knop knop-vol" href="#waardebepaling">Waardebepaling</a>
 </div>
 
 <script src="js/motion.js" defer></script>
 <script src="js/agenda-regels.js" defer></script>
 <script src="js/demo-api.js" defer></script>
 <script src="js/data.js" defer></script>
+<script src="js/kadaster.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/planner.js" defer></script>
-<script src="js/waardecheck.js" defer></script>
+<script src="js/waardebepaling.js" defer></script>
 <script src="js/assistent.js" defer></script>
 </body>
 </html>

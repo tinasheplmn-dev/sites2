@@ -1,59 +1,89 @@
 /* Digitale assistent van Brouwers Honselaar, powered by Mettafel.
-   Werkt zonder AI en zonder server: hij doorzoekt het echte aanbod, de agenda, de verkochte straten en de vaste vragen (js/data.js).
-   Herkent hij een vraag niet, dan probeert hij /api/assistent (Claude, alleen als de server een sleutel heeft) en anders
-   geeft hij het door aan het kantoor via WhatsApp of telefoon. Een antwoord van AI krijgt altijd dat label. */
+   Drie dingen regelt hij van begin tot eind: een woning zoeken, een bezichtiging plannen en een waardebepaling aanvragen.
+   Daarnaast beantwoordt hij vragen uit js/data.js. Werkt zonder AI en zonder server. Herkent hij een vraag niet, dan probeert
+   hij /api/assistent (Claude, alleen als de server een sleutel heeft) en anders geeft hij het door aan het kantoor.
+   Een antwoord van AI krijgt altijd dat label. Hij noemt nooit zelf een waarde voor iemands huis. */
 (function () {
   'use strict';
   var D = window.BH_DATA; if (!D) return;
-  var WA = D.whatsapp, gesprek = [], zoek = null, wacht = '';
+  var A = window.BHAgenda, K = window.BHKadaster, WA = D.whatsapp, gesprek = [], KLUIS = 'bh-assistent-2';
+  var st = { wacht: '', zoek: null, boek: null, huis: null };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ik(id) { return '<svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#' + id + '"/></svg>'; }
   function euro(n) { return '€ ' + Number(n).toLocaleString('nl-NL'); }
   function plat(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim(); }
   function waLink(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
+  var rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var teKoop = D.woningen.filter(function (w) { return w.status === 'te-koop'; });
 
   /* ---------- schil ---------- */
   var dok = document.createElement('div'); dok.className = 'dok';
   dok.innerHTML = '<button type="button" class="dok-vraag" aria-expanded="false" aria-controls="assistent" aria-label="Stel je vraag"><span class="dok-mono" aria-hidden="true"></span>' + ik('i-praat') + '<span class="dok-tekst">Stel je vraag</span></button><a class="dok-wa" href="' + waLink('Hallo, ik heb een vraag via de website.') + '" target="_blank" rel="noopener" aria-label="App ons op WhatsApp">' + ik('i-whatsapp') + '<span>WhatsApp</span></a>';
   var paneel = document.createElement('section'); paneel.className = 'assistent'; paneel.id = 'assistent'; paneel.hidden = true; paneel.setAttribute('role', 'dialog'); paneel.setAttribute('aria-label', 'Digitale assistent');
-  paneel.innerHTML = '<header><span class="dok-mono" aria-hidden="true"></span><div><b>Digitale assistent</b><small>Kent het aanbod en de agenda</small></div><button type="button" class="as-sluit" aria-label="Sluiten">' + ik('i-kruis') + '</button></header><div class="as-gesprek" role="log" aria-live="polite" tabindex="0" aria-label="Gesprek"></div><form class="as-invoer"><label class="as-label" for="as-veld">Je vraag</label><input id="as-veld" name="vraag" autocomplete="off" maxlength="400" placeholder="Huis onder 6 ton, 4 slaapkamers"><button type="submit" aria-label="Verstuur">' + ik('i-pijl') + '</button></form><p class="as-voet">Liever een mens? <a href="tel:+31735032062">Bel ons</a> of <a href="' + waLink('Hallo, ik heb een vraag via de website.') + '" target="_blank" rel="noopener">stuur een app</a></p>';
+  paneel.innerHTML = '<header><span class="dok-mono" aria-hidden="true"></span><div><b>Digitale assistent</b><small>Brouwers Honselaar</small></div><button type="button" class="as-opnieuw">Opnieuw</button><button type="button" class="as-sluit" aria-label="Sluiten">' + ik('i-kruis') + '</button></header><div class="as-gesprek" role="log" aria-live="polite" tabindex="0" aria-label="Gesprek"></div><form class="as-invoer"><label class="as-label" for="as-veld">Je vraag</label><input id="as-veld" name="vraag" autocomplete="off" maxlength="400" placeholder="Typ je vraag"><button type="submit" aria-label="Verstuur">' + ik('i-pijl') + '</button></form><p class="as-voet">Liever een makelaar? <a href="tel:+31735032062">073 503 2062</a></p>';
   document.body.appendChild(dok); document.body.appendChild(paneel);
-  var log = paneel.querySelector('.as-gesprek'), veld = paneel.querySelector('input'), knop = dok.querySelector('.dok-vraag');
+  var log = paneel.querySelector('.as-gesprek'), veld = paneel.querySelector('.as-invoer input'), knop = dok.querySelector('.dok-vraag');
 
-  /* bij de agenda en de waardecheck schuift het dok in tot twee iconen, zodat het geen knoppen bedekt */
-  if ('IntersectionObserver' in window) { var inBeeld = new Set(), io = new IntersectionObserver(function (l) { l.forEach(function (e) { e.isIntersecting ? inBeeld.add(e.target) : inBeeld.delete(e.target); }); dok.classList.toggle('klein', inBeeld.size > 0); }, { rootMargin: '-35% 0px 0px 0px' }); document.querySelectorAll('.wc, [data-planner], .formulier').forEach(function (x) { io.observe(x); }); }
+  /* bij de agenda en de formulieren schuift het dok in tot twee iconen, zodat het geen knoppen bedekt */
+  if ('IntersectionObserver' in window) { var inBeeld = new Set(), io = new IntersectionObserver(function (l) { l.forEach(function (e) { e.isIntersecting ? inBeeld.add(e.target) : inBeeld.delete(e.target); }); dok.classList.toggle('klein', inBeeld.size > 0); }, { rootMargin: '-35% 0px 0px 0px' }); document.querySelectorAll('.wb, [data-planner], .formulier').forEach(function (x) { io.observe(x); }); }
 
-  function bericht(van, html, kaal) {
-    var b = document.createElement('div'); b.className = 'as-b ' + van; b.innerHTML = html; log.appendChild(b);
-    if (kaal) gesprek.push({ rol: van === 'jij' ? 'user' : 'assistant', tekst: kaal });
-    log.scrollTo({ top: van === 'jij' ? log.scrollHeight : Math.max(0, b.offsetTop - 70), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    bewaar(); return b;
+  /* ---------- berichten ---------- */
+  function rol(naar) { log.scrollTo({ top: naar, behavior: rustig ? 'auto' : 'smooth' }); }
+  function jij(tekst) {
+    afronden(); var b = document.createElement('div'); b.className = 'as-b jij'; b.innerHTML = '<p>' + esc(tekst) + '</p>'; log.appendChild(b);
+    gesprek.push({ rol: 'user', tekst: tekst }); rol(log.scrollHeight); bewaar();
   }
-  function zeg(tekst, extra, ops) {
-    var html = '<p>' + esc(tekst) + '</p>' + (extra || '');
-    if (ops && ops.length) html += '<div class="as-opties">' + ops.map(function (o) { return o[1] && /^(https|tel:|[\w-]+\.html)/.test(o[1]) ? '<a href="' + esc(o[1]) + '"' + (/^https/.test(o[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(o[0]) + '</a>' : '<button type="button" data-zeg="' + esc(o[1] || o[0]) + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>';
-    return bericht('wij', html, tekst);
+  /* oude keuzes verdwijnen zodra er een nieuw bericht komt, zo blijft het gesprek rustig */
+  function afronden() { log.querySelectorAll('.as-opties, .as-menu, .as-vorm').forEach(function (x) { x.remove(); }); }
+  /* o = { stap, kop, tekst, punten: [[icoon, tekst]], rijen: [[label, waarde]], extra: html, menu/opties: [[tekst, wat]] }
+     wat = een pagina of link, of "doe:naam:waarde", of weggelaten: dan wordt de tekst zelf gevraagd */
+  function zeg(o) {
+    afronden();
+    var b = document.createElement('div'); b.className = 'as-b wij'; log.appendChild(b);
+    var html = '<div class="as-blok">' + (o.stap ? '<span class="as-stap">' + esc(o.stap) + '</span>' : '') + (o.kop ? '<h3>' + esc(o.kop) + '</h3>' : '') + (o.tekst ? '<p>' + esc(o.tekst) + '</p>' : '')
+      + (o.punten ? '<ul>' + o.punten.map(function (p) { return '<li>' + ik(p[0]) + '<span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul>' : '')
+      + (o.rijen ? '<dl>' + o.rijen.filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' : '')
+      + (o.noot ? '<p class="as-noot">' + esc(o.noot) + '</p>' : '') + '</div>' + (o.extra || '') + (o.menu ? '<div class="as-menu">' + o.menu.map(menuknop).join('') + '</div>' : '') + (o.opties && o.opties.length ? '<div class="as-opties' + (o.raster ? ' raster' + o.raster : '') + '">' + o.opties.map(optie).join('') + '</div>' : '');
+    gesprek.push({ rol: 'assistant', tekst: [o.kop, o.tekst].concat((o.punten || []).map(function (p) { return p[1]; })).filter(Boolean).join('. ') });
+    var toon = function () { b.innerHTML = html; rol(Math.max(0, b.offsetTop - 60)); bewaar(); };
+    if (rustig || o.direct) toon(); else { b.innerHTML = DENKT; rol(log.scrollHeight); setTimeout(function () { if (b.isConnected) toon(); }, 420); }
   }
-  function bewaar() { try { sessionStorage.setItem('bh-assistent', JSON.stringify({ html: log.innerHTML, gesprek: gesprek.slice(-12), zoek: zoek, wacht: wacht })); } catch (e) {} }
-  function begin() {
-    zeg('Hallo! Ik ben de digitale assistent van Brouwers Honselaar. Ik zoek woningen voor je uit, laat zien wanneer je kunt kijken en vertel wat wij in jouw straat verkochten. Waar kan ik mee helpen?', '', [['Zoek een woning voor me', 'Ik zoek een woning'], ['Wat is mijn huis waard?'], ['Wanneer kan ik komen kijken?'], ['Verkochten jullie in mijn straat?']]);
-  }
+  var DENKT = '<div class="as-blok as-denkt" aria-label="Even nadenken"><i></i><i></i><i></i></div>';
+  function link(w) { return /^(https|tel:|[\w-]+\.html)/.test(w || ''); }
+  function optie(o) { return link(o[1]) ? '<a href="' + esc(o[1]) + '"' + (/^https/.test(o[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(o[0]) + '</a>' : '<button type="button" data-tekst="' + esc(o[0]) + '" data-wat="' + esc(o[1] || '') + '">' + esc(o[0]) + '</button>'; }
+  function menuknop(m) { return '<button type="button" data-tekst="' + esc(m[1]) + '" data-wat="' + esc(m[2]) + '">' + ik(m[0]) + '<span>' + esc(m[1]) + '</span>' + ik('i-pijl') + '</button>'; }
+  function bewaar() { try { sessionStorage.setItem(KLUIS, JSON.stringify({ html: log.innerHTML, gesprek: gesprek.slice(-12), st: st })); } catch (e) {} }
+
+  var MENU = [['i-zoek', 'Ik ben op zoek naar een woning', 'doe:zoek'], ['i-kalender', 'Ik wil een bezichtiging plannen', 'doe:boek'], ['i-waarde', 'Ik wil een waardebepaling', 'doe:waarde'], ['i-praat', 'Ik heb een andere vraag', 'doe:vragen']];
+  function begin(direct) { st = { wacht: '', zoek: null, boek: null, huis: null }; zeg({ kop: 'Welkom bij Brouwers Honselaar', tekst: 'Ik ben de digitale assistent van het kantoor. Waarmee kan ik je helpen?', menu: MENU, direct: direct }); }
   function open() {
     paneel.hidden = false; requestAnimationFrame(function () { paneel.classList.add('open'); }); knop.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('assistent-open');
-    if (!log.children.length) { var b = null; try { b = JSON.parse(sessionStorage.getItem('bh-assistent')); } catch (e) {} if (b && b.html) { log.innerHTML = b.html; gesprek = b.gesprek || []; zoek = b.zoek; wacht = b.wacht || ''; log.scrollTop = log.scrollHeight; } else begin(); }
+    if (!log.children.length) { var b = null; try { b = JSON.parse(sessionStorage.getItem(KLUIS)); } catch (e) {} if (b && b.html && b.html.indexOf('as-denkt') === -1) { log.innerHTML = b.html; gesprek = b.gesprek || []; st = b.st || st; log.scrollTop = log.scrollHeight; } else begin(true); }
     if (matchMedia('(min-width: 861px)').matches) veld.focus({ preventScroll: true }); else paneel.querySelector('.as-sluit').focus({ preventScroll: true });
   }
   function dicht() { paneel.classList.remove('open'); knop.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('assistent-open'); setTimeout(function () { paneel.hidden = true; }, 220); knop.focus({ preventScroll: true }); }
   knop.addEventListener('click', function () { paneel.hidden ? open() : dicht(); });
   paneel.querySelector('.as-sluit').addEventListener('click', dicht);
-  document.addEventListener('keydown', function (e) {
-    if (paneel.hidden) return;
-    if (e.key === 'Escape') dicht();
+  paneel.querySelector('.as-opnieuw').addEventListener('click', function () { log.innerHTML = ''; gesprek = []; begin(true); });
+  document.addEventListener('keydown', function (e) { if (!paneel.hidden && e.key === 'Escape') dicht(); });
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-assistent]'); if (a) { e.preventDefault(); if (paneel.hidden) open(); } });
+  log.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tekst]'); if (!b) return; var t = b.dataset.tekst, w = b.dataset.wat;
+    if (!w) return vraag(t); jij(t); var d = w.split(':'); DOE[d[1]](d.slice(2).join(':'));
   });
-  document.addEventListener('click', function (e) { var a = e.target.closest('[data-assistent]'); if (a) { e.preventDefault(); if (paneel.hidden) open(); if (a.dataset.assistent) vraag(a.dataset.assistent); } });
-  log.addEventListener('click', function (e) { var b = e.target.closest('[data-zeg]'); if (b) vraag(b.dataset.zeg); });
-  paneel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var t = veld.value.trim(); if (!t) return; veld.value = ''; vraag(t); });
+  log.addEventListener('submit', function (e) { e.preventDefault(); VORM[e.target.dataset.vorm](e.target); });
+  paneel.querySelector('.as-invoer').addEventListener('submit', function (e) { e.preventDefault(); var t = veld.value.trim(); if (!t) return; veld.value = ''; vraag(t); });
+
+  /* ---------- korte formulieren in het gesprek ---------- */
+  function vorm(naam, velden, knopTekst) { return '<form class="as-vorm" data-vorm="' + naam + '" novalidate>' + velden.map(function (v) { return '<label' + (v[3] ? ' class="half"' : '') + '>' + v[1] + '<input name="' + v[0] + '" ' + v[2] + '></label>'; }).join('') + '<button type="submit">' + knopTekst + '</button><p class="fout" role="alert" hidden></p></form>'; }
+  var WIE = [['naam', 'Naam', 'autocomplete="name"'], ['telefoon', 'Telefoonnummer', 'type="tel" inputmode="tel" autocomplete="tel"']];
+  function fout(f, t) { var p = f.querySelector('.fout'); p.textContent = t; p.hidden = !t; }
+  function wie(f) {
+    var n = f.naam.value.trim(), t = f.telefoon.value.trim(), m = []; if (!n) m.push('je naam'); if (t.replace(/\D/g, '').length < 10) m.push('een telefoonnummer van 10 cijfers');
+    fout(f, m.length ? 'Vul nog in: ' + m.join(' en ') + '.' : ''); return m.length ? null : { naam: n, telefoon: t };
+  }
+  function post(pad, data) { return fetch('api/' + pad, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) { return r.json(); }); }
+  function demo(j) { return j.demo ? 'Voorbeeldversie: dit staat alleen op dit apparaat.' : ''; }
 
   /* ---------- begrijpen ---------- */
   function bedrag(s, eenheid) { var n = parseFloat(s.replace(/\.(?=\d{3})/g, '').replace(',', '.')); if (/ton/.test(eenheid || '')) return n * 100000; if (/mil|mln/.test(eenheid || '')) return n * 1000000; if (/^k$|duizend/.test(eenheid || '')) return n * 1000; return n; }
@@ -81,21 +111,86 @@
   }
   var LABEL = { max: function (v) { return 'tot ' + euro(Math.round(v / 1000) * 1000); }, min: function (v) { return 'vanaf ' + euro(v); }, slaap: function (v) { return 'minstens ' + v + ' slaapkamer' + (v > 1 ? 's' : ''); }, kamers: function (v) { return 'minstens ' + v + ' kamers'; }, woon: function (v) { return 'minstens ' + v + ' m² wonen'; }, perceel: function (v) { return 'minstens ' + v + ' m² grond'; }, plaats: function (v) { return 'in ' + v; }, type: function (v) { return { appartement: 'appartement', vrijstaand: 'vrijstaand', kap: 'twee-onder-een-kap', rij: 'rij- of hoekwoning' }[v]; }, gelijk: function () { return 'gelijkvloers wonen'; }, garage: function () { return 'garage'; }, parkeren: function () { return 'eigen parkeerplaats'; }, zuinig: function () { return 'energielabel A'; }, zon: function () { return 'zonnepanelen'; }, zwembad: function () { return 'zwembad'; }, modern: function () { return 'gebouwd na 2010'; }, tuin: function () { return 'tuin'; } };
   var TOETS = { max: function (w, v) { return w.prijs <= v; }, min: function (w, v) { return w.prijs >= v; }, slaap: function (w, v) { return w.slaapkamers >= v; }, kamers: function (w, v) { return w.kamers >= v; }, woon: function (w, v) { return w.woon >= v; }, perceel: function (w, v) { return (w.perceel || 0) >= v; }, plaats: function (w, v) { return w.plaats === v || (v === 'Middelrode' && w.plaats === 'Berlicum'); }, type: function (w, v) { return w.type === v; }, gelijk: function (w) { return w.gelijk; }, garage: function (w) { return w.garage; }, parkeren: function (w) { return w.parkeren || w.garage; }, zuinig: function (w) { return /^A/.test(w.label || ''); }, zon: function (w) { return w.zon; }, zwembad: function (w) { return w.zwembad; }, modern: function (w) { return w.bouwjaar >= 2010; }, tuin: function (w) { return !!w.tuin; } };
-  function kaart(w) { return '<a class="as-kaart" href="' + w.pagina + '"><img src="' + w.beeld + '" alt="" width="640" height="427"><span><b>' + esc(w.adres) + '</b><small>' + esc(w.plaats) + ' · ' + w.woon + ' m² · ' + w.slaapkamers + ' slaapkamers' + (w.label ? ' · label ' + w.label : '') + '</small><strong>' + euro(w.prijs) + '</strong></span></a>'; }
-  function zoekWoning(c) {
-    var sleutels = Object.keys(c), rest = teKoop.filter(function (w) { return sleutels.every(function (k) { return TOETS[k](w, c[k]); }); }).sort(function (a, b) { return a.prijs - b.prijs; });
-    var wens = sleutels.map(function (k) { return LABEL[k](c[k]); }).join(', ');
-    if (rest.length) {
-      zeg((rest.length === 1 ? 'Eén woning past hierbij' : rest.length + ' woningen passen hierbij') + (wens ? ' (' + wens + ')' : '') + '.' + (rest.length > 3 ? ' Dit zijn de drie voordeligste.' : ''), '<div class="as-kaarten">' + rest.slice(0, 3).map(kaart).join('') + '</div>',
-        (rest.length > 3 ? [['Bekijk het hele aanbod', 'aanbod.html']] : []).concat(c.gelijk ? [] : [['Alleen gelijkvloers']], c.zuinig ? [] : [['Alleen energielabel A']], [['Opnieuw zoeken']]));
-      return;
-    }
-    /* niets: laat één wens los en zeg welke */
-    var beste = null; sleutels.forEach(function (k) { var l = teKoop.filter(function (w) { return sleutels.every(function (q) { return q === k || TOETS[q](w, c[q]); }); }); if (l.length && (!beste || l.length < beste.l.length || k === 'max')) beste = { k: k, l: l }; });
-    var ops = [['Zet een zoekopdracht uit', 'aankopen.html#zoekopdracht'], ['Opnieuw zoeken']];
-    if (beste) { beste.l.sort(function (a, b) { return a.prijs - b.prijs; }); zeg(sleutels.length === 1 ? 'Dat hebben we nu niet te koop (' + wens + '). Dit komt het dichtst in de buurt:' : 'Met al je wensen samen (' + wens + ') hebben we nu niets te koop. Zonder "' + LABEL[beste.k](c[beste.k]) + '" wel:', '<div class="as-kaarten">' + beste.l.slice(0, 2).map(kaart).join('') + '</div>', ops); }
-    else zeg('Hiervoor hebben we nu niets te koop (' + wens + '). Zet je een zoekopdracht uit, dan bellen we je zodra er iets binnenkomt dat past.', '', ops);
+  function kaart(w) { return '<a class="as-kaart" href="' + w.pagina + '"><img src="' + w.beeld + '" alt="" width="640" height="427"><span><b>' + esc(w.adres) + '</b><small>' + esc(w.plaats) + '</small><strong>' + euro(w.prijs) + '</strong><small>' + w.woon + ' m² · ' + w.slaapkamers + ' slaapkamers</small></span></a>'; }
+  function kaarten(l) { return '<div class="as-kaarten">' + l.map(kaart).join('') + '</div>'; }
+
+  /* ---------- 1. woning zoeken: plaats, budget, slaapkamers ---------- */
+  var PLAATSEN = teKoop.reduce(function (l, w) { if (l.indexOf(w.plaats) === -1) l.push(w.plaats); return l; }, []);
+  function zoekStap() {
+    var z = st.zoek; st.wacht = 'zoek';
+    if (!('plaats' in z)) return zeg({ stap: 'Stap 1 van 3', kop: 'Waar wil je wonen?', opties: PLAATSEN.map(function (p) { return [p, 'doe:kies:plaats=' + p]; }).concat([['Geen voorkeur', 'doe:kies:plaats=']]) });
+    if (!('max' in z)) return zeg({ stap: 'Stap 2 van 3', kop: 'Wat is je budget?', opties: [['Tot € 500.000', 'doe:kies:max=500000'], ['Tot € 600.000', 'doe:kies:max=600000'], ['Tot € 800.000', 'doe:kies:max=800000'], ['Geen maximum', 'doe:kies:max=']] });
+    if (!('slaap' in z)) return zeg({ stap: 'Stap 3 van 3', kop: 'Hoeveel slaapkamers heb je nodig?', opties: [['Minstens 2', 'doe:kies:slaap=2'], ['Minstens 3', 'doe:kies:slaap=3'], ['Minstens 4', 'doe:kies:slaap=4'], ['Maakt niet uit', 'doe:kies:slaap=']] });
+    uitslag();
   }
+  function wensen(z) { var c = {}; Object.keys(z).forEach(function (k) { if (z[k]) c[k] = z[k]; }); return c; }
+  function naarAanbod(c) { var q = []; if (c.plaats) q.push('plaats=' + encodeURIComponent(c.plaats)); if (c.max) q.push('prijs=' + Math.round(c.max)); if (c.slaap) q.push('slaap=' + c.slaap); if (c.type) q.push('soort=' + c.type); return 'aanbod.html' + (q.length ? '?' + q.join('&') : '') + '#woningen'; }
+  function uitslag() {
+    var c = wensen(st.zoek), sleutels = Object.keys(c); st.wacht = '';
+    var past = function (w, zonder) { return sleutels.every(function (k) { return k === zonder || TOETS[k](w, c[k]); }); };
+    var op = function (l) { return l.sort(function (a, b) { return b.foto - a.foto || a.prijs - b.prijs; }); };
+    var rest = op(teKoop.filter(function (w) { return past(w); })), wens = sleutels.map(function (k) { return LABEL[k](c[k]); }).join(', ');
+    var ops = [['Wensen aanpassen', 'doe:zoek'], ['Bezichtiging plannen', 'doe:boekGevonden']];
+    st.gevonden = rest.length ? rest.map(function (w) { return w.id; }) : null;
+    if (rest.length) return zeg({ kop: rest.length === 1 ? '1 woning past bij je' : rest.length + ' woningen passen bij je', tekst: wens ? 'Je zoekt: ' + wens + '.' : '', extra: kaarten(rest.slice(0, 3)), opties: (rest.length > 3 ? [['Bekijk ze alle ' + rest.length, naarAanbod(c)]] : []).concat(ops) });
+    var beste = null; sleutels.forEach(function (k) { var l = teKoop.filter(function (w) { return past(w, k); }); if (l.length && (!beste || k === 'max' || (beste.k !== 'max' && l.length < beste.l.length))) beste = { k: k, l: l }; });
+    zeg({ kop: 'Dit hebben we nu niet', tekst: 'Je zoekt: ' + wens + '.' + (beste ? ' Zonder de wens "' + LABEL[beste.k](c[beste.k]) + '" komt dit het dichtst in de buurt.' : ''), extra: beste ? kaarten(op(beste.l).slice(0, 2)) : '', opties: [['Houd me op de hoogte', 'aankopen.html#zoekopdracht'], ['Wensen aanpassen', 'doe:zoek']] });
+  }
+
+  /* ---------- 2. bezichtiging plannen: huis, dag, tijd, gegevens ---------- */
+  function boekHuis(ids) { st.wacht = 'boek'; st.boek = null; var l = ids ? teKoop.filter(function (w) { return ids.indexOf(w.id) > -1; }) : teKoop; zeg({ stap: 'Stap 1 van 4', kop: 'Welke woning wil je bekijken?', extra: '<div class="as-menu lijst">' + l.map(function (w) { return '<button type="button" data-tekst="' + esc(w.adres) + '" data-wat="doe:huis:' + w.id + '"><img src="' + w.beeld + '" alt="" width="64" height="48" loading="lazy"><span>' + esc(w.adres) + '<small>' + esc(w.plaats) + ', ' + euro(w.prijs) + '</small></span></button>'; }).join('') + '</div>', opties: ids ? [['Alle woningen', 'doe:boek']] : [] }); }
+  function agenda() { return fetch('api/agenda?soort=bezichtiging&woning=' + encodeURIComponent(st.boek.woning)).then(function (r) { return r.json(); }).then(function (j) { return j.dagen.filter(function (d) { return d.tijden.some(function (t) { return t.vrij; }); }); }); }
+  function geenAgenda() { zeg({ kop: 'De agenda laadt even niet', tekst: 'Bel ons, dan plannen we het samen.', opties: [['Bel 073 503 2062', 'tel:+31735032062']] }); }
+  function boekDag() { st.wacht = ''; agenda().then(function (l) { if (!l.length) return geenAgenda(); zeg({ stap: 'Stap 2 van 4', kop: 'Welke dag komt je uit?', tekst: 'Voor ' + st.boek.adres + '.', raster: 2, opties: l.slice(0, 7).map(function (d) { var n = A.lang(d.datum); return [n.charAt(0).toUpperCase() + n.slice(1), 'doe:dag:' + d.datum]; }).concat([["'s Avonds of zaterdag", 'doe:anders']]) }); }).catch(geenAgenda); }
+  function boekTijd() { agenda().then(function (l) { var d = l.find(function (x) { return x.datum === st.boek.datum; }); if (!d) return boekDag(); zeg({ stap: 'Stap 3 van 4', kop: 'Hoe laat?', tekst: 'Op ' + A.lang(d.datum) + ' kun je nog kiezen uit:', raster: 3, opties: d.tijden.filter(function (t) { return t.vrij; }).map(function (t) { return [A.punt(t.tijd), 'doe:tijd:' + t.tijd]; }).concat([['Andere dag', 'doe:andereDag']]) }); }).catch(geenAgenda); }
+
+  /* ---------- 3. waardebepaling aanvragen: adres, klopt dit, gegevens ---------- */
+  function waarde() { st.wacht = 'waarde'; st.huis = null; zeg({ stap: 'Stap 1 van 2', kop: 'Waar staat je huis?', tekst: 'We zoeken de gegevens op in het Kadaster.', extra: vorm('adres', [['postcode', 'Postcode', 'autocomplete="postal-code" placeholder="5258 AB" maxlength="7"', 1], ['nummer', 'Huisnummer', 'placeholder="12" maxlength="8"', 1]], 'Zoek mijn huis') }); }
+  function adres(pc, nr, keuze) {
+    K.zoek(pc, nr, keuze).then(function (r) {
+      if (r.keuzes) return zeg({ kop: 'Welk adres is het?', opties: r.keuzes.slice(0, 12).map(function (k) { return [k.naam, 'doe:adres:' + pc + '|' + nr + '|' + k.nummer]; }) });
+      if (!r.huis) return zeg({ kop: 'Dit adres vinden we niet', tekst: 'Kloppen je postcode en huisnummer?', opties: [['Opnieuw invullen', 'doe:waarde'], ['Bel 073 503 2062', 'tel:+31735032062']] });
+      st.huis = { adres: r.huis.adres, kort: r.huis.straat + ' ' + r.huis.nr, opmerking: K.samenvatting(r.huis) }; wieWaarde(K.kaart(r.huis));
+    }).catch(function () { st.huis = { adres: pc + ', huisnummer ' + nr, kort: 'je huis', opmerking: '' }; wieWaarde(''); });
+  }
+  function wieWaarde(beeld) { st.wacht = ''; zeg({ stap: 'Stap 2 van 2', kop: 'Wie mogen we bellen?', tekst: 'Jacques of George belt je binnen één werkdag om langs te komen. Gratis en vrijblijvend.', extra: (beeld ? '<div class="kd gevonden">' + beeld + '</div>' : '') + vorm('waarde', WIE, 'Waardebepaling aanvragen') }); }
+
+  var VORM = {
+    adres: function (f) { var pc = f.postcode.value.trim().toUpperCase(), nr = f.nummer.value.trim(); if (!K.lees(pc, nr)) return fout(f, 'Vul je postcode in, bijvoorbeeld 5258 AB, en je huisnummer.'); jij(pc + ', nummer ' + nr); adres(pc, nr); },
+    waarde: function (f) {
+      var w = wie(f); if (!w) return; f.querySelector('button').disabled = true; w.adres = st.huis.adres; w.opmerking = st.huis.opmerking;
+      post('waardebepaling', w).then(function (j) { if (!j.ok) throw 0; jij(w.naam + ', ' + w.telefoon); zeg({ kop: 'Je aanvraag is binnen', punten: [['i-telefoon', 'We bellen je binnen één werkdag'], ['i-huis', 'Een makelaar komt bij je langs'], ['i-waarde', 'Je krijgt een onderbouwd advies']], rijen: [['Adres', st.huis.kort], ['Nummer', j.id]], noot: demo(j) }); }).catch(function () { f.querySelector('button').disabled = false; fout(f, 'Versturen lukte niet. Bel 073 503 2062.'); });
+    },
+    boek: function (f) {
+      var w = wie(f), b = st.boek; if (!w) return; f.querySelector('button').disabled = true; w.woning = b.woning; w.soort = 'bezichtiging'; w.datum = b.datum; w.tijd = b.tijd;
+      post('afspraak', w).then(function (j) {
+        if (!j.ok) { jij(w.naam); return zeg({ kop: 'Dit moment is net bezet', tekst: 'Kies een andere tijd, dan zetten we die voor je vast.', opties: [['Andere tijd kiezen', 'doe:dag:' + b.datum], ['Andere dag', 'doe:andereDag']] }); }
+        jij(w.naam + ', ' + w.telefoon); w.id = j.id;
+        zeg({ kop: 'Je bezichtiging is gereserveerd', rijen: [['Woning', b.adres], ['Dag', A.lang(b.datum)], ['Tijd', A.punt(b.tijd) + ' uur'], ['Nummer', j.id]], tekst: 'We stemmen het af met de bewoners en bellen je ter bevestiging.', noot: demo(j), extra: '<a class="as-ics" download="bezichtiging-brouwers-honselaar.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(A.ics([w])) + '">' + ik('i-kalender') + 'Zet in je agenda</a>' }); st.boek = null;
+      }).catch(function () { f.querySelector('button').disabled = false; fout(f, 'Dat lukte niet. Bel 073 503 2062.'); });
+    },
+    anders: function (f) {
+      var w = wie(f), b = st.boek; if (!w) return; f.querySelector('button').disabled = true; w.woning = b.woning; w.voorkeur = "'s Avonds of zaterdag";
+      post('bezichtiging', w).then(function (j) { if (!j.ok) throw 0; jij(w.naam + ', ' + w.telefoon); zeg({ kop: 'We bellen je', tekst: 'Binnen één werkdag spreken we een moment af.', rijen: [['Woning', b.adres], ['Nummer', j.id]], noot: demo(j) }); }).catch(function () { f.querySelector('button').disabled = false; fout(f, 'Dat lukte niet. Bel 073 503 2062.'); });
+    }
+  };
+  var DOE = {
+    begin: function () { begin(); }, zoek: function () { st.zoek = {}; zoekStap(); },
+    kies: function (v) { var i = v.indexOf('='), k = v.slice(0, i), w = v.slice(i + 1); st.zoek = st.zoek || {}; st.zoek[k] = k === 'plaats' ? w : +w || 0; zoekStap(); },
+    boek: function () { boekHuis(); },
+    boekGevonden: function () { boekHuis(st.gevonden); },
+    huis: function (id) { var w = D.woningen.find(function (x) { return x.id === id; }); st.boek = { adres: w.adres, woning: w.adres + ', ' + w.plaats }; boekDag(); },
+    dag: function (d) { if (!st.boek) return boekHuis(); st.boek.datum = d; boekTijd(); }, andereDag: function () { st.boek ? boekDag() : boekHuis(); },
+    tijd: function (t) { if (!st.boek) return boekHuis(); st.boek.tijd = t; zeg({ stap: 'Stap 4 van 4', kop: 'Op welke naam?', rijen: [['Woning', st.boek.adres], ['Moment', A.lang(st.boek.datum) + ', ' + A.punt(t) + ' uur']], extra: vorm('boek', WIE, 'Reserveer dit moment') }); },
+    anders: function () { if (!st.boek) return boekHuis(); zeg({ kop: "'s Avonds of op zaterdag", tekst: 'Dat kan in overleg. Laat je nummer achter, dan bellen we je binnen één werkdag.', extra: vorm('anders', WIE, 'Bel mij terug') }); },
+    waarde: function () { waarde(); }, adres: function (v) { var d = v.split('|'); adres(d[0], d[1], d[2]); },
+    vragen: function () { st.wacht = ''; zeg({ kop: 'Waar gaat je vraag over?', tekst: 'Kies een onderwerp, of typ je vraag hieronder.', opties: [['Verkopen met het HuisZekerPlan', 'doe:vv:HuisZekerPlan'], ['Hulp bij aankoop', 'doe:vv:aankoopmakelaar'], ['Een taxatie', 'doe:vv:taxeren'], ['Hypotheek', 'doe:vv:hypotheek?'], ['Openingstijden', 'doe:tijden'], ['Een makelaar spreken', 'doe:mens']] }); },
+    vv: function (z) { antwoord(D.vragen.find(function (v) { return v.v.indexOf(z) > -1; })); },
+    tijden: function () { var c = window.BHOpen ? window.BHOpen() : null; zeg({ kop: c ? c.tekst : 'Openingstijden', rijen: [['Ma t/m vr, ochtend', '9.00 tot 12.30 uur'], ['Ma t/m vr, middag', '13.30 tot 17.30 uur'], ['Daarbuiten', 'op afspraak']], opties: [['Bel 073 503 2062', 'tel:+31735032062'], ['Route naar kantoor', 'contact.html']] }); },
+    mens: function () { mens('Je krijgt Jacques of George zelf aan de lijn.'); }
+  };
+  function antwoord(v) { zeg({ kop: v.v.replace(/^(Kunnen jullie mij helpen met aankopen, wat doet een aankoopmakelaar\?)$/, 'Zo helpen we je kopen').replace(/^Hoe werkt verkopen via het HuisZekerPlan\?$/, 'Verkopen met het HuisZekerPlan').replace(/^Kunnen jullie mijn huis taxeren\?$/, 'Je huis laten taxeren'), tekst: v.a, punten: v.p, noot: v.n, opties: (v.doe ? [[v.k, 'doe:' + v.doe]] : v.l ? [[v.k || 'Lees meer', v.l]] : []).concat([['Andere vraag', 'doe:vragen']]) }); }
+  function mens(tekst, over) { zeg({ kop: 'Neem contact op', tekst: tekst, opties: [['Bel 073 503 2062', 'tel:+31735032062'], ['Stuur een app', waLink(over ? 'Hallo, ik heb een vraag: ' + over : 'Hallo, ik heb een vraag via de website.')], ['Stuur een bericht', 'contact.html#formulier']] }); }
 
   function vindWoning(t) {
     var beste = null; D.woningen.forEach(function (w) { var a = plat(w.adres), m = a.match(/^(.*?) (\d+)( [a-z])?$/); if (t.indexOf(a) > -1 || (m && t.indexOf(m[1]) > -1 && new RegExp('\\b' + m[2] + '\\b').test(t))) beste = w; });
@@ -104,84 +199,61 @@
     return op.length === 1 ? op[0] : null;
   }
   function overWoning(w, t) {
-    if (w.status !== 'te-koop') return zeg(w.adres + ' in ' + w.plaats + ' is verkocht onder voorbehoud. Zoek je iets vergelijkbaars? Dan zoek ik graag met je mee.', '', [['Zoek een woning voor me', 'Ik zoek een woning'], ['Zet een zoekopdracht uit', 'aankopen.html#zoekopdracht']]);
-    var zin = null;
-    if (/label|energie/.test(t)) zin = w.adres + (w.label ? ' heeft energielabel ' + w.label + '.' : ': het energielabel staat nog niet in onze gegevens.') + (w.verwarming ? ' Verwarming: ' + w.verwarming.toLowerCase() + '.' : '');
-    else if (/bouwjaar|hoe oud|gebouwd/.test(t)) zin = w.adres + ' is gebouwd in ' + w.bouwjaar + '.';
-    else if (/groot|m2|oppervlak|perceel|tuin/.test(t)) zin = w.adres + ' heeft ' + w.woon + ' m² woonoppervlak' + (w.perceel ? ' op ' + w.perceel + ' m² grond' : '') + '.' + (w.tuin ? ' Tuin: ' + w.tuin.toLowerCase() + '.' : '');
-    else if (/kost|prijs|duur/.test(t)) zin = 'De vraagprijs van ' + w.adres + ' is ' + euro(w.prijs) + ' kosten koper.';
-    else if (/parke|garage/.test(t)) zin = w.adres + (w.parkeertekst ? ': ' + w.parkeertekst.toLowerCase() + '.' : ': daar heb ik geen gegevens over.');
-    else if (/slaapkamer/.test(t)) zin = w.adres + ' heeft ' + w.slaapkamers + ' slaapkamers.';
-    if (/kijken|bezichtig|langskom|plan|wanneer/.test(t)) return momenten(w);
-    zeg(zin || w.adres + ' staat te koop. ' + w.kort + '.', '<div class="as-kaarten">' + kaart(w) + '</div>', [['Wanneer kan ik kijken?', 'Wanneer kan ik ' + w.adres + ' bekijken?'], ['App over dit huis', waLink('Hallo, ik heb een vraag over ' + w.adres + ' in ' + w.plaats + '.')]]);
-  }
-  function momenten(w) {
-    wacht = '';
-    fetch('api/agenda?soort=bezichtiging&woning=' + encodeURIComponent(w.adres + ', ' + w.plaats)).then(function (r) { return r.json(); }).then(function (j) {
-      var A = window.BHAgenda, uit = []; j.dagen.forEach(function (d) { var vrij = d.tijden.filter(function (t) { return t.vrij; }); if (vrij.length && uit.length < 3) uit.push(A.lang(d.datum) + ' om ' + A.punt(vrij[0].tijd) + ' uur'); });
-      zeg('De eerste vrije momenten voor ' + w.adres + ' zijn ' + uit.slice(0, -1).join(', ') + ' en ' + uit.slice(-1) + '. Op de pagina van het huis kies je zelf een dag en tijd.', '', [['Kies je moment', w.pagina + '#plannen']]);
-    }).catch(function () { zeg('De agenda laadt even niet. Op de pagina van het huis kun je het zo nog eens proberen, of bel 073 503 2062.', '', [['Naar ' + w.adres, w.pagina + '#plannen']]); });
-  }
-  function straat(t, streng) {
-    var beste = null; D.straten.forEach(function (s) { var n = plat(s.straat); if (n.length > 3 && new RegExp('(^|[^a-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])').test(t) && (!beste || n.length > plat(beste.straat).length)) beste = s; });
-    if (beste) { wacht = ''; var zelfde = D.straten.filter(function (s) { return s.straat === beste.straat; }), tekst = zelfde.map(function (s) { return s.n + (s.n === 1 ? ' woning' : ' woningen') + ' in ' + s.plaats; }).join(' en '); zeg('Ja! ' + beste.straat + ': daar verkochten wij al ' + tekst + '. Benieuwd wat jouw huis nu waard is?', '', [['Doe de waardecheck', 'verkopen.html#waardebepaling'], ['Bekijk de kaart', 'verkocht.html']]); return true; }
-    if (streng) return false;
-    zeg('In die straat vind ik nog geen verkochte woning van ons. Op de kaart zie je alle ' + D.straten.length + ' straten waar we wel verkochten. Wonen er buren van je tussen?', '', [['Bekijk de kaart', 'verkocht.html'], ['Doe de waardecheck', 'verkopen.html#waardebepaling']]); wacht = ''; return true;
+    if (w.status !== 'te-koop') return zeg({ kop: w.adres + ' is verkocht', tekst: 'Zoek je iets vergelijkbaars? Dan kijken we samen wat er nu te koop staat.', opties: [['Zoek een vergelijkbare woning', 'doe:zoek'], ['Houd me op de hoogte', 'aankopen.html#zoekopdracht']] });
+    if (/kijken|bezichtig|langskom|plan|wanneer|bekijken/.test(t) || st.wacht === 'boek') return DOE.huis(w.id);
+    var rijen = [['Vraagprijs', euro(w.prijs) + ' k.k.'], ['Wonen', w.woon + ' m²'], ['Perceel', w.perceel ? w.perceel + ' m²' : ''], ['Slaapkamers', w.slaapkamers], ['Bouwjaar', w.bouwjaar], ['Energielabel', w.label]];
+    if (/tuin/.test(t)) rijen.push(['Tuin', w.tuin]); if (/parke|garage/.test(t)) rijen.push(['Parkeren', w.parkeertekst]); if (/verwarm|energie|gas/.test(t)) rijen.push(['Verwarming', w.verwarming]);
+    zeg({ kop: w.adres + ', ' + w.plaats, tekst: w.kort + '.', rijen: rijen, opties: [['Bezichtiging plannen', 'doe:huis:' + w.id], ['Bekijk de woning', w.pagina]] });
   }
   var STOP = /^(de|het|een|en|of|ik|je|jullie|wat|is|er|in|op|van|voor|met|aan|te|dat|die|bij|als|om|mijn|kan|kun|hoe|wie|welke|ook|al|dan|moet|wordt|zijn|heb|hebben|doen|mag|nog|naar|jij|u)$/;
   function woorden(t) { return plat(t).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOP.test(w); }); }
   function vasteVraag(t) {
     var w = woorden(t), beste = null;
-    D.vragen.forEach(function (v) { var bron = woorden(v.v + ' ' + (v.t || '')), antw = woorden(v.a), p = 0; w.forEach(function (x) { if (bron.some(function (b) { return b === x || (x.length > 4 && (b.indexOf(x) === 0 || x.indexOf(b) === 0 && b.length > 4)); })) p += x.length > 6 ? 2.4 : 1.6; else if (antw.indexOf(x) > -1) p += .4; }); p = p / Math.sqrt(Math.max(2, w.length)); if (!beste || p > beste.p) beste = { p: p, v: v }; });
+    D.vragen.forEach(function (v) { var bron = woorden(v.v + ' ' + (v.t || '')), antw = woorden(v.a + ' ' + (v.p || []).map(function (q) { return q[1]; }).join(' ')), p = 0; w.forEach(function (x) { if (bron.some(function (b) { return b === x || (x.length > 4 && (b.indexOf(x) === 0 || x.indexOf(b) === 0 && b.length > 4)); })) p += x.length > 6 ? 2.4 : 1.6; else if (antw.indexOf(x) > -1) p += .4; }); p = p / Math.sqrt(Math.max(2, w.length)); if (!beste || p > beste.p) beste = { p: p, v: v }; });
     return beste && beste.p >= 1.55 ? beste.v : null;
   }
 
   function vraag(tekst) {
-    bericht('jij', '<p>' + esc(tekst) + '</p>', tekst);
-    var t = plat(tekst), m;
-    if (/opnieuw zoeken|andere zoek|begin opnieuw/.test(t)) { zoek = null; wacht = 'zoek'; return zeg('Prima, we beginnen opnieuw. Wat zoek je? Noem bijvoorbeeld je budget, het aantal slaapkamers en de plaats.'); }
-    if (/^(hoi|hallo|hey|goede?(morgen|middag|navond)|dag)\b.{0,12}$/.test(t)) return zeg('Hallo! Waar kan ik mee helpen?', '', [['Zoek een woning voor me', 'Ik zoek een woning'], ['Wat is mijn huis waard?'], ['Wanneer kan ik komen kijken?']]);
-    if (/^(dank|bedankt|top|super|fijn|ok|oke)\b.{0,25}$/.test(t)) return zeg('Graag gedaan. Nog iets? Stel gerust je vraag.');
-    if (/makelaar spreken|iemand spreken|echt mens|een mens|medewerker|terugbel|whatsapp|\bapp(en)?\b/.test(t)) return doorgeven('Natuurlijk. Jacques en George nemen zelf de telefoon op, en appen mag ook.');
+    jij(tekst); var t = plat(tekst), m, eerder = st.wacht;
+    if (/opnieuw|begin|menu|^start/.test(t) && t.length < 24) return begin();
+    if (/^(hoi|hallo|hey|goede?(morgen|middag|navond)|dag)\b.{0,12}$/.test(t)) return zeg({ kop: 'Hallo!', tekst: 'Waarmee kan ik je helpen?', menu: MENU });
+    if (/^(dank|bedankt|top|super|fijn|ok|oke)\b.{0,25}$/.test(t)) return zeg({ tekst: 'Graag gedaan. Kan ik nog iets voor je doen?', menu: MENU });
+    if (/makelaar spreken|iemand spreken|echt mens|een mens|medewerker|terugbel|whatsapp|\bapp(en)?\b/.test(t)) return DOE.mens();
 
-    /* waarde van eigen huis: postcode en huisnummer uit de tekst halen */
-    m = t.match(/([1-9]\d{3}) ?([a-z]{2})\b\D{0,14}(\d+ ?[a-z]?)?\b/);
-    if (m && (m[3] || wacht === 'waarde')) { wacht = ''; try { sessionStorage.setItem('bh-adres', JSON.stringify({ postcode: (m[1] + m[2]).toUpperCase(), nummer: (m[3] || '').replace(' ', '') })); } catch (e) {} var url = 'verkopen.html?check=' + Date.now() % 1000 + '#waardebepaling'; return zeg('Ik heb je adres klaargezet. In de waardecheck zie je je huis op de luchtfoto, en daarna meteen een indicatie.', '', [['Open de waardecheck', url]]); }
-    if (/waard\b|waardebepaling|waarde van|waardecheck|wat levert|schatten/.test(t) && !/taxatie|kost|gratis|verschil/.test(t)) { wacht = 'waarde'; return zeg('Dat reken ik graag voor je uit op basis van onze eigen vraagprijzen. Wat is je postcode en huisnummer? Bijvoorbeeld: 5258 AB 12.', '', [['Liever direct een makelaar', 'verkopen.html#waardebepaling']]); }
+    m = t.match(/([1-9]\d{3}) ?([a-z]{2})\b\D{0,14}(\d+ ?[a-z]?)\b/);
+    if (m) { st.wacht = ''; return adres((m[1] + m[2]).toUpperCase(), m[3].replace(' ', '')); }
+    if (/waard\b|waardebepaling|waarde van|wat levert|schatten/.test(t) && !/taxatie|kost|gratis|verschil/.test(t)) return waarde();
 
-    var w = vindWoning(t); if (w && !(/verkocht|verkochten/.test(t) && /straat|jullie/.test(t))) return overWoning(w, t);
-    if (wacht === 'straat') return void straat(t);
-    if (/verkocht|verkochten/.test(t) && /straat|buurt|wijk|\bin\b/.test(t)) { if (straat(t, true)) return; if (/mijn straat|mijn buurt|onze straat/.test(t)) { wacht = 'straat'; return zeg('Dat zoek ik op. In welke straat woon je?'); } return void straat(t); }
+    var w = vindWoning(t); if (w) return overWoning(w, t);
+    if (/zaterdag|avond|weekend/.test(t) && st.boek) return DOE.anders();
+    if (/kijken|bezichtig/.test(t) && !/zelf bezichtigingen|doorgaan|moet ik/.test(t)) return boekHuis();
+    if (/verkocht|verkochten/.test(t)) return zeg({ kop: 'Verkocht door ons kantoor', tekst: 'Op de kaart zie je in welke straten we woningen verkochten.', opties: [['Bekijk de kaart', 'verkocht.html']] });
 
     var c = criteria(t), n = Object.keys(c).length;
-    if (/alleen gelijkvloers/.test(t)) c.gelijk = true;
-    var koop = /\bzoek|koop|huis|woning|appartement|bungalow|villa|aanbod|iets met|alleen|goedkoop|duur/.test(t);
+    if (eerder === 'zoek' && /geen|maakt niet|alles/.test(t) && !n) { var z = st.zoek; DOE.kies((!('plaats' in z) ? 'plaats' : !('max' in z) ? 'max' : 'slaap') + '='); return; }
+    if (eerder === 'zoek' && !n && (m = t.match(/^(\d)$/)) && 'max' in st.zoek) { st.zoek.slaap = +m[1]; return zoekStap(); }
     var opKantoor = /openings|open\b|adres|kantoor|route|courtage|taxatie|hypotheek|huur|verkopen|\bbod\b|bieden/.test(t);
-    if (n && !opKantoor && (koop || zoek || wacht === 'zoek')) {
-      /* een nieuwe, volledige vraag begint opnieuw; "met garage" of "liever tot 5 ton" verfijnt de vorige */
-      var verfijnt = zoek && (n === 1 && !c.type && !/ik zoek|heb je|hebben jullie|zijn er|\b(huis|huizen|woning|woningen)\b/.test(t) || /^(en|met|maar|ook|alleen|liever|dan|maximaal|max|tot|onder)\b/.test(t));
-      zoek = verfijnt ? Object.assign({}, zoek, c) : c; wacht = ''; return zoekWoning(zoek);
+    if (n && !opKantoor) {
+      /* in de stappen vult een antwoord de wensen aan; een losse, volledige vraag geeft meteen de uitslag */
+      if (eerder === 'zoek') { Object.assign(st.zoek, c); return zoekStap(); }
+      var verfijnt = st.zoek && (n === 1 && !/ik zoek|heb je|hebben jullie|zijn er|\b(huis|huizen|woning|woningen)\b/.test(t) || /^(en|met|maar|ook|alleen|liever|dan|maximaal|max|tot|onder)\b/.test(t));
+      st.zoek = verfijnt ? Object.assign({}, st.zoek, c) : c; return uitslag();
     }
     if (/goedkoopste|voordeligste/.test(t)) return overWoning(teKoop.slice().sort(function (a, b) { return a.prijs - b.prijs; })[0], '');
-    if (/zaterdag|avond|weekend/.test(t) && /kijken|bezichtig|langs|afspraak|kan/.test(t)) return zeg('Ja, dat kan in overleg. Kies bij het huis voor "Liever \'s avonds of op zaterdag", dan bellen we je binnen één werkdag om het af te spreken.', '', [['Kies een huis', 'aanbod.html#bezichtiging'], ['Bel 073 503 2062', 'tel:+31735032062']]);
-    if (/kijken|bezichtig/.test(t) && !/zelf bezichtigingen|doorgaan|moet ik/.test(t)) return zeg('Je kiest zelf een dag en tijd in onze agenda. Welk huis wil je bekijken?', '', teKoop.slice(0, 6).map(function (x) { return [x.adres, 'Wanneer kan ik ' + x.adres + ' bekijken?']; }).concat([['Alle woningen', 'aanbod.html']]));
-    if (/\b(zoek|zoeken)\b|te koop|aanbod/.test(t) && !opKantoor && !/zoekopdracht/.test(t)) { zoek = null; wacht = 'zoek'; return zeg('Leuk! We hebben nu ' + teKoop.length + ' woningen te koop. Wat zoek je? Noem bijvoorbeeld je budget, het aantal slaapkamers en de plaats.', '', [['Tot 5,5 ton, 4 slaapkamers'], ['Gelijkvloers in Berlicum'], ['Vrijstaand met garage'], ['Appartement']]); }
-
-    if (/\b(open|dicht|gesloten|openingstijden|openingsuren|hoe laat)\b/.test(t)) { var chip = window.BHOpen ? window.BHOpen() : null; return zeg((chip ? chip.tekst + '. ' : '') + 'We zijn open van maandag tot en met vrijdag, van 9.00 tot 12.30 en van 13.30 tot 17.30 uur. Daarbuiten op afspraak.', '', [['Bel 073 503 2062', 'tel:+31735032062'], ['Plan je route', 'contact.html']]); }
-    if (/waar zit|adres|route|parkeren bij/.test(t)) return zeg('Ons kantoor zit aan de Kerkwijk 1 in Berlicum, op de hoek met de Marsstraat.', '', [['Contact en route', 'contact.html']]);
-    var v = vasteVraag(t); if (v) return zeg(v.a, '', v.l ? [[v.k || 'Lees meer', v.l]] : []);
-    if (n) { zoek = c; return zoekWoning(c); }
+    if (/\b(zoek|zoeken)\b|te koop|aanbod/.test(t) && !opKantoor && !/zoekopdracht/.test(t)) return DOE.zoek();
+    if (/\b(open|dicht|gesloten|openingstijden|openingsuren|hoe laat)\b/.test(t)) return DOE.tijden();
+    if (/waar zit|adres|route|parkeren bij/.test(t)) return zeg({ kop: 'Ons kantoor', rijen: [['Adres', 'Kerkwijk 1, Berlicum'], ['Ligging', 'Hoek Marsstraat']], opties: [['Contact en route', 'contact.html']] });
+    var v = vasteVraag(t); if (v) return antwoord(v);
     openVraag(tekst);
   }
-  function doorgeven(inleiding, tekst) { var appje = tekst ? 'Hallo, ik heb een vraag: ' + tekst : 'Hallo, ik heb een vraag via de website.'; zeg(inleiding, '', [['App je vraag', waLink(appje)], ['Bel 073 503 2062', 'tel:+31735032062'], ['Stuur een bericht', 'contact.html#formulier']]); }
   var aiUit = /\.github\.io$/.test(location.hostname);
   function openVraag(tekst) {
-    var nee = function () { doorgeven('Dat weet ik niet zeker, en ik verzin liever niets. Jacques of George weet het wel. Je vraag staat al klaar in het appje.', tekst); };
+    var nee = function () { mens('Dit weet ik niet zeker. Jacques of George helpt je graag verder.', tekst); };
     if (aiUit) return nee();
-    var b = bericht('wij', '<p class="as-denkt" aria-label="Even nadenken"><i></i><i></i><i></i></p>');
+    var b = document.createElement('div'); b.className = 'as-b wij'; b.innerHTML = DENKT; log.appendChild(b); rol(log.scrollHeight);
     fetch('api/assistent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gesprek: gesprek }) }).then(function (r) { return r.json(); }).then(function (j) {
       b.remove(); if (!j.ok) { if (j.fout === 'geen-ai' || !j.fout) aiUit = true; return nee(); }
-      zeg(j.tekst, '<small class="as-ai">Dit antwoord is door AI geschreven. Twijfel je? Bel ons even.</small>');
+      zeg({ tekst: j.tekst, noot: 'Dit antwoord is door AI geschreven. Twijfel je? Bel ons even.', opties: [['Andere vraag', 'doe:vragen']] });
     }).catch(function () { b.remove(); aiUit = true; nee(); });
   }
   window.BHAssistent = { open: open, vraag: vraag };

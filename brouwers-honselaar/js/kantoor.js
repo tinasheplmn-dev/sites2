@@ -16,7 +16,7 @@
   }
   function teken() {
     var actief = data.afspraak.filter(function (a) { return a.status !== 'geannuleerd'; }), vandaag = A.vandaag(), nieuw = Object.keys(SOORT).reduce(function (t, s) { return t + data[s].filter(function (x) { return x.status === 'nieuw' || x.status === 'gereserveerd'; }).length; }, 0);
-    $('[data-kt-cijfers]').innerHTML = [[nieuw, 'wacht op jullie'], [actief.filter(function (a) { return a.soort === 'bezichtiging' && a.datum >= vandaag; }).length, 'bezichtigingen gepland'], [actief.filter(function (a) { return a.soort === 'keukentafel' && a.datum >= vandaag; }).length, 'gesprekken aan de keukentafel']].map(function (c) { return '<div><dd>' + c[0] + '</dd><dt>' + c[1] + '</dt></div>'; }).join('');
+    $('[data-kt-cijfers]').innerHTML = [[nieuw, 'wacht op jullie'], [actief.filter(function (a) { return a.soort === 'bezichtiging' && a.datum >= vandaag; }).length, 'bezichtigingen gepland'], [data.waardebepaling.filter(function (a) { return a.status !== 'afgerond'; }).length, 'waardebepalingen aangevraagd']].map(function (c) { return '<div><dd>' + c[0] + '</dd><dt>' + c[1] + '</dt></div>'; }).join('');
     $('[data-kt-dagen]').innerHTML = A.dagen({ soort: 'keukentafel', afspraken: data.afspraak, blokkades: data.blokkade }).slice(0, 8).map(function (d) {
       var dagdicht = data.blokkade.some(function (b) { return b.datum === d.datum && b.tijd === 'dag'; });
       return '<article class="kt-dag"><header><h3>' + A.lang(d.datum) + '</h3><button type="button" data-blok="' + d.datum + '" data-tijd="dag">' + (dagdicht ? 'Open de dag' : 'Dag dicht') + '</button></header><div>' + A.INSTELLING.tijden.map(function (t) {

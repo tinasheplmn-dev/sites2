@@ -32,7 +32,7 @@
     punten.forEach(function (m) { m.setStyle({ fillColor: '#972338', weight: 2 }); });
     if (s.m) { s.m.setStyle({ fillColor: '#213a38', weight: 4 }).bringToFront(); if (!vanKaart) ga([s.lat, s.lon], 16); s.m.openTooltip(); }
     veld.value = s.straat; dicht();
-    uit.innerHTML = '<p class="vk-getal"><b>' + s.n + '</b><span>' + (s.n === 1 ? 'woning verkocht' : 'woningen verkocht') + '<br>' + esc(s.straat) + ', ' + esc(s.plaats) + '</span></p><a class="knop knop-vol" href="verkopen.html#waardebepaling">Wat is mijn huis waard?</a>';
+    uit.innerHTML = '<p class="vk-getal"><b>' + s.n + '</b><span>' + (s.n === 1 ? 'woning verkocht' : 'woningen verkocht') + '<br>' + esc(s.straat) + ', ' + esc(s.plaats) + '</span></p><a class="knop knop-vol" href="verkopen.html#waardebepaling">Waardebepaling aanvragen</a>';
   }
   function treffers(t) { t = plat(t).trim(); if (t.length < 2) return []; return D.straten.filter(function (s) { return plat(s.straat).indexOf(t) > -1; }).sort(function (a, b) { return (plat(b.straat).indexOf(t) === 0) - (plat(a.straat).indexOf(t) === 0) || b.n - a.n; }).slice(0, 6); }
   function dicht() { lijst.hidden = true; actief = -1; veld.setAttribute('aria-expanded', 'false'); veld.removeAttribute('aria-activedescendant'); }
@@ -50,7 +50,7 @@
   veld.addEventListener('blur', function () { setTimeout(dicht, 120); });
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var t = treffers(veld.value), s = t[Math.max(0, actief)]; dicht(); if (s) return kies(s);
-    uit.innerHTML = veld.value.trim().length < 2 ? '<p>Typ minstens twee letters van je straat.</p>' : '<p>In deze straat hebben we nog geen verkochte woning op onze site. Zullen we met die van jou beginnen?</p><a class="knop knop-vol" href="verkopen.html#waardebepaling">Wat is mijn huis waard?</a>';
+    uit.innerHTML = veld.value.trim().length < 2 ? '<p>Typ minstens twee letters van je straat.</p>' : '<p>In deze straat hebben we nog geen verkochte woning op onze site. Zullen we met die van jou beginnen?</p><a class="knop knop-vol" href="verkopen.html#waardebepaling">Waardebepaling aanvragen</a>';
   });
   var P = [['Berlicum', [51.6792, 5.4005], 14], ['Rosmalen', [51.7165, 5.366], 13], ["'s-Hertogenbosch", [51.7035, 5.305], 13], ['Heeswijk-Dinther', [51.652, 5.4686], 14], ['Sint-Michielsgestel', [51.652, 5.361], 13]], vak = document.querySelector('[data-plaatsen]');
   vak.innerHTML = P.map(function (p, i) { var n = D.straten.reduce(function (t, s) { return t + (s.plaats === p[0] ? s.n : 0); }, 0); return '<button type="button" data-p="' + i + '">' + p[0] + ' <b>' + n + '</b></button>'; }).join('');

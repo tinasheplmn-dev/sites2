@@ -1,108 +1,90 @@
-/* Zelf een moment kiezen: bezichtiging of waardebepaling aan de keukentafel, powered by Mettafel.
-   Zet <div data-planner data-soort="bezichtiging" data-woning="Adres, Plaats"></div> neer; de rest gaat vanzelf.
-   window.BHPlanner.maak(el, opties) doet hetzelfde vanuit een ander script. */
+/* Zelf een bezichtiging plannen, powered by Mettafel. Twee rustige stappen: moment kiezen, gegevens invullen.
+   Zet <div data-planner data-soort="bezichtiging" data-woning="Adres, Plaats"></div> neer; de rest gaat vanzelf. */
 (function () {
   'use strict';
   var A = window.BHAgenda, teller = 0;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ik(id) { return '<svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#' + id + '"/></svg>'; }
+  function maandag(iso) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+  function plus(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function vrij(d) { return d ? d.tijden.filter(function (t) { return t.vrij; }) : []; }
 
   function maak(el, opt) {
-    var nr = ++teller, dagen = [], gekozen = { datum: '', tijd: '' };
-    var bez = opt.soort === 'bezichtiging';
-    var st = { woning: opt.woning || '' };
+    var nr = ++teller, dagen = [], weken = [], week = 0, keuze = { datum: '', tijd: '' }, woning = opt.woning || '';
     el.classList.add('planner');
+    el.innerHTML = '<div class="pl-top"><p class="pl-titel">' + esc(opt.titel || 'Plan je bezichtiging') + '</p><p class="pl-sub">' + A.INSTELLING.duur.bezichtiging + ' minuten, samen met Jacques of George</p></div>'
+      + '<div class="pl-stap" data-s="moment">'
+      + (opt.woningen ? '<label class="pl-woning">Woning<select>' + opt.woningen.map(function (w) { return '<option' + (w === woning ? ' selected' : '') + '>' + esc(w) + '</option>'; }).join('') + '</select></label>' : '')
+      + '<div class="pl-week"><button type="button" data-week="-1" aria-label="Vorige week">' + ik('i-pijl-links') + '</button><p aria-live="polite"></p><button type="button" data-week="1" aria-label="Volgende week">' + ik('i-pijl') + '</button></div>'
+      + '<div class="pl-dagen" role="group" aria-label="Kies een dag"></div><div class="pl-tijden" aria-live="polite"><p class="pl-leeg">Agenda laden...</p></div>'
+      + '<button type="button" class="pl-link" data-naar="anders">Liever \'s avonds of op zaterdag?</button></div>'
+      + '<form class="pl-stap" data-s="gegevens" novalidate hidden><div class="pl-gekozen">' + ik('i-kalender') + '<p><b></b><span></span></p><button type="button" data-naar="moment">Wijzig</button></div>' + velden('Reserveer dit moment') + '</form>'
+      + '<form class="pl-stap" data-s="anders" novalidate hidden><p class="pl-uitleg">Wanneer komt het je uit? We bellen je binnen één werkdag om een moment af te spreken.</p><div class="pl-twee">' + [['Doordeweeks \'s avonds', 'Avond'], ['Zaterdag', 'Zaterdag']].map(function (v, i) { return '<label class="pl-optie"><input type="radio" name="voorkeur-' + nr + '" value="' + v[0] + '"' + (i ? '' : ' checked') + '><span>' + v[1] + '</span></label>'; }).join('') + '</div>' + velden('Vraag dit aan') + '<button type="button" class="pl-link" data-naar="moment">Terug naar de agenda</button></form>'
+      + '<div class="pl-stap pl-klaar" data-s="klaar" hidden></div>'
+      + '<p class="mettafel-noot">Agenda powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></p>';
+    function velden(knop) { return '<label>Naam<input name="naam" autocomplete="name"></label><label>Telefoonnummer<input name="telefoon" type="tel" inputmode="tel" autocomplete="tel"></label><button class="knop knop-vol" type="submit">' + knop + '</button><p class="fout" role="alert" hidden></p>'; }
+    function vak(s) { return el.querySelector('[data-s="' + s + '"]'); }
+    function naar(s) { ['moment', 'gegevens', 'anders', 'klaar'].forEach(function (x) { vak(x).hidden = x !== s; }); if (s === 'gegevens' || s === 'anders') { var i = vak(s).querySelector('input[name="naam"]'); if (matchMedia('(min-width: 861px)').matches) i.focus({ preventScroll: true }); } }
 
     function laad() {
-      return fetch('api/agenda?soort=' + opt.soort + '&woning=' + encodeURIComponent(st.woning)).then(function (r) { return r.json(); }).then(function (j) {
-        dagen = j.dagen; el.dataset.demo = j.demo ? '1' : '';
-        if (!gekozen.datum || !dagen.some(function (d) { return d.datum === gekozen.datum; })) { var eerste = dagen.find(function (d) { return d.tijden.some(function (t) { return t.vrij; }); }); gekozen.datum = eerste ? eerste.datum : ''; }
-        tekenDagen(); tekenTijden();
-      }).catch(function () { el.querySelector('.pl-tijden').innerHTML = '<p>De agenda laadt even niet. Bel <a class="rood" href="tel:+31735032062">073 503 2062</a>, dan plannen we het samen.</p>'; });
+      return fetch('api/agenda?soort=bezichtiging&woning=' + encodeURIComponent(woning)).then(function (r) { return r.json(); }).then(function (j) {
+        dagen = j.dagen; el.dataset.demo = j.demo ? '1' : ''; weken = [];
+        dagen.forEach(function (d) { var m = maandag(d.datum); if (weken.indexOf(m) === -1) weken.push(m); });
+        var nu = dagen.find(function (d) { return d.datum === keuze.datum; }); if (!vrij(nu).length) nu = dagen.find(function (d) { return vrij(d).length; });
+        keuze = { datum: nu ? nu.datum : '', tijd: '' }; week = nu ? weken.indexOf(maandag(nu.datum)) : 0; teken();
+      }).catch(function () { el.querySelector('.pl-tijden').innerHTML = '<p class="pl-leeg">De agenda laadt even niet. Bel <a href="tel:+31735032062">073 503 2062</a>, dan plannen we het samen.</p>'; });
     }
-    function tekenDagen() {
-      el.querySelector('.pl-dagen').innerHTML = dagen.map(function (d) {
-        var k = A.kort(d.datum), n = d.tijden.filter(function (t) { return t.vrij; }).length;
-        return '<button type="button" class="pl-dag" data-dag="' + d.datum + '" aria-pressed="' + (d.datum === gekozen.datum) + '" aria-label="' + A.lang(d.datum) + ', ' + n + ' momenten vrij"' + (n ? '' : ' disabled') + '><small>' + k.dag + '</small><b>' + k.nr + '</b><small>' + k.maand + '</small></button>';
+    function teken() {
+      var start = weken[week], vijf = [0, 1, 2, 3, 4].map(function (n) { return plus(start, n); }), a = A.lang(vijf[0]).split(' '), b = A.lang(vijf[4]).split(' ');
+      el.querySelector('.pl-week p').textContent = a[1] + (a[2] === b[2] ? '' : ' ' + a[2]) + ' tot en met ' + b[1] + ' ' + b[2];
+      el.querySelector('[data-week="-1"]').disabled = week === 0; el.querySelector('[data-week="1"]').disabled = week === weken.length - 1;
+      el.querySelector('.pl-dagen').innerHTML = vijf.map(function (iso) {
+        var d = dagen.find(function (x) { return x.datum === iso; }), n = vrij(d).length, k = A.kort(iso);
+        return '<button type="button" class="pl-dag" data-dag="' + iso + '" aria-pressed="' + (iso === keuze.datum) + '" aria-label="' + A.lang(iso) + (n ? ', ' + n + ' tijden vrij' : ', niet beschikbaar') + '"' + (n ? '' : ' disabled') + '><span>' + k.dag + '</span><b>' + k.nr + '</b></button>';
       }).join('');
+      var dag = dagen.find(function (d) { return d.datum === keuze.datum; }), tijden = vrij(dag);
+      el.querySelector('.pl-tijden').innerHTML = dag && vijf.indexOf(keuze.datum) > -1 ? '<p class="pl-dagnaam">' + A.lang(dag.datum) + '</p><div>' + tijden.map(function (t) { return '<button type="button" class="pl-tijd" data-tijd="' + t.tijd + '">' + A.punt(t.tijd) + '</button>'; }).join('') + '</div>' : '<p class="pl-leeg">Kies een dag, dan zie je de vrije tijden.</p>';
     }
-    function tekenTijden() {
-      var dag = dagen.find(function (d) { return d.datum === gekozen.datum; });
-      var rij = function (titel, lijst) { return '<div class="pl-deel"><span>' + titel + '</span><div>' + lijst.map(function (t) { return '<button type="button" class="pl-tijd" data-tijd="' + t.tijd + '" aria-pressed="' + (t.tijd === gekozen.tijd) + '"' + (t.vrij ? '' : ' disabled aria-label="' + A.punt(t.tijd) + ' bezet"') + '>' + A.punt(t.tijd) + '</button>'; }).join('') + '</div></div>'; };
-      el.querySelector('.pl-tijden').innerHTML = dag ? '<p class="pl-kop">' + A.lang(dag.datum) + '</p>' + rij('Ochtend', dag.tijden.filter(function (t) { return t.tijd < '12'; })) + rij('Middag', dag.tijden.filter(function (t) { return t.tijd > '12'; })) : '<p>De komende drie weken zitten vol. Bel ons even, dan kijken we samen.</p>';
-      var keuze = el.querySelector('.pl-keuze');
-      keuze.hidden = !gekozen.tijd;
-      if (gekozen.tijd) keuze.querySelector('b').textContent = A.lang(gekozen.datum) + ' om ' + A.punt(gekozen.tijd) + ' uur';
-    }
-    function fout(t) { var f = el.querySelector('.fout'); f.textContent = t || ''; f.hidden = !t; }
-
-    el.innerHTML = '<div class="pl-top"><span class="pl-titel">' + esc(opt.titel || (bez ? 'Kies zelf je moment' : 'Wanneer komen we langs?')) + '</span><span class="pl-duur">' + ik('i-klok') + ' ' + A.INSTELLING.duur[opt.soort] + ' minuten</span></div>'
-      + (opt.woningen ? '<label class="pl-woning">Welke woning<select>' + opt.woningen.map(function (w) { return '<option' + (w === st.woning ? ' selected' : '') + '>' + esc(w) + '</option>'; }).join('') + '</select></label>' : '')
-      + '<div class="pl-dagen" role="group" aria-label="Kies een dag"></div><div class="pl-tijden" aria-live="polite"><p>Agenda laden...</p></div>'
-      + '<form class="pl-keuze" novalidate hidden><p class="pl-gekozen">' + ik('i-kalender') + ' <b></b></p>'
-      + (bez || opt.adres ? '' : '<label>Adres van je huis<input name="adres" autocomplete="street-address"></label>')
-      + '<div class="twee"><label>Je naam<input name="naam" autocomplete="name"></label><label>Telefoonnummer<input name="telefoon" type="tel" inputmode="tel" autocomplete="tel"></label></div>'
-      + '<label>E-mailadres <span class="optioneel">(niet verplicht)</span><input name="email" type="email" autocomplete="email"></label>'
-      + '<button class="knop knop-vol" type="submit">' + (bez ? 'Reserveer dit moment' : 'Plan het gesprek') + '</button><p class="fout" role="alert" hidden></p></form>'
-      + '<form class="pl-anders" novalidate hidden><p>' + (bez ? 'Bezichtigen kan ook buiten kantooruren.' : 'We komen ook buiten kantooruren.') + ' Laat weten wat je uitkomt, dan bellen we je binnen één werkdag.</p><div class="keuzes"><label><input type="radio" name="pl-voorkeur-' + nr + '" value="Doordeweeks \'s avonds" checked> \'s Avonds</label><label><input type="radio" name="pl-voorkeur-' + nr + '" value="Zaterdag"> Zaterdag</label></div>'
-      + '<div class="twee"><label>Je naam<input name="naam" autocomplete="name"></label><label>Telefoonnummer<input name="telefoon" type="tel" inputmode="tel" autocomplete="tel"></label></div><button class="knop knop-vol" type="submit">Vraag dit moment aan</button><p class="fout" role="alert" hidden></p></form>'
-      + '<button type="button" class="pl-wissel">Liever \'s avonds of op zaterdag?</button>'
-      + '<div class="pl-klaar" hidden></div><p class="mettafel-noot">Agenda powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></p>';
-
-    var keuze = el.querySelector('.pl-keuze'), anders = el.querySelector('.pl-anders'), wissel = el.querySelector('.pl-wissel');
     el.addEventListener('click', function (e) {
-      var d = e.target.closest('.pl-dag'), t = e.target.closest('.pl-tijd');
-      if (d) { gekozen = { datum: d.dataset.dag, tijd: '' }; [].forEach.call(el.querySelectorAll('.pl-dag'), function (x) { x.setAttribute('aria-pressed', String(x === d)); }); tekenTijden(); }
-      if (t) { gekozen.tijd = t.dataset.tijd; tekenTijden(); fout(''); var b = el.querySelector('.pl-tijd[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }
+      var d = e.target.closest('.pl-dag'), t = e.target.closest('.pl-tijd'), w = e.target.closest('[data-week]'), n = e.target.closest('[data-naar]');
+      if (w) { week = Math.max(0, Math.min(weken.length - 1, week + +w.dataset.week)); var eerste = dagen.find(function (x) { return maandag(x.datum) === weken[week] && vrij(x).length; }); keuze.datum = eerste ? eerste.datum : ''; teken(); }
+      if (d) { keuze.datum = d.dataset.dag; teken(); var dk = el.querySelector('.pl-dag[aria-pressed="true"]'); if (dk) dk.focus({ preventScroll: true }); }
+      if (t) { keuze.tijd = t.dataset.tijd; var g = el.querySelector('.pl-gekozen'); g.querySelector('b').textContent = A.lang(keuze.datum); g.querySelector('span').textContent = A.punt(keuze.tijd) + ' uur' + (opt.woningen ? ', ' + woning.split(',')[0] : ''); naar('gegevens'); }
+      if (n) naar(n.dataset.naar);
     });
-    var kies = el.querySelector('.pl-woning select');
-    if (kies) kies.addEventListener('change', function () { st.woning = kies.value; gekozen.tijd = ''; laad(); });
-    wissel.addEventListener('click', function () {
-      var open = anders.hidden; anders.hidden = !open;
-      el.querySelector('.pl-dagen').hidden = open; el.querySelector('.pl-tijden').hidden = open; keuze.hidden = open || !gekozen.tijd;
-      wissel.textContent = open ? 'Terug naar de agenda' : 'Liever \'s avonds of op zaterdag?';
-    });
-    function velden(form) { var o = {}; [].forEach.call(form.querySelectorAll('input'), function (i) { if (i.type !== 'radio' || i.checked) o[i.name.indexOf('pl-voorkeur') === 0 ? 'voorkeur' : i.name] = i.value.trim(); }); return o; }
-    function klaar(html) {
-      [].forEach.call(el.children, function (k) { if (!k.classList.contains('mettafel-noot')) k.hidden = true; });
-      var k = el.querySelector('.pl-klaar'); k.innerHTML = html + (el.dataset.demo ? '<p class="pl-demo">Voorbeeldversie: deze afspraak staat alleen op dit apparaat.</p>' : ''); k.hidden = false; k.setAttribute('tabindex', '-1'); k.focus({ preventScroll: true });
-    }
+    var kies = el.querySelector('.pl-woning select'); if (kies) kies.addEventListener('change', function () { woning = kies.value; laad(); });
+
     function stuur(form, soort, data, gelukt) {
-      var f = form.querySelector('.fout'), knop = form.querySelector('button[type="submit"]'), tekst = knop.textContent; f.hidden = true;
-      var mist = []; if (!data.naam) mist.push('je naam'); if ((data.telefoon || '').replace(/\D/g, '').length < 10) mist.push('een telefoonnummer van 10 cijfers'); if ('adres' in data && !data.adres) mist.push('het adres');
+      var f = form.querySelector('.fout'), knop = form.querySelector('button[type="submit"]'), tekst = knop.textContent, mist = []; f.hidden = true;
+      data.naam = form.naam.value.trim(); data.telefoon = form.telefoon.value.trim(); data.woning = woning;
+      if (!data.naam) mist.push('je naam'); if (data.telefoon.replace(/\D/g, '').length < 10) mist.push('een telefoonnummer van 10 cijfers');
       if (mist.length) { f.textContent = 'Vul nog in: ' + mist.join(' en ') + '.'; f.hidden = false; return; }
       knop.disabled = true; knop.textContent = 'Even vastzetten...';
       fetch('api/' + soort, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j.ok) return gelukt(j);
-        f.textContent = j.fout || 'Dat lukte niet. Bel ons gerust.'; f.hidden = false; gekozen.tijd = ''; return laad().then(function () { keuze.hidden = false; });
-      }).catch(function () { f.textContent = 'Dat lukte niet. Bel 073 503 2062, dan zetten we het er samen in.'; f.hidden = false; })
-        .then(function () { knop.disabled = false; knop.textContent = tekst; });
+        if (j.ok) { data.id = j.id; return gelukt(data); }
+        f.textContent = j.fout || 'Dat lukte niet. Bel ons gerust.'; f.hidden = false; return laad();
+      }).catch(function () { f.textContent = 'Dat lukte niet. Bel 073 503 2062, dan zetten we het er samen in.'; f.hidden = false; }).then(function () { knop.disabled = false; knop.textContent = tekst; });
     }
-    keuze.addEventListener('submit', function (e) {
+    function klaar(kop, regels, extra) {
+      var k = vak('klaar'); k.innerHTML = '<span class="pl-vink">' + ik('i-vink') + '</span><p class="pl-titel">' + kop + '</p><dl>' + regels.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' + extra + (el.dataset.demo ? '<p class="pl-demo">Voorbeeldversie: deze afspraak staat alleen op dit apparaat.</p>' : '');
+      el.querySelector('.pl-top').hidden = true; naar('klaar'); k.setAttribute('tabindex', '-1'); k.focus({ preventScroll: true });
+    }
+    vak('gegevens').addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = velden(keuze); data.soort = opt.soort; data.datum = gekozen.datum; data.tijd = gekozen.tijd;
-      if (bez) data.woning = st.woning; else if (opt.adres) data.adres = opt.adres;
-      if (opt.extra) data.opmerking = opt.extra();
-      stuur(keuze, 'afspraak', data, function (j) {
-        data.id = j.id; data.status = j.status;
-        klaar('<span class="eyebrow">Moment gereserveerd</span><p class="nummer">' + A.lang(data.datum) + ', ' + A.punt(data.tijd) + ' uur</p><p>' + (bez ? esc(st.woning) + '. We stemmen het af met de bewoners en bevestigen je afspraak telefonisch.' : 'Jacques of George komt langs op ' + esc(data.adres) + '. We bellen je vooraf kort ter bevestiging.') + '</p><p class="pl-nr">Afspraak ' + esc(j.id) + '</p><a class="knop knop-lijn" download="afspraak-brouwers-honselaar.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(A.ics([data])) + '">' + ik('i-kalender') + ' Zet in je agenda</a>');
+      stuur(this, 'afspraak', { soort: 'bezichtiging', datum: keuze.datum, tijd: keuze.tijd }, function (d) {
+        klaar('Je moment is gereserveerd', [['Woning', woning], ['Dag', A.lang(d.datum)], ['Tijd', A.punt(d.tijd) + ' uur'], ['Nummer', d.id]], '<p class="pl-uitleg">We stemmen het af met de bewoners en bellen je ter bevestiging.</p><a class="knop knop-lijn" download="bezichtiging-brouwers-honselaar.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(A.ics([d])) + '">' + ik('i-kalender') + ' Zet in je agenda</a>');
       });
     });
-    anders.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var data = velden(anders); if (bez) data.woning = st.woning; else data.adres = opt.adres || 'nog te bespreken';
-      if (opt.extra) data.opmerking = opt.extra();
-      stuur(anders, bez ? 'bezichtiging' : 'waardebepaling', data, function (j) { klaar('<span class="eyebrow">Aanvraag ontvangen</span><p class="nummer">' + esc(data.voorkeur) + '</p><p>We bellen je binnen één werkdag om het precieze moment af te spreken.</p><p class="pl-nr">Aanvraag ' + esc(j.id) + '</p>'); });
+    vak('anders').addEventListener('submit', function (e) {
+      e.preventDefault(); var v = this.querySelector('input[type="radio"]:checked').value;
+      stuur(this, 'bezichtiging', { voorkeur: v }, function (d) { klaar('We bellen je', [['Woning', woning], ['Voorkeur', v], ['Nummer', d.id]], '<p class="pl-uitleg">Binnen één werkdag hoor je van ons wanneer je kunt komen kijken.</p>'); });
     });
     laad();
-    return { woning: function (w) { if (kies) kies.value = w; st.woning = w; gekozen.tijd = ''; laad(); } };
+    return { woning: function (w) { if (kies) kies.value = w; woning = w; el.querySelector('.pl-top').hidden = false; naar('moment'); laad(); } };
   }
   window.BHPlanner = { maak: maak };
   document.querySelectorAll('[data-planner]').forEach(function (el) {
-    var lijst = el.querySelector('script[type="application/json"]');
-    var woningen = lijst ? JSON.parse(lijst.textContent) : null;
-    var gevraagd = new URLSearchParams(location.search).get('woning');
-    var w = el.dataset.woning || (woningen && (woningen.indexOf(gevraagd) > -1 ? gevraagd : woningen[0])) || '';
-    el.bhPlanner = maak(el, { soort: el.dataset.soort, woning: w, woningen: woningen, titel: el.dataset.titel });
+    var lijst = el.querySelector('script[type="application/json"]'), woningen = lijst ? JSON.parse(lijst.textContent) : null, gevraagd = new URLSearchParams(location.search).get('woning');
+    el.bhPlanner = maak(el, { woning: el.dataset.woning || (woningen && (woningen.indexOf(gevraagd) > -1 ? gevraagd : woningen[0])) || '', woningen: woningen, titel: el.dataset.titel });
   });
 })();
