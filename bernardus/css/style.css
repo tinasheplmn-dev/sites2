@@ -946,3 +946,11 @@ html.js:not(.klaar) .hole-kaart:not(.in) .kompas i { transform: rotate(calc(var(
 }
 
 .lijst a { display: inline-flex; align-items: center; min-height: 32px; border-bottom: 1px solid var(--goud); }
+
+/* vanaf laptopbreedte: de kop eindigt vóór de Google-score en de Solheim Cup rechtsboven */
+@media (min-width: 1280px) {
+  .hero h1 { font-size: min(var(--fs-hero), (min(100vw, 1440px) - 600px) / 12.9); }
+}
+@media (min-width: 1021px) and (max-width: 1279px) {
+  .hero-zijkant .chips { display: none; }
+}
