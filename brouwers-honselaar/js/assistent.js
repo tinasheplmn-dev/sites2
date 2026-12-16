@@ -218,6 +218,7 @@
     if (/opnieuw|begin|menu|^start/.test(t) && t.length < 24) return begin();
     if (/^(hoi|hallo|hey|goede?(morgen|middag|navond)|dag)\b.{0,12}$/.test(t)) return zeg({ kop: 'Hallo!', tekst: 'Waarmee kan ik je helpen?', menu: MENU });
     if (/^(dank|bedankt|top|super|fijn|ok|oke)\b.{0,25}$/.test(t)) return zeg({ tekst: 'Graag gedaan. Kan ik nog iets voor je doen?', menu: MENU });
+    if (/^wie (zijn|is|ben)\b|jacques|george/.test(t) && t.length < 40) return zeg({ kop: 'Jacques en George', tekst: 'Sinds 1973 het makelaarskantoor van Berlicum. Je spreekt altijd een van deze twee:', rijen: [['Jacques Brouwers', '06 547 251 90'], ['George Honselaar', '06 547 251 91']], opties: [['Maak kennis', 'over-ons.html'], ['Andere vraag', 'doe:vragen']] });
     if (/makelaar spreken|iemand spreken|echt mens|een mens|medewerker|terugbel|whatsapp|\bapp(en)?\b/.test(t)) return DOE.mens();
 
     m = t.match(/([1-9]\d{3}) ?([a-z]{2})\b\D{0,14}(\d+ ?[a-z]?)\b/);
