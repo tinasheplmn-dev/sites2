@@ -586,3 +586,4 @@ fieldset { min-width: 0; }
 .rtegel-voet .monogram { border-color: var(--merk-licht); color: #fff; width: 42px; height: 42px; }
 .rtegel-voet b { display: block; color: #fff; font-weight: 500; line-height: 1.3; }
 .rtegel-voet small { color: var(--dim-op-donker); font-size: .85rem; letter-spacing: .06em; }
+.kaartje .label { color: var(--merk-licht); }

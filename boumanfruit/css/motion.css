@@ -414,3 +414,4 @@ html.js [data-hero].in [data-hero-beeld] {
   .lift:hover, .lift-zacht:hover, .diepte-laag:hover { translate: none; scale: none; box-shadow: inherit; }
   [data-kantel] { transform: none; }
 }
+.knop-oranje.knop-vul:hover, .knop-oranje.knop-vul:focus-visible { color: #fff; }
