@@ -282,6 +282,9 @@ html.js .hero.in .bon-regel { animation: printen .3s steps(3) both; animation-de
 .review .avatar { width: 42px; height: 42px; background: var(--papier-2); color: var(--merk); box-shadow: inset 0 -3px 0 rgba(54, 41, 129, .14); }
 .review .wie { display: block; font-size: .9rem; color: var(--dim); }
 .review p { font-size: 1.02rem; }
+.review-rij.enkel { grid-template-columns: minmax(0, 1fr); }
+.review-rij.enkel .review { align-content: center; gap: 1.4rem; padding: clamp(1.6rem, 4vw, 2.6rem); }
+.review-rij.enkel .review p { font-size: clamp(1.15rem, .8vw + .8rem, 1.45rem); line-height: 1.45; }
 .review.voorbeeld { border-style: dashed; border-color: rgba(54, 41, 129, .38); }
 .voorbeeld-label { position: absolute; top: -11px; right: 14px; font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--cta); color: var(--inkt); padding: .2rem .55rem; border-radius: 3px; }
 .reviews-voet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; }
