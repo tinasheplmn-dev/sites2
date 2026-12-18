@@ -67,4 +67,15 @@
     <path d="M3.5 10h17M8 3.5v4M16 3.5v4"/>
     <path d="M9.5 13h5l-3 5"/>
   </symbol>
+  <!-- voor bestel-plus (keuzeblad, agenda, zo snel mogelijk) -->
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24">
+    <rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/>
+    <path d="M3.5 10h17M8 3.5v4M16 3.5v4"/>
+  </symbol>
+  <symbol id="i-vlam" viewBox="0 0 24 24">
+    <path d="M12 21.5c3.9 0 6.8-2.8 6.8-6.6 0-3.2-2-5-3.5-6.8C13.8 6.4 13 4.7 13 2.5c-3.4 2-4.9 4.7-4.5 7.4-1-.4-1.7-1.2-2.1-2.3C5 9.1 5.2 11.2 5.2 14.9c0 3.8 2.9 6.6 6.8 6.6Z"/>
+  </symbol>
 </svg>

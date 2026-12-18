@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FastFoodRestaurant","@id":"https://ff-frietje.nl/#rompert","name":"FF Frietje De Rompert","url":"https://ff-frietje.nl/","email":"info@ff-frietje.nl","image":"https://ff-frietje.nl/assets/img/og.jpg","servesCuisine":"Friet en snacks","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Rompertpassage 55","postalCode":"5233 AP","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"20:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.1","reviewCount":"151"},"sameAs":["https://www.facebook.com/fffrietje/","https://www.instagram.com/fffrietje/"]},{"@type":"FastFoodRestaurant","@id":"https://ff-frietje.nl/#maaspoort","name":"FF Frietje Maaspoort","url":"https://ff-frietje.nl/","email":"info@ff-frietje.nl","image":"https://ff-frietje.nl/assets/img/og.jpg","servesCuisine":"Friet en snacks","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Maaspoortweg 291","postalCode":"5235 KW","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"20:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"3.9","reviewCount":"226"},"sameAs":["https://www.facebook.com/fffrietje/","https://www.instagram.com/fffrietje/"]}]}</script>
+  <link rel="stylesheet" href="css/bestel-plus.css">
 </head>
 <body>
 
@@ -754,7 +755,7 @@
             </div>
           </div>
           <div class="veld">
-            <label for="afhaaltijd">Afhaaltijd</label>
+            <label for="afhaaltijd" data-tijd-label>Afhaaltijd</label>
             <select id="afhaaltijd" name="tijd" required></select>
             <p class="fout" data-fout="tijd" hidden></p>
           </div>
@@ -880,5 +881,6 @@
 <script src="js/main.js" defer></script>
 <script src="js/kaartdata.js" defer></script>
 <script src="js/bestellen.js" defer></script>
+<script src="js/bestel-plus.js" defer></script>
 </body>
 </html>

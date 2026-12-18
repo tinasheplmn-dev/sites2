@@ -9,7 +9,8 @@
   <link rel="icon" href="assets/img/favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/img/product-puntzak-logo.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-friet-1600.webp" imagesrcset="assets/img/hero-friet-1600.webp 1600w, assets/img/hero-friet-2400.webp 2400w" imagesizes="100vw" media="(min-width: 721px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-friet-mobiel.webp" media="(max-width: 720px)" fetchpriority="high">
   <meta property="og:title" content="FF Frietje | Verse friet en snacks in Den Bosch">
   <meta property="og:description" content="Elke dag vers gesneden Vlaamse friet, de hele dag door vers gebakken. Bestel online en haal af bij De Rompert of Maaspoort.">
   <meta property="og:image" content="https://ff-frietje.nl/assets/img/og.jpg">
@@ -20,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FastFoodRestaurant","@id":"https://ff-frietje.nl/#rompert","name":"FF Frietje De Rompert","url":"https://ff-frietje.nl/","email":"info@ff-frietje.nl","image":"https://ff-frietje.nl/assets/img/og.jpg","servesCuisine":"Friet en snacks","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Rompertpassage 55","postalCode":"5233 AP","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"20:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.1","reviewCount":"151"},"sameAs":["https://www.facebook.com/fffrietje/","https://www.instagram.com/fffrietje/"]},{"@type":"FastFoodRestaurant","@id":"https://ff-frietje.nl/#maaspoort","name":"FF Frietje Maaspoort","url":"https://ff-frietje.nl/","email":"info@ff-frietje.nl","image":"https://ff-frietje.nl/assets/img/og.jpg","servesCuisine":"Friet en snacks","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Maaspoortweg 291","postalCode":"5235 KW","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"20:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"3.9","reviewCount":"226"},"sameAs":["https://www.facebook.com/fffrietje/","https://www.instagram.com/fffrietje/"]}]}</script>
 </head>
-<body>
+<body class="home">
 
 <div class="topbalk">
   <div class="wrap">
@@ -67,63 +68,40 @@
 
 <main>
 
-  <!-- ===== hero ===== -->
-  <section class="hero bord hero-bord bord-sectie bord-teken" aria-label="Welkom bij FF Frietje">
-    <div class="bord-doodles" aria-hidden="true">
-      <svg class="krijt-doodle" style="left:46%;top:3%;width:60px" viewBox="0 0 60 60">
-        <path data-teken d="M14 28 a16 10 0 0 1 32 0"/>
-        <path data-teken d="M12 34 h36"/>
-        <path data-teken d="M14 40 a18 8 0 0 0 32 0"/>
-      </svg>
-      <svg class="krijt-doodle" style="left:44%;bottom:9%;width:56px" viewBox="0 0 60 60">
-        <path data-teken d="M18 24 L30 52 L42 24 Z"/>
-        <path data-teken d="M22 24 V12 M30 24 V8 M38 24 V11"/>
-      </svg>
-    </div>
-    <div class="wrap" data-hero style="position:relative">
-      <div>
-        <p class="eyebrow" data-hero-item>Cafetaria in 's-Hertogenbosch · De Rompert &amp; Maaspoort</p>
-        <h1 class="hero-kop" data-hero-item><span class="regel"><span class="accent">Vers gesneden</span> friet,</span> <span class="regel">zoals het hoort</span></h1>
-        <ul class="hero-usps" data-hero-item>
-          <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-aardappel-mes"/></svg></span> Vers gesneden, elke dag opnieuw</li>
-          <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-stoofpan"/></svg></span> Stoofvlees waar de buurt voor komt</li>
-          <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-klaar"/></svg></span> Online besteld? Klaar als jij komt</li>
-          <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-zeven"/></svg></span> 7 dagen open, 2x in Den Bosch</li>
-        </ul>
-        <div class="hero-knoppen" data-hero-item>
-          <a class="knop knop-vol" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
-          <a class="knop knop-lijn" href="menukaart.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-friet"/></svg> Bekijk de menukaart</a>
+  <!-- ===== hero: full-bleed foto, de friet komt uit het donker van het bord ===== -->
+  <section class="hero bord fotohero" data-hero aria-label="Welkom bij FF Frietje">
+    <div class="hero-vlak">
+      <picture class="hero-achter">
+        <source media="(max-width: 720px)" srcset="assets/img/hero-friet-mobiel.webp" width="1000" height="1816">
+        <img data-hero-beeld src="assets/img/hero-friet-1600.webp" srcset="assets/img/hero-friet-1600.webp 1600w, assets/img/hero-friet-2400.webp 2400w" sizes="100vw" width="2400" height="1150" alt="Bakje dikke, vers gesneden friet met een kroket erbij" fetchpriority="high">
+      </picture>
+      <div class="hero-sluier" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-tekst">
+          <p class="eyebrow" data-hero-item>Cafetaria in 's-Hertogenbosch · De Rompert &amp; Maaspoort</p>
+          <h1 class="hero-kop" data-hero-item><span class="regel"><span class="accent">Vers gesneden</span> friet,</span> <span class="regel">zoals het hoort</span></h1>
+          <ul class="hero-usps" data-hero-item>
+            <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-aardappel-mes"/></svg></span> Vers gesneden, elke dag opnieuw</li>
+            <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-stoofpan"/></svg></span> Stoofvlees waar de buurt voor komt</li>
+            <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-klaar"/></svg></span> Online besteld? Klaar als jij komt</li>
+            <li><span class="usp-icoon" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-zeven"/></svg></span> 7 dagen open, 2x in Den Bosch</li>
+          </ul>
+          <div class="hero-knoppen" data-hero-item>
+            <a class="knop knop-vol" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+            <a class="knop knop-lijn" href="menukaart.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-friet"/></svg> Bekijk de menukaart</a>
+          </div>
+          <div class="hero-chips" data-hero-item>
+            <span class="chip" data-open-status><span class="stip" aria-hidden="true"></span> Elke dag open van 12.00 tot 20.00 uur</span>
+            <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Rompertpassage+55+%27s-Hertogenbosch" rel="noopener" target="_blank"><span class="sterren" aria-hidden="true">★</span> 4,1 uit 151 Google-reviews</a>
+          </div>
         </div>
-        <div class="hero-chips" data-hero-item>
-          <span class="chip" data-open-status><span class="stip" aria-hidden="true"></span> Elke dag open van 12.00 tot 20.00 uur</span>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Rompertpassage+55+%27s-Hertogenbosch" rel="noopener" target="_blank"><span class="sterren" aria-hidden="true">★</span> 4,1 uit 151 Google-reviews</a>
-        </div>
-      </div>
-      <div class="hero-beeld" data-hero-item>
-        <svg class="stralen" viewBox="0 0 200 200" aria-hidden="true">
-          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="100" y1="4" x2="100" y2="26"/><line x1="148" y1="17" x2="137" y2="36"/>
-            <line x1="183" y1="52" x2="164" y2="63"/><line x1="196" y1="100" x2="174" y2="100"/>
-            <line x1="183" y1="148" x2="164" y2="137"/><line x1="148" y1="183" x2="137" y2="164"/>
-            <line x1="100" y1="196" x2="100" y2="174"/><line x1="52" y1="183" x2="63" y2="164"/>
-            <line x1="17" y1="148" x2="36" y2="137"/><line x1="4" y1="100" x2="26" y2="100"/>
-            <line x1="17" y1="52" x2="36" y2="63"/><line x1="52" y1="17" x2="63" y2="36"/>
-          </g>
-        </svg>
-        <div class="medaillon">
-          <img src="assets/img/product-puntzak-logo.webp" alt="Twee zwarte FF Frietje-puntzakken verse friet met mayonaise" width="1200" height="675" fetchpriority="high">
-        </div>
-        <div class="krijt-notitie">
+        <p class="krijt-notitie bord-teken" data-hero-item>
           de hele dag door vers gebakken!!
           <svg class="krijt-doodle" viewBox="0 0 60 48" aria-hidden="true">
             <path data-teken d="M6 6 C 18 26, 30 36, 48 40"/>
             <path data-teken d="M38 40 L 48 40 L 44 30"/>
           </svg>
-        </div>
-        <div class="diepte-laag" data-zweef="6">
-          <strong>7 dagen</strong>
-          <span class="krijtschrift">per week open</span>
-        </div>
+        </p>
       </div>
     </div>
   </section>
@@ -208,6 +186,86 @@
             <span class="tel">Open de menukaart <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
           </div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== online bestellen doe je zo: de oranje balie, drie stappen voor afhalen ===== -->
+  <section class="sectie zo-werkt bord-teken" id="zo-werkt" aria-label="Online bestellen doe je zo">
+    <svg class="zo-decor zo-decor-a" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/iconen.svg#i-friet"/></svg>
+    <svg class="zo-decor zo-decor-b" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg>
+    <div class="wrap">
+      <div class="zo-kop" data-rev>
+        <span class="krijtschrift">afhalen zonder wachtrij</span>
+        <h2>Online bestellen doe je zo</h2>
+        <p>Jij kiest thuis, wij bakken het vers en het staat klaar als je binnenloopt. Betalen doe je gewoon bij het afhalen.</p>
+      </div>
+
+      <ol class="zo-stappen" data-rev data-stagger>
+        <li class="zo-stap">
+          <div class="zo-toneel" aria-hidden="true">
+            <div class="zo-scherm zo-kaart">
+              <p class="zo-scherm-kop"><span>Verse friet</span><span class="zo-tel">2 in je mandje</span></p>
+              <p class="zo-regel"><span><b>Puntzak mayonaise</b><small>€ 3,60</small></span><i class="zo-plus aan">1</i></p>
+              <p class="zo-regel"><span><b>Frikandel</b><small>€ 2,40</small></span><i class="zo-plus aan">1</i></p>
+              <p class="zo-regel"><span><b>Puntzak stoofvlees</b><small>€ 5,90</small></span><i class="zo-plus">+</i></p>
+              <p class="zo-mandknop"><svg class="ikoon"><use href="assets/iconen.svg#i-tas"/></svg> Bekijk je bestelling <b>€ 6,00</b></p>
+            </div>
+          </div>
+          <div class="zo-tekst">
+            <span class="zo-nr" aria-hidden="true">1</span>
+            <h3>Kies je friet en snacks</h3>
+            <p>De hele kaart met prijzen. Een tik op de plus en het zit in je mandje.</p>
+          </div>
+          <svg class="krijt-doodle zo-pijl" viewBox="0 0 90 40" aria-hidden="true"><path data-teken d="M4 28 C 24 6, 56 4, 82 22"/><path data-teken d="M70 24 L 83 23 L 80 10"/></svg>
+        </li>
+
+        <li class="zo-stap">
+          <div class="zo-toneel" aria-hidden="true">
+            <div class="zo-scherm zo-tijd">
+              <p class="zo-keuze"><span class="aan"><svg class="ikoon"><use href="assets/iconen.svg#i-pin"/></svg> De Rompert</span><span>Maaspoort</span></p>
+              <p class="zo-scherm-kop"><span>Afhaaltijd vandaag</span></p>
+              <div class="zo-slots">
+                <span><i class="rustig"></i>17.15</span>
+                <span class="vol">17.30</span>
+                <span><i class="druk"></i>17.45</span>
+                <span><i class="normaal"></i>18.00</span>
+                <span class="aan">18.15</span>
+                <span><i class="rustig"></i>18.30</span>
+              </div>
+            </div>
+          </div>
+          <div class="zo-tekst">
+            <span class="zo-nr" aria-hidden="true">2</span>
+            <h3>Kies je vestiging en tijd</h3>
+            <p>De Rompert of Maaspoort, en het kwartier dat jou uitkomt tussen 12.00 en 20.00 uur.</p>
+          </div>
+          <svg class="krijt-doodle zo-pijl" viewBox="0 0 90 40" aria-hidden="true"><path data-teken d="M4 14 C 26 36, 58 38, 82 20"/><path data-teken d="M69 18 L 83 19 L 79 32"/></svg>
+        </li>
+
+        <li class="zo-stap">
+          <div class="zo-toneel" aria-hidden="true">
+            <div class="zo-bon">
+              <p class="zo-bon-kop"><span>Afhaalbon</span><span>B-2026-0042</span></p>
+              <p class="zo-bon-tijd"><small>Klaar om</small><b>18.15</b></p>
+              <p class="zo-bon-waar">FF Frietje De Rompert<br>Rompertpassage 55</p>
+              <p class="zo-bon-regel"><span>1× Puntzak mayonaise</span><span>€ 3,60</span></p>
+              <p class="zo-bon-regel"><span>1× Frikandel</span><span>€ 2,40</span></p>
+              <p class="zo-bon-regel totaal"><span>Betalen bij afhalen</span><span>€ 6,00</span></p>
+              <span class="zo-stempel">staat klaar</span>
+            </div>
+          </div>
+          <div class="zo-tekst">
+            <span class="zo-nr" aria-hidden="true">3</span>
+            <h3>Loop binnen en haal af</h3>
+            <p>Je bestelling staat klaar op jouw tijd. Afrekenen doe je aan de balie.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="zo-actie" data-rev>
+        <a class="knop knop-bord" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+        <span class="krijtschrift">7 dagen per week, bij De Rompert en in Maaspoort</span>
       </div>
     </div>
   </section>
