@@ -1,4 +1,4 @@
-/* Aanvraagformulier voor de gratis waardebepaling, powered by Mettafel.
+/* Aanvraagformulier voor gratis verkoopadvies, powered by Mettafel.
    Zoekt het huis op in het Kadaster zodra postcode en huisnummer kloppen. Er verschijnt bewust geen bedrag:
    het kantoor neemt contact op. Werkt het Kadaster niet, dan kan de aanvraag gewoon verstuurd worden. */
 (function () {
@@ -36,5 +36,5 @@
     }).catch(function () { meld('Versturen lukte niet. Bel 073 503 2062, dan maken we meteen een afspraak.'); }).then(function () { knop.disabled = false; knop.textContent = tekst; });
   });
   /* vanaf de homepage of de kaart: het adres komt via sessionStorage, niet via de url */
-  try { var h = JSON.parse(sessionStorage.getItem('bh-adres') || 'null'); sessionStorage.removeItem('bh-adres'); if (h && h.postcode) { f.postcode.value = h.postcode; f.nummer.value = h.nummer || ''; zoek(); window.addEventListener('load', function () { document.getElementById('waardebepaling').scrollIntoView(); }); } } catch (e) {}
+  try { var h = JSON.parse(sessionStorage.getItem('bh-adres') || 'null'); sessionStorage.removeItem('bh-adres'); if (h && h.postcode) { f.postcode.value = h.postcode; f.nummer.value = h.nummer || ''; zoek(); window.addEventListener('load', function () { document.getElementById('verkoopadvies').scrollIntoView(); }); } } catch (e) {}
 })();

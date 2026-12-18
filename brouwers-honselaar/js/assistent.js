@@ -1,5 +1,5 @@
 /* Digitale assistent van Brouwers Honselaar, powered by Mettafel.
-   Drie dingen regelt hij van begin tot eind: een woning zoeken, een bezichtiging plannen en een waardebepaling aanvragen.
+   Drie dingen regelt hij van begin tot eind: een woning zoeken, een bezichtiging plannen en gratis verkoopadvies aanvragen.
    Daarnaast beantwoordt hij vragen uit js/data.js. Werkt zonder AI en zonder server. Herkent hij een vraag niet, dan probeert
    hij /api/assistent (Claude, alleen als de server een sleutel heeft) en anders geeft hij het door aan het kantoor.
    Een antwoord van AI krijgt altijd dat label. Hij noemt nooit zelf een waarde voor iemands huis. */
@@ -54,7 +54,7 @@
   function menuknop(m) { return '<button type="button" data-tekst="' + esc(m[1]) + '" data-wat="' + esc(m[2]) + '">' + ik(m[0]) + '<span>' + esc(m[1]) + '</span>' + ik('i-pijl') + '</button>'; }
   function bewaar() { try { sessionStorage.setItem(KLUIS, JSON.stringify({ html: log.innerHTML, gesprek: gesprek.slice(-12), st: st })); } catch (e) {} }
 
-  var MENU = [['i-zoek', 'Ik ben op zoek naar een woning', 'doe:zoek'], ['i-kalender', 'Ik wil een bezichtiging plannen', 'doe:boek'], ['i-waarde', 'Ik wil een waardebepaling', 'doe:waarde'], ['i-praat', 'Ik heb een andere vraag', 'doe:vragen']];
+  var MENU = [['i-zoek', 'Ik ben op zoek naar een woning', 'doe:zoek'], ['i-kalender', 'Ik wil een bezichtiging plannen', 'doe:boek'], ['i-waarde', 'Ik wil gratis verkoopadvies', 'doe:waarde'], ['i-praat', 'Ik heb een andere vraag', 'doe:vragen']];
   function begin(direct) { st = { wacht: '', zoek: null, boek: null, huis: null }; zeg({ kop: 'Welkom bij Brouwers Honselaar', tekst: 'Ik ben de digitale assistent van het kantoor. Waarmee kan ik je helpen?', menu: MENU, direct: direct }); }
   function open() {
     paneel.hidden = false; requestAnimationFrame(function () { paneel.classList.add('open'); }); knop.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('assistent-open');
@@ -144,7 +144,7 @@
   function boekDag() { st.wacht = ''; agenda().then(function (l) { if (!l.length) return geenAgenda(); zeg({ stap: 'Stap 2 van 4', kop: 'Welke dag komt je uit?', tekst: 'Voor ' + st.boek.adres + '.', raster: 2, opties: l.slice(0, 7).map(function (d) { var n = A.lang(d.datum); return [n.charAt(0).toUpperCase() + n.slice(1), 'doe:dag:' + d.datum]; }).concat([["'s Avonds of zaterdag", 'doe:anders']]) }); }).catch(geenAgenda); }
   function boekTijd() { agenda().then(function (l) { var d = l.find(function (x) { return x.datum === st.boek.datum; }); if (!d) return boekDag(); zeg({ stap: 'Stap 3 van 4', kop: 'Hoe laat?', tekst: 'Op ' + A.lang(d.datum) + ' kun je nog kiezen uit:', raster: 3, opties: d.tijden.filter(function (t) { return t.vrij; }).map(function (t) { return [A.punt(t.tijd), 'doe:tijd:' + t.tijd]; }).concat([['Andere dag', 'doe:andereDag']]) }); }).catch(geenAgenda); }
 
-  /* ---------- 3. waardebepaling aanvragen: adres, klopt dit, gegevens ---------- */
+  /* ---------- 3. verkoopadvies aanvragen: adres, klopt dit, gegevens ---------- */
   function waarde() { st.wacht = 'waarde'; st.huis = null; zeg({ stap: 'Stap 1 van 2', kop: 'Waar staat je huis?', tekst: 'We zoeken de gegevens op in het Kadaster.', extra: vorm('adres', [['postcode', 'Postcode', 'autocomplete="postal-code" placeholder="5258 AB" maxlength="7"', 1], ['nummer', 'Huisnummer', 'placeholder="12" maxlength="8"', 1]], 'Zoek mijn huis') }); }
   function adres(pc, nr, keuze) {
     K.zoek(pc, nr, keuze).then(function (r) {
@@ -153,7 +153,7 @@
       st.huis = { adres: r.huis.adres, kort: r.huis.straat + ' ' + r.huis.nr, opmerking: K.samenvatting(r.huis) }; wieWaarde(K.kaart(r.huis));
     }).catch(function () { st.huis = { adres: pc + ', huisnummer ' + nr, kort: 'je huis', opmerking: '' }; wieWaarde(''); });
   }
-  function wieWaarde(beeld) { st.wacht = ''; zeg({ stap: 'Stap 2 van 2', kop: 'Wie mogen we bellen?', tekst: 'Jacques of George belt je binnen één werkdag om langs te komen. Gratis en vrijblijvend.', extra: (beeld ? '<div class="kd gevonden">' + beeld + '</div>' : '') + vorm('waarde', WIE, 'Waardebepaling aanvragen') }); }
+  function wieWaarde(beeld) { st.wacht = ''; zeg({ stap: 'Stap 2 van 2', kop: 'Wie mogen we bellen?', tekst: 'Jacques of George belt je binnen één werkdag om langs te komen. Gratis en vrijblijvend.', extra: (beeld ? '<div class="kd gevonden">' + beeld + '</div>' : '') + vorm('waarde', WIE, 'Verkoopadvies aanvragen') }); }
 
   var VORM = {
     adres: function (f) { var pc = f.postcode.value.trim().toUpperCase(), nr = f.nummer.value.trim(); if (!K.lees(pc, nr)) return fout(f, 'Vul je postcode in, bijvoorbeeld 5258 AB, en je huisnummer.'); jij(pc + ', nummer ' + nr); adres(pc, nr); },
@@ -184,12 +184,12 @@
     tijd: function (t) { if (!st.boek) return boekHuis(); st.boek.tijd = t; zeg({ stap: 'Stap 4 van 4', kop: 'Op welke naam?', rijen: [['Woning', st.boek.adres], ['Moment', A.lang(st.boek.datum) + ', ' + A.punt(t) + ' uur']], extra: vorm('boek', WIE, 'Reserveer dit moment') }); },
     anders: function () { if (!st.boek) return boekHuis(); zeg({ kop: "'s Avonds of op zaterdag", tekst: 'Dat kan in overleg. Laat je nummer achter, dan bellen we je binnen één werkdag.', extra: vorm('anders', WIE, 'Bel mij terug') }); },
     waarde: function () { waarde(); }, adres: function (v) { var d = v.split('|'); adres(d[0], d[1], d[2]); },
-    vragen: function () { st.wacht = ''; zeg({ kop: 'Waar gaat je vraag over?', tekst: 'Kies een onderwerp, of typ je vraag hieronder.', opties: [['Verkopen met het HuisZekerPlan', 'doe:vv:HuisZekerPlan'], ['Hulp bij aankoop', 'doe:vv:aankoopmakelaar'], ['Een taxatie', 'doe:vv:taxeren'], ['Hypotheek', 'doe:vv:hypotheek?'], ['Openingstijden', 'doe:tijden'], ['Een makelaar spreken', 'doe:mens']] }); },
+    vragen: function () { st.wacht = ''; zeg({ kop: 'Waar gaat je vraag over?', tekst: 'Kies een onderwerp, of typ je vraag hieronder.', opties: [['Verkopen met het HuisZekerPlan', 'doe:vv:HuisZekerPlan'], ['Hulp bij aankoop', 'doe:vv:aankoopmakelaar'], ['Verhuur', 'doe:vv:verhuur'], ['Hypotheek', 'doe:vv:hypotheek?'], ['Openingstijden', 'doe:tijden'], ['Een makelaar spreken', 'doe:mens']] }); },
     vv: function (z) { antwoord(D.vragen.find(function (v) { return v.v.indexOf(z) > -1; })); },
     tijden: function () { var c = window.BHOpen ? window.BHOpen() : null; zeg({ kop: c ? c.tekst : 'Openingstijden', rijen: [['Ma t/m vr, ochtend', '9.00 tot 12.30 uur'], ['Ma t/m vr, middag', '13.30 tot 17.30 uur'], ['Daarbuiten', 'op afspraak']], opties: [['Bel 073 503 2062', 'tel:+31735032062'], ['Route naar kantoor', 'contact.html']] }); },
     mens: function () { mens('Je krijgt Jacques of George zelf aan de lijn.'); }
   };
-  function antwoord(v) { zeg({ kop: v.v.replace(/^(Kunnen jullie mij helpen met aankopen, wat doet een aankoopmakelaar\?)$/, 'Zo helpen we je kopen').replace(/^Hoe werkt verkopen via het HuisZekerPlan\?$/, 'Verkopen met het HuisZekerPlan').replace(/^Kunnen jullie mijn huis taxeren\?$/, 'Je huis laten taxeren'), tekst: v.a, punten: v.p, noot: v.n, opties: (v.doe ? [[v.k, 'doe:' + v.doe]] : v.l ? [[v.k || 'Lees meer', v.l]] : []).concat([['Andere vraag', 'doe:vragen']]) }); }
+  function antwoord(v) { zeg({ kop: v.v.replace(/^(Kunnen jullie mij helpen met aankopen, wat doet een aankoopmakelaar\?)$/, 'Zo helpen we je kopen').replace(/^Hoe werkt verkopen via het HuisZekerPlan\?$/, 'Verkopen met het HuisZekerPlan'), tekst: v.a, punten: v.p, noot: v.n, opties: (v.doe ? [[v.k, 'doe:' + v.doe]] : v.l ? [[v.k || 'Lees meer', v.l]] : []).concat([['Andere vraag', 'doe:vragen']]) }); }
   function mens(tekst, over) { zeg({ kop: 'Neem contact op', tekst: tekst, opties: [['Bel 073 503 2062', 'tel:+31735032062'], ['Stuur een app', waLink(over ? 'Hallo, ik heb een vraag: ' + over : 'Hallo, ik heb een vraag via de website.')], ['Stuur een bericht', 'contact.html#formulier']] }); }
 
   function vindWoning(t) {
@@ -223,7 +223,7 @@
 
     m = t.match(/([1-9]\d{3}) ?([a-z]{2})\b\D{0,14}(\d+ ?[a-z]?)\b/);
     if (m) { st.wacht = ''; return adres((m[1] + m[2]).toUpperCase(), m[3].replace(' ', '')); }
-    if (/waard\b|waardebepaling|waarde van|wat levert|schatten/.test(t) && !/taxatie|kost|gratis|verschil/.test(t)) return waarde();
+    if (/waard\b|waarde|wat levert|schatten|verkoopadvies/.test(t) && !/kost|gratis|verschil/.test(t)) return waarde();
 
     var w = vindWoning(t); if (w) return overWoning(w, t);
     if (/zaterdag|avond|weekend/.test(t) && st.boek) return DOE.anders();
@@ -233,7 +233,7 @@
     var c = criteria(t), n = Object.keys(c).length;
     if (eerder === 'zoek' && /geen|maakt niet|alles/.test(t) && !n) { var z = st.zoek; DOE.kies((!('plaats' in z) ? 'plaats' : !('max' in z) ? 'max' : 'slaap') + '='); return; }
     if (eerder === 'zoek' && !n && (m = t.match(/^(\d)$/)) && 'max' in st.zoek) { st.zoek.slaap = +m[1]; return zoekStap(); }
-    var opKantoor = /openings|open\b|adres|kantoor|route|courtage|taxatie|hypotheek|huur|verkopen|\bbod\b|bieden/.test(t);
+    var opKantoor = /openings|open\b|adres|kantoor|route|courtage|hypotheek|huur|verkopen|\bbod\b|bieden/.test(t);
     if (n && !opKantoor) {
       /* in de stappen vult een antwoord de wensen aan; een losse, volledige vraag geeft meteen de uitslag */
       if (eerder === 'zoek') { Object.assign(st.zoek, c); return zoekStap(); }

@@ -77,7 +77,7 @@
     var r = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Brouwers Honselaar//Agenda powered by ServeMore.nl//NL', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + (kantoor ? 'Afspraken via de website' : 'Brouwers Honselaar')];
     lijst.filter(bezet).forEach(function (a) {
       var bez = a.soort === 'bezichtiging', plek = bez ? a.woning : (a.adres || '');
-      var titel = kantoor ? (bez ? 'Bezichtiging ' : 'Waardebepaling ') + plek + ' · ' + (a.naam || '') : (bez ? 'Bezichtiging ' + plek : 'Jacques of George komt langs');
+      var titel = kantoor ? (bez ? 'Bezichtiging ' : 'Verkoopadvies ') + plek + ' · ' + (a.naam || '') : (bez ? 'Bezichtiging ' + plek : 'Jacques of George komt langs');
       r.push('BEGIN:VEVENT', 'UID:' + a.id + '@brouwershonselaar.nl', 'DTSTAMP:' + utc(vandaag(), '08:00'), 'DTSTART:' + utc(a.datum, a.tijd), 'DTEND:' + utc(a.datum, a.tijd, INSTELLING.duur[a.soort] || 30),
         'SUMMARY:' + icsTekst(titel), 'LOCATION:' + icsTekst(plek), 'STATUS:' + (a.status === 'bevestigd' ? 'CONFIRMED' : 'TENTATIVE'),
         'DESCRIPTION:' + icsTekst(kantoor ? [a.id, a.naam, a.telefoon, a.email, a.opmerking].filter(Boolean).join('\n') : 'Afspraak ' + a.id + ' bij Brouwers Honselaar Makelaars. Verzetten? Bel 073 503 2062.'), 'END:VEVENT');

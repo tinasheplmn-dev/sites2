@@ -1,4 +1,4 @@
-/* Brouwers Honselaar: de systemen van 16 december 2026. Agenda, waardebepaling, filters, assistent, woningpagina's,
+/* Brouwers Honselaar: de systemen van 16 december 2026. Agenda, verkoopadvies, filters, assistent, woningpagina's,
    blog, kaart en kantooroverzicht. Gebruikt de tokens uit style.css. De rode omlijning van het huis is het terugkerende teken. */
 
 [hidden] { display: none !important; }
@@ -70,9 +70,9 @@
 .kd-melding { padding: .85rem 1rem; background: var(--papier-2); border-radius: var(--radius); color: var(--inkt); }
 .kd fieldset { border: 0; } .kd legend { font-size: var(--fs-klein); font-weight: 600; margin-bottom: .5rem; } .kd .keuzes button { min-height: 46px; padding: .6rem 1rem; border: 1px solid rgba(23, 48, 45, .28); border-radius: var(--radius); background: #fff; font-weight: 500; } .kd .keuzes button:hover { border-color: var(--cta); color: var(--cta); }
 
-/* ---- waardebepaling aanvragen ---- */
+/* ---- verkoopadvies aanvragen ---- */
 .wb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--vlak); border-radius: var(--radius-groot); box-shadow: var(--schaduw-3); overflow: clip; }
-#waardebepaling { scroll-margin-top: calc(var(--kop-h) - 1rem); }
+#verkoopadvies { scroll-margin-top: calc(var(--kop-h) - 1rem); }
 .wb-uitleg { display: grid; gap: 1.1rem; align-content: start; padding: clamp(1.6rem, 4vw, 3.4rem); background: var(--groen); color: #fff; }
 .wb-uitleg .eyebrow { color: var(--roze); } .wb-uitleg h2 { font-size: clamp(1.7rem, 2.5vw, 2.3rem); line-height: 1.12; } .wb-uitleg > p { color: var(--dim-op-donker); font-size: 1.08rem; }
 .wb-uitleg ol { counter-reset: w; display: grid; margin-top: .6rem; }

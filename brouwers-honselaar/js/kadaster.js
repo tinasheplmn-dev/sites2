@@ -1,6 +1,6 @@
 /* Huisgegevens uit het Kadaster (BAG en percelen, via PDOK, geen sleutel nodig), powered by Mettafel.
    BHKadaster.zoek(postcode, nummer, keuze) geeft { huis } of { keuzes: [...] } of { niets: true }.
-   Gebruikt door het aanvraagformulier voor de waardebepaling en door de assistent. Er komt nergens een prijs uit. */
+   Gebruikt door het aanvraagformulier voor verkoopadvies en door de assistent. Er komt nergens een prijs uit. */
 (function () {
   'use strict';
   var R = 6378137;

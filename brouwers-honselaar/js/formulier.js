@@ -1,4 +1,4 @@
-/* Brouwers Honselaar: aanvraagformulieren (waardebepaling, zoekopdracht, bezichtiging, contact), powered by Mettafel.
+/* Brouwers Honselaar: aanvraagformulieren (verkoopadvies, zoekopdracht, bezichtiging, contact), powered by Mettafel.
    Stuurt naar /api/<soort>; lukt dat niet, dan opent de mailclient met alles al ingevuld. */
 (function () {
   'use strict';
