@@ -101,7 +101,7 @@
     '    <div class="veld"><label>Opmerking <span class="rw-optioneel">(niet verplicht)</span><textarea data-rw-opmerking rows="2" placeholder="Bijvoorbeeld: verjaardag, kinderstoel, allergie, vegetarisch"></textarea></label></div>' +
     '    <button type="button" class="knop knop-vol rw-verstuur" data-rw-verstuur>Bevestig reservering</button>' +
     '    <p class="fout" data-rw-fout="algemeen" hidden></p>' +
-    '    <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></p>' +
+    '    <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></p>' +
     '  </div>' +
     '  <div class="bevestiging" data-rw-stap="klaar" hidden>' +
     '    <span class="eyebrow">Tot snel!</span>' +
@@ -300,7 +300,7 @@
           var eind = new Date(datum + 'T' + tijd + ':00');
           eind.setMinutes(eind.getMinutes() + soort.duur);
           var eindStamp = iso(eind).replace(/-/g, '') + 'T' + String(eind.getHours()).padStart(2, '0') + String(eind.getMinutes()).padStart(2, '0') + '00';
-          var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//Elance Boutique Cafe//NL', 'BEGIN:VEVENT',
+          var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//Elance Boutique Cafe//NL', 'BEGIN:VEVENT',
             'UID:' + j.id + '@elanceboutiquecafe.nl',
             'DTSTART:' + stamp, 'DTEND:' + eindStamp,
             'SUMMARY:' + soort.label + ' bij Élance Boutique Café (' + j.id + ')',

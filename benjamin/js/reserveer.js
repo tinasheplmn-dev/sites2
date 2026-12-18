@@ -89,7 +89,7 @@
     '    <button type="button" class="knop knop-vol rw-verstuur" data-rw-verstuur>Bevestig reservering</button>' +
     '    <p class="fout" data-rw-fout="algemeen" hidden></p>' +
     '    <p class="rw-tip dim">Je tafel staat direct vast. Verhinderd? Laat het ons weten via 073 203 26 38, dan maken we iemand anders blij.</p>' +
-    '    <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></p>' +
+    '    <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></p>' +
     '  </div>' +
     '  <div class="bevestiging" data-rw-stap="klaar" hidden>' +
     '    <span class="eyebrow">Tot snel</span>' +
@@ -266,7 +266,7 @@
           var eind = new Date(datum + 'T' + tijd + ':00');
           eind.setHours(eind.getHours() + 2, eind.getMinutes() + 30);
           var eindStamp = iso(eind).replace(/-/g, '') + 'T' + String(eind.getHours()).padStart(2, '0') + String(eind.getMinutes()).padStart(2, '0') + '00';
-          var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//Restaurant Benjamin//NL', 'BEGIN:VEVENT',
+          var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//Restaurant Benjamin//NL', 'BEGIN:VEVENT',
             'UID:' + j.id + '@benjamin-denbosch.nl',
             'DTSTART:' + stamp, 'DTEND:' + eindStamp,
             'SUMMARY:Aan tafel bij Benjamin (' + j.id + ')',

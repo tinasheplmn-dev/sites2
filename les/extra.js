@@ -408,7 +408,7 @@ main{padding:1.2rem;max-width:1400px;margin:0 auto}h1{font-size:1.2rem;margin:0}
 @media(max-width:700px){.week{grid-template-columns:repeat(4,1fr)}}`;
   function inlog(res, titel) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titel}</title><style>${STIJL}body{display:grid;place-items:center;min-height:100vh}form{background:#fff;padding:2rem;border-radius:10px;display:grid;gap:.8rem;min-width:280px}</style><form><strong>${INSTELLINGEN.bedrijf}: ${titel}</strong><input name="token" type="password" placeholder="Wachtwoord" autofocus><button class="vol">Openen</button><small>Powered by Mettafel</small></form>`);
+    res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titel}</title><style>${STIJL}body{display:grid;place-items:center;min-height:100vh}form{background:#fff;padding:2rem;border-radius:10px;display:grid;gap:.8rem;min-width:280px}</style><form><strong>${INSTELLINGEN.bedrijf}: ${titel}</strong><input name="token" type="password" placeholder="Wachtwoord" autofocus><button class="vol">Openen</button><small>Powered by ServeMore.nl</small></form>`);
   }
 
   function dagPagina(req, res) {
@@ -423,7 +423,7 @@ main{padding:1.2rem;max-width:1400px;margin:0 auto}h1{font-size:1.2rem;margin:0}
 <h2>Berichten die klaarstaan</h2><div id="berichten"></div>
 <h2>Sluitingsdagen</h2><div id="sluit"></div>
 <form class="inline" id="sluitform"><input type="date" name="datum" required><input type="text" name="reden" placeholder="Reden, bijvoorbeeld Kerst" maxlength="80"><button class="vol">Voeg sluitingsdag toe</button></form></main>
-<footer>Dagoverzicht powered by Mettafel · ververst elke minuut</footer>
+<footer>Dagoverzicht powered by ServeMore.nl · ververst elke minuut</footer>
 <script>
 var TOKEN=new URL(location).searchParams.get('token'),datum='';
 var DAG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],DK=['zo','ma','di','wo','do','vr','za'],MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
@@ -481,7 +481,7 @@ main{max-width:520px}.groot{display:block;width:100%;font-size:1.5rem;font-weigh
 <button class="groot" data-stand="wacht">Eén wachtende<small>Even geduld, je bent zo aan de beurt</small></button>
 <button class="groot" data-stand="druk">Druk<small>Reserveren is nu slimmer</small></button>
 <p class="leeg">De site toont je keuze ${cfg.drukteMinuten || 60} minuten. Daarna verdwijnt de melding vanzelf, tot je opnieuw tikt.</p></main>
-<footer>Drukte powered by Mettafel</footer>
+<footer>Drukte powered by ServeMore.nl</footer>
 <script>
 var TOKEN=new URL(location).searchParams.get('token');
 document.getElementById('terug').href='/dagoverzicht?token='+encodeURIComponent(TOKEN);

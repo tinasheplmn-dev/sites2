@@ -74,7 +74,7 @@
   }
   function icsTekst(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
   function ics(lijst, kantoor) {
-    var r = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Brouwers Honselaar//Agenda powered by Mettafel//NL', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + (kantoor ? 'Afspraken via de website' : 'Brouwers Honselaar')];
+    var r = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Brouwers Honselaar//Agenda powered by ServeMore.nl//NL', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + (kantoor ? 'Afspraken via de website' : 'Brouwers Honselaar')];
     lijst.filter(bezet).forEach(function (a) {
       var bez = a.soort === 'bezichtiging', plek = bez ? a.woning : (a.adres || '');
       var titel = kantoor ? (bez ? 'Bezichtiging ' : 'Waardebepaling ') + plek + ' · ' + (a.naam || '') : (bez ? 'Bezichtiging ' + plek : 'Jacques of George komt langs');

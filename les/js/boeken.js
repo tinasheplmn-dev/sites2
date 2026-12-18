@@ -200,7 +200,7 @@
     return '<aside class="bk-bon" aria-label="Je ' + esc(woord('afspraak', 'afspraak')) + '"><h2>Je ' + esc(woord('afspraak', 'afspraak')) + '</h2><dl>' +
       rijen.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') +
       '</dl><p class="bk-totaal"><span>Te betalen in de zaak</span><b>' + (b ? euro(b.prijs) : '') + '</b></p>' +
-      '<p class="bk-powered">Boeken powered by Mettafel</p></aside>';
+      '<p class="bk-powered">Boeken powered by ServeMore.nl</p></aside>';
   }
 
   function annuleerKnoppen(reeks) {
@@ -257,7 +257,7 @@
   function ics(k) {
     var start = k.datum.replace(/-/g, '') + 'T' + k.tijd.replace(':', '') + '00';
     var eind = k.datum.replace(/-/g, '') + 'T' + (k.eind || k.tijd).replace(':', '') + '00';
-    var regels = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//Boeken//NL', 'BEGIN:VEVENT', 'UID:' + k.id + '@' + cfg.zaak.domein,
+    var regels = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//Boeken//NL', 'BEGIN:VEVENT', 'UID:' + k.id + '@' + cfg.zaak.domein,
       'DTSTART;TZID=Europe/Amsterdam:' + start, 'DTEND;TZID=Europe/Amsterdam:' + eind,
       'SUMMARY:' + k.behandeling + ' bij ' + cfg.zaak.naam, 'LOCATION:' + cfg.zaak.adres.replace(/,/g, '\\,'),
       'DESCRIPTION:Nummer ' + k.id + '. Verhinderd? Annuleer online of bel ' + cfg.zaak.telefoonTekst + '.', 'END:VEVENT', 'END:VCALENDAR'];
