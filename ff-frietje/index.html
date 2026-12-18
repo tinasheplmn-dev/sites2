@@ -191,81 +191,66 @@
   </section>
 
   <!-- ===== online bestellen doe je zo: de oranje balie, drie stappen voor afhalen ===== -->
-  <section class="sectie zo-werkt bord-teken" id="zo-werkt" aria-label="Online bestellen doe je zo">
-    <svg class="zo-decor zo-decor-a" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/iconen.svg#i-friet"/></svg>
-    <svg class="zo-decor zo-decor-b" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg>
-    <div class="wrap">
-      <div class="zo-kop" data-rev>
-        <span class="krijtschrift">afhalen zonder wachtrij</span>
-        <h2>Online bestellen doe je zo</h2>
-        <p>Jij kiest thuis, wij bakken het vers en het staat klaar als je binnenloopt. Betalen doe je gewoon bij het afhalen.</p>
+  <section class="sectie zo-werkt" id="zo-werkt" aria-labelledby="zo-werkt-kop">
+    <div class="wrap zo-raster">
+      <div class="zo-links" data-rev>
+        <p class="eyebrow">Afhalen zonder wachtrij</p>
+        <h2 id="zo-werkt-kop">Online bestellen doe je zo</h2>
+        <p class="zo-intro">Jij kiest thuis, wij bakken het vers en het staat klaar als je binnenloopt. Betalen doe je gewoon bij het afhalen.</p>
+
+        <ol class="zo-stappen">
+          <li>
+            <span class="zo-nr" aria-hidden="true">01</span>
+            <div>
+              <h3>Kies je friet en snacks</h3>
+              <p>De hele kaart met prijzen. Eén tik en het zit in je mandje.</p>
+            </div>
+          </li>
+          <li>
+            <span class="zo-nr" aria-hidden="true">02</span>
+            <div>
+              <h3>Kies je vestiging en tijd</h3>
+              <p>De Rompert of Maaspoort, op het kwartier dat jou uitkomt tussen 12.00 en 20.00 uur.</p>
+            </div>
+          </li>
+          <li>
+            <span class="zo-nr" aria-hidden="true">03</span>
+            <div>
+              <h3>Loop binnen en haal af</h3>
+              <p>Je bestelling staat klaar op jouw tijd. Afrekenen doe je aan de balie, met pin of contant.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="zo-actie">
+          <a class="knop knop-bord" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+          <span>7 dagen per week open</span>
+        </div>
       </div>
 
-      <ol class="zo-stappen" data-rev data-stagger>
-        <li class="zo-stap">
-          <div class="zo-toneel" aria-hidden="true">
-            <div class="zo-scherm zo-kaart">
-              <p class="zo-scherm-kop"><span>Verse friet</span><span class="zo-tel">2 in je mandje</span></p>
-              <p class="zo-regel"><span><b>Puntzak mayonaise</b><small>€ 3,60</small></span><i class="zo-plus aan">1</i></p>
-              <p class="zo-regel"><span><b>Frikandel</b><small>€ 2,40</small></span><i class="zo-plus aan">1</i></p>
-              <p class="zo-regel"><span><b>Puntzak stoofvlees</b><small>€ 5,90</small></span><i class="zo-plus">+</i></p>
-              <p class="zo-mandknop"><svg class="ikoon"><use href="assets/iconen.svg#i-tas"/></svg> Bekijk je bestelling <b>€ 6,00</b></p>
-            </div>
+      <div class="zo-rechts" data-rev>
+        <img class="zo-foto" src="assets/img/zo-afhalen-1200.webp" srcset="assets/img/zo-afhalen-700.webp 700w, assets/img/zo-afhalen-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 46vw" width="1200" height="1800" alt="Een bakje vers gebakken friet in een afhaaldoos" loading="lazy">
+        <div class="zo-bon" aria-hidden="true">
+          <div class="zo-bon-kop">
+            <span>Afhaalbon</span>
+            <span>B-2026-0042</span>
           </div>
-          <div class="zo-tekst">
-            <span class="zo-nr" aria-hidden="true">1</span>
-            <h3>Kies je friet en snacks</h3>
-            <p>De hele kaart met prijzen. Een tik op de plus en het zit in je mandje.</p>
+          <div class="zo-bon-tijd">
+            <small>Klaar om</small>
+            <b>18.15</b>
+            <span class="zo-bon-status"><i></i> Wordt vers gebakken</span>
           </div>
-          <svg class="krijt-doodle zo-pijl" viewBox="0 0 90 40" aria-hidden="true"><path data-teken d="M4 28 C 24 6, 56 4, 82 22"/><path data-teken d="M70 24 L 83 23 L 80 10"/></svg>
-        </li>
-
-        <li class="zo-stap">
-          <div class="zo-toneel" aria-hidden="true">
-            <div class="zo-scherm zo-tijd">
-              <p class="zo-keuze"><span class="aan"><svg class="ikoon"><use href="assets/iconen.svg#i-pin"/></svg> De Rompert</span><span>Maaspoort</span></p>
-              <p class="zo-scherm-kop"><span>Afhaaltijd vandaag</span></p>
-              <div class="zo-slots">
-                <span><i class="rustig"></i>17.15</span>
-                <span class="vol">17.30</span>
-                <span><i class="druk"></i>17.45</span>
-                <span><i class="normaal"></i>18.00</span>
-                <span class="aan">18.15</span>
-                <span><i class="rustig"></i>18.30</span>
-              </div>
-            </div>
+          <div class="zo-bon-waar">
+            <svg class="ikoon"><use href="assets/iconen.svg#i-pin"/></svg>
+            <span><b>FF Frietje De Rompert</b>Rompertpassage 55, Den Bosch</span>
           </div>
-          <div class="zo-tekst">
-            <span class="zo-nr" aria-hidden="true">2</span>
-            <h3>Kies je vestiging en tijd</h3>
-            <p>De Rompert of Maaspoort, en het kwartier dat jou uitkomt tussen 12.00 en 20.00 uur.</p>
-          </div>
-          <svg class="krijt-doodle zo-pijl" viewBox="0 0 90 40" aria-hidden="true"><path data-teken d="M4 14 C 26 36, 58 38, 82 20"/><path data-teken d="M69 18 L 83 19 L 79 32"/></svg>
-        </li>
-
-        <li class="zo-stap">
-          <div class="zo-toneel" aria-hidden="true">
-            <div class="zo-bon">
-              <p class="zo-bon-kop"><span>Afhaalbon</span><span>B-2026-0042</span></p>
-              <p class="zo-bon-tijd"><small>Klaar om</small><b>18.15</b></p>
-              <p class="zo-bon-waar">FF Frietje De Rompert<br>Rompertpassage 55</p>
-              <p class="zo-bon-regel"><span>1× Puntzak mayonaise</span><span>€ 3,60</span></p>
-              <p class="zo-bon-regel"><span>1× Frikandel</span><span>€ 2,40</span></p>
-              <p class="zo-bon-regel totaal"><span>Betalen bij afhalen</span><span>€ 6,00</span></p>
-              <span class="zo-stempel">staat klaar</span>
-            </div>
-          </div>
-          <div class="zo-tekst">
-            <span class="zo-nr" aria-hidden="true">3</span>
-            <h3>Loop binnen en haal af</h3>
-            <p>Je bestelling staat klaar op jouw tijd. Afrekenen doe je aan de balie.</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="zo-actie" data-rev>
-        <a class="knop knop-bord" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
-        <span class="krijtschrift">7 dagen per week, bij De Rompert en in Maaspoort</span>
+          <ul class="zo-bon-regels">
+            <li><span>1× Puntzak mayonaise</span><span>€ 3,60</span></li>
+            <li><span>1× Frikandel</span><span>€ 2,40</span></li>
+            <li><span>1× Milkshake aardbei</span><span>€ 4,20</span></li>
+          </ul>
+          <div class="zo-bon-totaal"><span>Betalen bij afhalen</span><b>€ 10,20</b></div>
+        </div>
       </div>
     </div>
   </section>
@@ -292,32 +277,7 @@
       </svg>
     </div>
     <div class="wrap" style="position:relative">
-      <div class="sectiekop" data-rev>
-        <span class="eyebrow">Van het zwarte bord</span>
-        <h2>Uit eigen keuken</h2>
-      </div>
-      <div class="spec-raster" data-rev data-stagger>
-        <article class="spec-kaart" style="--rot:-1.2deg">
-          <span class="krijtschrift">favoriet in de reviews!</span>
-          <h3>Verse friet stoofvlees</h3>
-          <p>Vers gebakken friet met stoofvlees uit eigen keuken. Drie keer een aanrader in de Google-reviews, en terecht.</p>
-          <span class="prijs">€ 7,90</span>
-        </article>
-        <article class="spec-kaart" style="--rot:.8deg">
-          <span class="krijtschrift">uit de jus, zoals het hoort</span>
-          <h3>Gehaktbal uit de jus</h3>
-          <p>De huisspecialiteit: een gehaktbal uit eigen keuken, los of op een broodje.</p>
-          <span class="prijs">€ 3,80</span>
-        </article>
-        <article class="spec-kaart" style="--rot:-.6deg">
-          <span class="krijtschrift">portie van 200 gram</span>
-          <h3>Kipsaté met satésaus</h3>
-          <p>Een royale portie kipsaté met de satésaus die in de reviews om de haverklap voorbijkomt.</p>
-          <span class="prijs">€ 7,90</span>
-        </article>
-      </div>
-
-      <div class="verhaal-raster" style="margin-top:clamp(3rem,6vw,5rem)">
+      <div class="verhaal-raster">
         <div data-rev>
           <span class="eyebrow">Zo doen wij het</span>
           <h2 style="margin-top:.4rem">Vers is geen belofte, het is de werkwijze</h2>
@@ -381,68 +341,49 @@
     </div>
   </section>
 
-  <!-- ===== reviews ===== -->
-  <section class="sectie sectie-2" aria-label="Wat de buurt zegt">
-    <div class="wrap">
-      <div class="sectiekop" data-rev>
-        <span class="eyebrow">Google-reviews</span>
-        <h2>De buurt vertelt het je zelf</h2>
+  <!-- ===== reviews: score links, citaten rechts, geen kaarten ===== -->
+  <section class="sectie sectie-2 rv" aria-labelledby="rv-kop">
+    <div class="wrap rv-raster">
+      <div class="rv-links" data-rev>
+        <p class="eyebrow">Google-reviews</p>
+        <h2 id="rv-kop">De buurt vertelt het je zelf</h2>
+        <dl class="rv-scores">
+          <div><dt>De Rompert</dt><dd><b>4,1</b><span class="rv-sterren" aria-hidden="true">★★★★<span>★</span></span><small>151 reviews</small></dd></div>
+          <div><dt>Maaspoort</dt><dd><b>3,9</b><span class="rv-sterren" aria-hidden="true">★★★★<span>★</span></span><small>226 reviews</small></dd></div>
+        </dl>
+        <div class="rv-knoppen">
+          <a class="knop knop-vol" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Rompertpassage+55+%27s-Hertogenbosch" rel="noopener" target="_blank"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg> Schrijf een review</a>
+          <a class="rv-link" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Rompertpassage+55+%27s-Hertogenbosch" rel="noopener" target="_blank">Alle reviews De Rompert</a>
+          <a class="rv-link" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Maaspoortweg+291+%27s-Hertogenbosch" rel="noopener" target="_blank">Alle reviews Maaspoort</a>
+        </div>
       </div>
-      <figure class="review-held" data-rev>
-        <span class="aanhaling" aria-hidden="true">&ldquo;</span>
-        <blockquote>We komen hier al jaren. Echt de lekkerste friet in de buurt, en het is er altijd schoon en netjes. We gaan binnenkort het land uit, en als ik &iacute;ets ga missen, dan is het de verse friet van FF Frietje.</blockquote>
-        <figcaption class="review-kop">
-          <span class="avatar" aria-hidden="true">DJ</span>
-          <div><cite>Diana J&aacute;vea</cite><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span></div>
-        </figcaption>
-      </figure>
-      <div class="review-raster review-raster-6 rij-carrousel" data-rev data-stagger aria-roledescription="carrousel">
-        <article class="review">
-          <div class="review-kop">
-            <span class="avatar" aria-hidden="true">HO</span>
-            <div><cite>Henry van Orsouw</cite><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span></div>
-          </div>
-          <blockquote>Als Ossenaar een keer langsgegaan, en wat meteen opvalt is hoe schoon het hier is, tot en met de ramen. Een reinheid waar andere zaken een voorbeeld aan mogen nemen.</blockquote>
-        </article>
-        <article class="review">
-          <div class="review-kop">
-            <span class="avatar avatar-anoniem" aria-hidden="true"><svg class="krijt-doodle" viewBox="0 0 24 24"><use href="assets/iconen.svg#i-friet"/></svg></span>
-            <div><cite>Anoniem</cite><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span></div>
-          </div>
-          <blockquote>We halen hier bijna elke week friet en de kwaliteit is constant: elke keer even lekker. Altijd in schone olie gebakken, dat proef je. En het stoofvlees is echt fantastisch!</blockquote>
-        </article>
-        <article class="review">
-          <div class="review-kop">
-            <span class="avatar" aria-hidden="true">YE</span>
-            <div><cite>Yana van Elst</cite><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span></div>
-          </div>
-          <blockquote>Snacks van goede kwaliteit en vriendelijk personeel. Een fijne plek om even een frietje te halen.</blockquote>
-        </article>
-        <article class="review">
-          <div class="review-kop">
-            <span class="avatar avatar-anoniem" aria-hidden="true"><svg class="krijt-doodle" viewBox="0 0 24 24"><use href="assets/iconen.svg#i-friet"/></svg></span>
-            <div><cite>Anoniem</cite><span class="sterren" aria-label="4 van 5 sterren">★★★★</span></div>
-          </div>
-          <blockquote>Modern en heel goed voor een friettent. De friet stoofvlees is een aanrader. Lekker gegeten, en er zijn fijne zitplekken.</blockquote>
-        </article>
-        <article class="review">
-          <div class="review-kop">
-            <span class="avatar" aria-hidden="true">CE</span>
-            <div><cite>Chaya E.</cite><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span></div>
-          </div>
-          <blockquote>Echte aardappels, knapperige friet en flinke porties. Ook nog eens redelijk geprijsd, en het personeel was vriendelijk en behulpzaam.</blockquote>
-        </article>
-        <article class="review">
-          <div class="review-kop">
-            <span class="avatar avatar-anoniem" aria-hidden="true"><svg class="krijt-doodle" viewBox="0 0 24 24"><use href="assets/iconen.svg#i-friet"/></svg></span>
-            <div><cite>Anoniem</cite><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span></div>
-          </div>
-          <blockquote>Het cafetaria is schoon en ruim opgezet, en je bestelling is snel klaar. Je staat hier nooit lang te wachten.</blockquote>
-        </article>
-      </div>
-      <div class="review-knoppen" data-rev>
-        <a class="knop knop-lijn" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Rompertpassage+55+%27s-Hertogenbosch" rel="noopener" target="_blank">Bekijk alle 151 reviews van De Rompert</a>
-        <a class="knop knop-lijn" href="https://www.google.com/maps/search/?api=1&amp;query=FF+Frietje+Maaspoortweg+291+%27s-Hertogenbosch" rel="noopener" target="_blank">Bekijk alle 226 reviews van Maaspoort</a>
+      <div class="rv-rechts" data-rev>
+        <figure class="rv-uitgelicht">
+          <blockquote>We komen hier al jaren. Echt de lekkerste friet in de buurt, en het is er altijd schoon en netjes. Als ik &iacute;ets ga missen, dan is het de verse friet van FF Frietje.</blockquote>
+          <figcaption><span class="rv-sterren" aria-label="5 van 5 sterren">★★★★★</span> Diana J&aacute;vea</figcaption>
+        </figure>
+        <ul class="rv-lijst">
+          <li class="rv-item">
+            <span class="rv-sterren" aria-label="5 van 5 sterren">★★★★★<span></span></span>
+            <blockquote>Als Ossenaar een keer langsgegaan, en wat meteen opvalt is hoe schoon het hier is, tot en met de ramen. Een reinheid waar andere zaken een voorbeeld aan mogen nemen.</blockquote>
+            <cite>Henry van Orsouw</cite>
+          </li>
+          <li class="rv-item">
+            <span class="rv-sterren" aria-label="5 van 5 sterren">★★★★★<span></span></span>
+            <blockquote>We halen hier bijna elke week friet en de kwaliteit is constant: elke keer even lekker. Altijd in schone olie gebakken, dat proef je. En het stoofvlees is echt fantastisch!</blockquote>
+            <cite>Anoniem</cite>
+          </li>
+          <li class="rv-item">
+            <span class="rv-sterren" aria-label="5 van 5 sterren">★★★★★<span></span></span>
+            <blockquote>Snacks van goede kwaliteit en vriendelijk personeel. Een fijne plek om even een frietje te halen.</blockquote>
+            <cite>Yana van Elst</cite>
+          </li>
+          <li class="rv-item">
+            <span class="rv-sterren" aria-label="4 van 5 sterren">★★★★<span>★</span></span>
+            <blockquote>Modern en heel goed voor een friettent. De friet stoofvlees is een aanrader. Lekker gegeten, en er zijn fijne zitplekken.</blockquote>
+            <cite>Anoniem</cite>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -513,7 +454,7 @@
     </ul>
     <div class="voetnoot">
       <span>© 2026 FF Frietje</span>
-      <span class="mettafel-noot">Website &amp; bestelsysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></span>
+      <span class="mettafel-noot">Website &amp; bestelsysteem powered by <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></span>
     </div>
   </div>
 </footer>

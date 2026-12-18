@@ -1051,122 +1051,99 @@ main:has(.slotband:last-child) + footer > .wrap { border-top: 1px dashed var(--l
   .fotohero .hero-knoppen .knop { flex: 1 1 100%; min-height: 58px; }
 }
 
-/* ---------- online bestellen doe je zo (homepage, 9-12-2026) ----------
-   De oranje balie: drie stappen voor afhalen. Elke stap is een stukje van het
-   echte bestelscherm op een bordzwart plankje, met krijtpijlen ertussen. */
-.zo-werkt {
-  position: relative; overflow: clip; isolation: isolate;
-  color: var(--inkt);
-  background:
-    radial-gradient(90% 70% at 88% -10%, #ffb14a 0%, rgba(255, 177, 74, 0) 60%),
-    radial-gradient(80% 60% at 0% 110%, #e07800 0%, rgba(224, 120, 0, 0) 62%),
-    var(--merk);
+/* ---------- online bestellen doe je zo (homepage, herzien 18-12-2026) ----------
+   Rustig en zakelijk: links de drie stappen met haarlijnen, rechts één afhaalbon
+   op een vlak oranje paneel. Geen kanteling, krijt of extra beweging. */
+.zo-werkt { background: var(--papier-2); }
+.zo-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
 }
-.zo-decor { position: absolute; z-index: -1; width: clamp(220px, 28vw, 420px); height: auto; fill: none; stroke: var(--inkt); stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; opacity: .09; }
-.zo-decor-a { right: -4%; top: -6%; rotate: 14deg; }
-.zo-decor-b { left: -5%; bottom: -10%; rotate: -12deg; }
-.zo-kop { display: grid; gap: .5rem; margin-bottom: clamp(2.4rem, 5vw, 4rem); }
-.zo-kop .krijtschrift { font-size: 1.15rem; color: var(--inkt); rotate: -1.5deg; transform-origin: 0 50%; }
-.zo-kop h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; color: var(--inkt); white-space: nowrap; }
-.zo-kop p { font-size: 1.12rem; line-height: 1.55; max-width: 38rem; color: #2b1a05; }
+.zo-links h2 { font-size: var(--fs-h2); margin-top: .5rem; }
+.zo-intro { margin-top: 1rem; max-width: 34rem; color: var(--dim); }
 
-.zo-stappen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: clamp(1.6rem, 4vw, 3.6rem); row-gap: 1.6rem; list-style: none; }
-.zo-stap { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; max-width: none; }
-.zo-toneel {
-  position: relative; padding: clamp(.9rem, 1.6vw, 1.25rem);
-  background: var(--bord); border-radius: var(--radius-groot);
-  box-shadow: 0 34px 60px -30px rgba(70, 34, 0, .75), 0 2px 0 rgba(255, 255, 255, .08) inset;
-  rotate: -2deg; transition: rotate .5s var(--vlot), translate .5s var(--vlot);
-  min-height: 19.5rem; display: grid; align-items: center;
+.zo-stappen { list-style: none; margin: 2.2rem 0 0; padding: 0; border-top: 1px solid var(--lijn); }
+.zo-stappen li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--lijn);
 }
-.zo-stap:nth-child(2) .zo-toneel { rotate: 1.6deg; }
-.zo-stap:nth-child(3) .zo-toneel { rotate: -1.2deg; }
-.zo-stap:hover .zo-toneel { rotate: 0deg; translate: 0 -6px; }
-.zo-tekst { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; row-gap: .25rem; align-items: center; align-content: start; }
 .zo-nr {
-  grid-row: 1 / 3; align-self: start;
-  width: 3.4rem; height: 3.4rem; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--bord); color: var(--merk-op-donker);
-  font-family: var(--display); font-size: 1.9rem; line-height: 1;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--merk-tekst);
+  letter-spacing: .02em;
 }
-.zo-tekst h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.1; }
-.zo-tekst p { grid-column: 2; font-size: 1.02rem; line-height: 1.5; color: #2b1a05; max-width: 30ch; }
+.zo-stappen h3 { font-size: var(--fs-h3); line-height: 1.25; }
+.zo-stappen p { margin-top: .3rem; color: var(--dim); font-size: var(--fs-klein); }
 
-/* krijtpijl tussen de stappen: wit krijt op de oranje balie */
-.zo-pijl { position: absolute; top: 6.5rem; right: clamp(-3.7rem, -3.9vw, -1.7rem); width: clamp(2.8rem, 4.8vw, 4.8rem); height: auto; color: var(--krijt); z-index: 2; overflow: visible; }
-.zo-pijl path { stroke-width: 3.4; }
+.zo-actie { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 2rem; }
+.zo-actie > span { color: var(--dim); font-size: .95rem; }
 
-/* het schermfragment in het plankje */
-.zo-scherm { background: var(--papier); color: var(--inkt); border-radius: 16px; padding: 1rem; display: grid; gap: .55rem; font-size: .92rem; }
-.zo-scherm p, .zo-bon p { max-width: none; margin: 0; }
-.zo-scherm-kop { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-family: var(--display); font-size: 1.12rem; }
-.zo-tel { font-family: var(--body); font-size: .8rem; font-weight: 600; color: var(--merk-tekst); white-space: nowrap; }
-.zo-regel { display: flex; justify-content: space-between; align-items: center; gap: .7rem; padding: .55rem .7rem; background: var(--krijt); border: 1.5px solid var(--lijn); border-radius: 12px; }
-.zo-regel b { display: block; font-weight: 600; line-height: 1.25; }
-.zo-regel small { color: var(--dim); font-size: .84rem; }
-.zo-plus { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 1.15rem; line-height: 1; border: 2px solid var(--inkt); color: var(--inkt); }
-.zo-plus.aan { background: var(--merk); border-color: var(--merk); font-size: .98rem; }
-.zo-mandknop { display: flex; align-items: center; gap: .5rem; margin-top: .2rem !important; padding: .7rem .95rem; border-radius: 999px; background: var(--bord); color: var(--krijt); font-weight: 600; font-size: .9rem; }
-.zo-mandknop b { margin-left: auto; color: var(--merk-op-donker); white-space: nowrap; }
-.zo-mandknop .ikoon { width: 18px; height: 18px; color: var(--merk-op-donker); }
-
-.zo-keuze { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: .3rem; background: var(--papier-2); border-radius: 999px; font-weight: 600; margin-bottom: .35rem !important; }
-.zo-keuze span { display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .5rem .4rem; border-radius: 999px; white-space: nowrap; }
-.zo-keuze span.aan { background: var(--bord); color: var(--krijt); }
-.zo-keuze .ikoon { width: 16px; height: 16px; color: var(--merk-op-donker); }
-.zo-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
-.zo-slots span { position: relative; display: grid; place-items: center; padding: .72rem .2rem; border-radius: 12px; background: var(--krijt); border: 1.5px solid var(--lijn); font-weight: 600; font-variant-numeric: tabular-nums; }
-.zo-slots i { position: absolute; top: .38rem; right: .42rem; width: .5rem; height: .5rem; border-radius: 50%; background: #2f8f57; }
-.zo-slots i.normaal { background: #d99a00; }
-.zo-slots i.druk { background: #c8451f; }
-.zo-slots .vol { color: #7a6a58; text-decoration: line-through; background: transparent; border-style: dashed; }
-.zo-slots .aan { background: var(--merk); border-color: var(--merk); box-shadow: 0 8px 18px -8px rgba(243, 139, 1, .9); scale: 1.06; }
-
-/* de afhaalbon: kassapapier met kartelrand */
+/* rechts: het oranje paneel met de bon */
+.zo-rechts {
+  background: var(--merk);
+  border-radius: calc(var(--radius) * 1.6);
+  padding: clamp(2rem, 5vw, 4.2rem) clamp(1.4rem, 4vw, 3.6rem);
+  display: grid;
+  place-items: center;
+}
 .zo-bon {
-  position: relative; justify-self: center; width: min(100%, 17.5rem);
-  background: #fffdf8; color: var(--inkt); padding: 1.5rem 1.15rem 1.6rem;
-  display: grid; gap: .5rem; font-size: .9rem; rotate: 2.5deg;
-  --tand: 9px;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tand) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tand) 51% repeat-x;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tand) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tand) 51% repeat-x;
+  width: min(100%, 23rem);
+  background: #fffdf8;
+  color: var(--inkt);
+  border-radius: 18px;
+  padding: 1.6rem 1.6rem 1.4rem;
+  box-shadow: 0 30px 60px -30px rgba(70, 35, 0, .75), 0 2px 6px rgba(70, 35, 0, .12);
 }
-.zo-bon-kop { display: flex; justify-content: space-between; gap: .6rem; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-.zo-bon-tijd { display: grid; justify-items: start; padding-block: .3rem 0; }
-.zo-bon-tijd small { font-size: .8rem; color: var(--dim); }
-.zo-bon-tijd b { font-family: var(--display); font-weight: 400; font-size: 2.9rem; line-height: 1; }
-.zo-bon-waar { font-size: .86rem; line-height: 1.4; padding-bottom: .65rem; border-bottom: 2px dashed var(--lijn); }
-.zo-bon-regel { display: flex; justify-content: space-between; gap: .8rem; font-variant-numeric: tabular-nums; }
-.zo-bon-regel.totaal { margin-top: .25rem !important; padding-top: .55rem; border-top: 2px dashed var(--lijn); font-weight: 700; }
-.zo-stempel {
-  position: absolute; right: .7rem; top: 4.1rem; rotate: 12deg;
-  padding: .22rem .6rem; border: 2.5px solid var(--merk-diep); border-radius: 8px;
-  font-family: var(--display); font-size: .92rem; letter-spacing: .06em; text-transform: uppercase; color: var(--merk-diep);
-  background: rgba(255, 253, 248, .7);
+.zo-bon-kop {
+  display: flex; justify-content: space-between;
+  font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dim);
+  padding-bottom: 1rem; border-bottom: 1px solid var(--lijn);
+}
+.zo-bon-tijd { display: grid; padding: 1.2rem 0 1rem; }
+.zo-bon-tijd small { font-size: .9rem; color: var(--dim); }
+.zo-bon-tijd b { font-family: var(--display); font-weight: 400; font-size: 3.6rem; line-height: 1; margin-top: .2rem; }
+.zo-bon-status {
+  display: inline-flex; align-items: center; gap: .45rem; justify-self: start;
+  margin-top: .8rem; padding: .3rem .75rem;
+  background: #fdf0dc; color: var(--merk-tekst);
+  border-radius: 999px; font-size: .85rem; font-weight: 600;
+}
+.zo-bon-status i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--merk); }
+.zo-bon-waar {
+  display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start;
+  padding: 1rem 0; border-top: 1px solid var(--lijn);
+  font-size: .92rem; color: var(--dim);
+}
+.zo-bon-waar .ikoon { width: 1.1rem; height: 1.1rem; color: var(--merk-tekst); margin-top: .15rem; }
+.zo-bon-waar b { display: block; color: var(--inkt); font-weight: 600; }
+.zo-bon-regels { list-style: none; margin: 0; padding: .9rem 0; border-top: 1px solid var(--lijn); display: grid; gap: .45rem; font-size: .95rem; }
+.zo-bon-regels li, .zo-bon-totaal { display: flex; justify-content: space-between; gap: 1rem; }
+.zo-bon-totaal { padding-top: .9rem; border-top: 1.5px solid var(--inkt); font-weight: 600; }
+.zo-bon-totaal b { font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+  .zo-raster { grid-template-columns: 1fr; }
+  .zo-rechts { order: 2; }
+}
+@media (max-width: 520px) {
+  .zo-stappen li { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .zo-bon { padding: 1.3rem 1.2rem 1.1rem; }
+  .zo-bon-tijd b { font-size: 3rem; }
+  .zo-actie .knop { width: 100%; justify-content: center; }
 }
 
-.zo-actie { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: clamp(2.4rem, 5vw, 3.8rem); }
-.zo-actie .krijtschrift { color: var(--inkt); font-size: 1.05rem; }
+/* de bord-knop, ook buiten de bestelsectie bruikbaar */
 .knop-bord { background: var(--bord); color: var(--krijt); padding: 1.05rem 2rem; font-size: 1.06rem; box-shadow: 0 16px 30px -16px rgba(40, 20, 0, .9); }
 .knop-bord .ikoon { color: var(--merk-op-donker); }
 .knop-bord:hover { background: #2c241d; transform: translateY(-2px); }
-
-@media (max-width: 980px) {
-  .zo-stappen { grid-template-columns: 1fr; grid-template-rows: none; max-width: 30rem; row-gap: 3rem; }
-  .zo-stap { grid-row: auto; grid-template-rows: none; row-gap: 1.3rem; }
-  .zo-kop h2 { white-space: normal; text-wrap: balance; }
-  .zo-toneel { min-height: 0; }
-  .zo-pijl { top: auto; bottom: -2.6rem; right: 1.4rem; width: 3.4rem; rotate: 78deg; }
-  .zo-tekst p { max-width: none; }
-}
-@media (max-width: 520px) {
-  .zo-toneel, .zo-stap:nth-child(2) .zo-toneel, .zo-stap:nth-child(3) .zo-toneel { rotate: 0deg; }
-  .zo-toneel { rotate: -1deg; }
-  .zo-stap:nth-child(2) .zo-toneel { rotate: 1deg; }
-  .zo-actie .knop { flex: 1 1 100%; }
-}
-@media (prefers-reduced-motion: reduce) { .zo-toneel { transition: none; } }
 
 /* ---------- kaart in het kort op smal scherm (9-12-2026) ----------
    Het raster bleef op mobiel drie kolommen, waardoor de teksten werden afgesneden. */
@@ -1181,3 +1158,60 @@ main:has(.slotband:last-child) + footer > .wrap { border-top: 1px dashed var(--l
   .categorie-kaart .tekst h3 { font-size: 1.2rem; }
   .categorie-kaart.doodle-kaart figure svg { width: 46%; }
 }
+
+/* ---------- specialiteiten op smal scherm (18-12-2026) ----------
+   Drie kolommen waren op een telefoon te smal: één kaart per rij. */
+@media (max-width: 760px) {
+  .spec-raster { grid-template-columns: 1fr; }
+  .spec-kaart { rotate: 0deg; }
+}
+
+/* ---------- bestelsectie met foto (18-12-2026, tweede ronde) ----------
+   Het oranje vlak wordt een warme foto van friet in een afhaaldoos;
+   de afhaalbon ligt er linksonder overheen. */
+.zo-rechts {
+  position: relative; background: var(--bord); padding: 0; overflow: hidden;
+  display: block; aspect-ratio: 4 / 5; min-height: 34rem;
+  box-shadow: 0 40px 80px -40px rgba(40, 20, 0, .8);
+}
+.zo-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.zo-rechts::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,21,18,0) 45%, rgba(25,21,18,.55) 100%); pointer-events: none; }
+.zo-rechts .zo-bon { position: absolute; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 1; width: min(21rem, calc(100% - 2rem)); }
+.zo-raster { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+@media (max-width: 900px) {
+  .zo-rechts { aspect-ratio: auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 14rem 1rem 1rem; }
+  .zo-rechts .zo-bon { position: relative; left: auto; bottom: auto; width: 100%; }
+}
+@media (min-width: 901px) {
+  .zo-rechts .zo-bon { transform: scale(.8); transform-origin: left bottom; }
+  .zo-foto { object-position: 70% 70%; }
+}
+
+/* ---------- reviews (herzien 18-12-2026): score links, citaten rechts, haarlijnen in plaats van kaarten ---------- */
+.rv-raster { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 6.5rem); align-items: start; }
+.rv-links { position: sticky; top: 7rem; }
+.rv-links h2 { margin-top: .5rem; }
+.rv-scores { display: grid; gap: 0; margin: 2rem 0 2rem; border-top: 1px solid var(--lijn, rgba(0,0,0,.12)); }
+.rv-scores > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--lijn, rgba(0,0,0,.12)); }
+.rv-scores dt { font-weight: 600; }
+.rv-scores dd { margin: 0; display: flex; align-items: baseline; gap: .5rem; }
+.rv-scores b { font-size: 1.5rem; line-height: 1; }
+.rv-scores small { color: var(--dim); font-size: .85rem; }
+.rv-sterren { color: var(--merk-tekst, var(--merk)); letter-spacing: .08em; font-size: .85rem; white-space: nowrap; }
+.rv-sterren span { opacity: .28; }
+.rv-knoppen { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.rv-link { font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.rv-link:hover { color: var(--merk-tekst, var(--merk)); }
+.rv-uitgelicht { margin: 0 0 clamp(2rem, 4vw, 3rem); }
+.rv-uitgelicht blockquote { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.22; letter-spacing: -.01em; }
+.rv-uitgelicht figcaption { margin-top: 1.1rem; display: flex; align-items: center; gap: .7rem; font-weight: 700; }
+.rv-lijst { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--lijn, rgba(0,0,0,.12)); }
+.rv-item { padding: 1.5rem 0; border-bottom: 1px solid var(--lijn, rgba(0,0,0,.12)); display: grid; gap: .6rem; align-content: start; }
+.rv-item blockquote { margin: 0; font-size: 1rem; line-height: 1.6; }
+.rv-item cite { font-style: normal; font-weight: 700; font-size: .9rem; color: var(--dim); }
+@media (max-width: 900px) {
+  .rv-raster { grid-template-columns: 1fr; }
+  .rv-links { position: static; }
+  .rv-knoppen { flex-direction: row; flex-wrap: wrap; align-items: center; }
+}
+@media (max-width: 620px) { .rv-lijst { grid-template-columns: 1fr; } }

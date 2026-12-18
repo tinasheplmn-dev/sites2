@@ -462,7 +462,7 @@
       var eind = new Date(m.getTime() + CONFIG.tracker.agendaDuur * 60000);
       function stamp(d) { return d.getFullYear() + twee(d.getMonth() + 1) + twee(d.getDate()) + 'T' + twee(d.getHours()) + twee(d.getMinutes()) + '00'; }
       var regels = t.regels.map(function (r) { return r.aantal + 'x ' + r.naam + (r.opties ? ' (' + r.opties + ')' : ''); }).join('\\n');
-      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//' + CONFIG.zaak.naam + '//NL', 'BEGIN:VEVENT',
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//' + CONFIG.zaak.naam + '//NL', 'BEGIN:VEVENT',
         'UID:' + t.id + '@' + CONFIG.zaak.domein,
         'DTSTART:' + stamp(m), 'DTEND:' + stamp(eind),
         'SUMMARY:' + T.icsTitel + (t.vestiging ? ' ' + t.vestiging : '') + ' (' + t.id + ')',
