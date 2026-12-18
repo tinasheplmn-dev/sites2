@@ -123,12 +123,18 @@ a.chip:hover { border-color: var(--merk); }
 .logo { display: inline-flex; min-height: 48px; align-items: center; }
 .logo img { width: 74px; height: auto; transition: transform .4s var(--vlot); }
 .logo:hover img { transform: rotate(-4deg) scale(1.04); }
-.nav { display: flex; align-items: center; gap: 1.7rem; font-weight: 600; font-size: 1.08rem; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 1.7rem; font-weight: 600; font-size: 1.08rem; }
 .nav .knop { min-height: 50px; padding: .7rem 1.4rem; }
 .streep { position: relative; }
 .streep::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 2px; background: var(--merk); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--vlot); }
 .streep:hover::after, .streep[aria-current="page"]::after { transform: scaleX(1); }
 .menuknop { display: none; width: 48px; height: 48px; place-items: center; }
+.taal { display: inline-flex; flex: none; border: 1px solid var(--lijn); border-radius: 999px; overflow: hidden; font-weight: 700; font-size: .95rem; letter-spacing: .04em; }
+.taal a { display: grid; place-items: center; min-width: 46px; min-height: 44px; padding: 0 .7rem; color: var(--tekst); transition: background .2s, color .2s; }
+.taal a:hover { background: rgba(244, 241, 232, .1); }
+.taal a[aria-current="page"] { background: var(--merk); color: var(--inkt); }
+.nav a { white-space: nowrap; }
+@media (max-width: 1000px) { .nav { display: none; } .menuknop { display: grid; } .taal { margin-left: auto; margin-right: -.6rem; } }
 .menuknop .ikoon { width: 28px; height: 28px; }
 
 .mobiel-menu { position: fixed; inset: 0; z-index: 80; background: var(--inkt); color: var(--tekst); padding: 1.2rem var(--gutter) 2rem; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--vlot), visibility 0s .4s; overflow-y: auto; }
@@ -451,6 +457,7 @@ li.les-pilates { border-left: 4px double var(--tweede); }
 @media (max-width: 860px) {
   .nav { display: none; }
   .menuknop { display: grid; }
+  .taal { margin-left: auto; margin-right: -.6rem; }
   .topbalk-zin, .topbalk-rechts .tb-wa { display: none; }
   .topbalk-rechts a { white-space: nowrap; }
   .topbalk .wrap { justify-content: center; }

@@ -5,7 +5,10 @@
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var EN = document.documentElement.lang === 'en'; /* en/index.html: teksten in het Engels, paden een map hoger */
+  var PAD = EN ? '../' : '';
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var tijd = function (t) { return EN ? t.replace('.', ':') : t; };
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
 
   /* menu sluiten met het kruisje */
@@ -15,13 +18,13 @@
   /* vandaag markeren in de weekbalk en de tijdenlijst */
   document.querySelectorAll('.rooster-rij[data-dag="' + dag + '"], .tijden li[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
-    if (el.classList.contains('rooster-rij') && !el.querySelector('.rooster-nu')) { var n = document.createElement('span'); n.className = 'rooster-nu'; n.textContent = 'Vandaag'; el.appendChild(n); }
+    if (el.classList.contains('rooster-rij') && !el.querySelector('.rooster-nu')) { var n = document.createElement('span'); n.className = 'rooster-nu'; n.textContent = EN ? 'Today' : 'Vandaag'; el.appendChild(n); }
   });
 
   /* wie al een proefles heeft gepland, ziet "Mijn proefles" in het menu */
   try {
     var pl = JSON.parse(localStorage.getItem('g040-proefles'));
-    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial class' : 'Mijn proefles'; });
   } catch (e) {}
 
   /* chip: is er vanavond training? */
@@ -32,13 +35,13 @@
     var vandaag = T[dag];
     if (vandaag) {
       var s = naarMin(vandaag.split('-')[0]), e = naarMin(vandaag.split('-')[1]);
-      if (minuten < s) { tekst = 'Vandaag training om ' + vandaag.split('-')[0]; open = true; }
-      else if (minuten < e) { tekst = 'Nu training, tot ' + vandaag.split('-')[1]; open = true; }
+      if (minuten < s) { tekst = (EN ? 'Training today at ' : 'Vandaag training om ') + tijd(vandaag.split('-')[0]); open = true; }
+      else if (minuten < e) { tekst = (EN ? 'Training now, until ' : 'Nu training, tot ') + tijd(vandaag.split('-')[1]); open = true; }
     }
     if (!tekst) {
       for (var i = 1; i < 8; i++) {
         var d = (dag + i) % 7;
-        if (T[d]) { tekst = (i === 1 ? 'Morgen' : DAGEN[d].charAt(0).toUpperCase() + DAGEN[d].slice(1)) + ' weer training om ' + T[d].split('-')[0]; break; }
+        if (T[d]) { tekst = EN ? 'Next training ' + (i === 1 ? 'tomorrow' : DAGEN[d]) + ' at ' + tijd(T[d].split('-')[0]) : (i === 1 ? 'Morgen' : DAGEN[d].charAt(0).toUpperCase() + DAGEN[d].slice(1)) + ' weer training om ' + T[d].split('-')[0]; break; }
       }
     }
     if (tekst) chips.forEach(function (c) { c.innerHTML = '<span class="stip' + (open ? '' : ' dicht') + '" aria-hidden="true"></span><span>' + tekst + '</span>'; });
@@ -92,8 +95,8 @@
   var reels = [].slice.call(document.querySelectorAll('[data-reel]'));
   if (reels.length && 'IntersectionObserver' in window) {
     var icoon = function (knop, pauze) {
-      knop.innerHTML = '<svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#' + (pauze ? 'i-pauze' : 'i-play') + '"/></svg>';
-      knop.setAttribute('aria-label', pauze ? 'Video pauzeren' : 'Video afspelen');
+      knop.innerHTML = '<svg class="ikoon" aria-hidden="true"><use href="' + PAD + 'assets/iconen.svg#' + (pauze ? 'i-pauze' : 'i-play') + '"/></svg>';
+      knop.setAttribute('aria-label', EN ? (pauze ? 'Pause video' : 'Play video') : (pauze ? 'Video pauzeren' : 'Video afspelen'));
     };
     reels.forEach(function (v) {
       var knop = v.parentElement.querySelector('[data-reelknop]');

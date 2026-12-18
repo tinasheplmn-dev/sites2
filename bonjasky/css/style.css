@@ -139,6 +139,12 @@ html.js [data-rev].in .touwen i:nth-child(3) { transition-delay: .24s; }
 .nav a:not(.knop)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--merk); transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s var(--vlot); }
 .nav a:not(.knop):hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
 .nav .knop { min-height: 46px; padding: .5rem 1.3rem; font-size: 1.1rem; }
+/* taalkeuze NL / EN, alleen op de homepage; blijft ook op mobiel naast de menuknop staan */
+.sitekop .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 2px; flex: none; border: 1.5px solid var(--lijn-op-donker); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; font-family: var(--display); font-size: 1.15rem; letter-spacing: .08em; line-height: 1; color: rgba(255, 255, 255, .72); transition: background .2s ease, color .2s ease; }
+.taal a[aria-current] { background: var(--merk); color: #fff; }
+.taal a:not([aria-current]):hover { color: #fff; }
 .menuknop { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1.5px solid var(--lijn-op-donker); color: #fff; }
 .menuknop .ikoon { width: 1.4rem; height: 1.4rem; }
 .menuknop .dicht { display: none; }
@@ -537,6 +543,20 @@ html.js .hero-dia.aan img { animation: heroZoom 9s ease-out both; }
 .keuze input:checked + span { background: var(--inkt); border-color: var(--merk-licht); }
 
 /* ---- responsief ---- */
+/* met de taalknop erbij past het volle menu niet meer onder 1240: dan klapt het in */
+@media (max-width: 1240px) {
+  .nav { display: none; }
+  .menuknop { display: inline-flex; }
+  .sitekop .taal { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .sitekop .wrap { gap: .5rem; }
+  .sitekop .logo { gap: .65rem; white-space: nowrap; font-size: 1.55rem; }
+  .sitekop .logo small { letter-spacing: .14em; }
+  .taal a { min-width: 40px; }
+  .sitekop .menuknop { flex: none; }
+}
+@media (max-width: 380px) { .sitekop .logo { font-size: 1.35rem; } .sitekop .logo small { letter-spacing: .06em; } }
 @media (max-width: 1020px) {
   .hoeken { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tellers { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -4,7 +4,9 @@
   var nu = new Date();
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var EN = document.documentElement.lang === 'en'; /* en/index.html: Engelse teksten */
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var LES_EN = { 'Groepsles boksen': 'Boxing group class', 'Jeugdboksen (9 t/m 15)': 'Youth boxing (9 to 15)' };
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
 
   /* menu sluiten met het kruisje */
@@ -15,7 +17,7 @@
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
     var h = el.querySelector('h3');
-    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = 'vandaag'; h.appendChild(s); }
+    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = EN ? 'today' : 'vandaag'; h.appendChild(s); }
   });
   var week = document.getElementById('week');
   if (week && window.matchMedia('(max-width: 860px)').matches) {
@@ -39,8 +41,12 @@
     }
     if (gevonden) {
       var wanneer = gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start;
+      if (EN) {
+        var tijdEn = gevonden.start.replace('.', ':');
+        wanneer = gevonden.bezig ? 'happening now' : gevonden.i === 0 ? 'today ' + tijdEn : gevonden.i === 1 ? 'tomorrow ' + tijdEn : DAGEN[gevonden.d] + ' ' + tijdEn;
+      }
       chips.forEach(function (chip) {
-        chip.innerHTML = '<span class="stip' + (gevonden.i === 0 ? '' : ' dicht') + '" aria-hidden="true"></span><span>Volgende training: <strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>';
+        chip.innerHTML = '<span class="stip' + (gevonden.i === 0 ? '' : ' dicht') + '" aria-hidden="true"></span><span>' + (EN ? 'Next training: <strong>' + (LES_EN[gevonden.naam] || gevonden.naam) : 'Volgende training: <strong>' + gevonden.naam) + '</strong>, ' + wanneer + '</span>';
       });
     }
   }

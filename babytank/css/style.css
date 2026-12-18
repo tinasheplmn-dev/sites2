@@ -157,6 +157,12 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; }
 .nav a:not(.knop)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--merk); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--vlot); }
 .nav a:not(.knop):hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
 .nav .knop { min-height: 3rem; padding: .55rem 1.3rem; font-size: .98rem; }
+/* taalkeuze NL / EN, alleen op de homepage; blijft ook op mobiel naast de menuknop staan */
+.balk .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 3px; flex: none; border: 1px solid var(--lijn); border-radius: 999px; background: var(--wit); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-size: .88rem; font-weight: 700; letter-spacing: .08em; color: var(--dim); transition: background .2s ease, color .2s ease; }
+.taal a[aria-current] { background: var(--cta); color: #fff; }
+.taal a:not([aria-current]):hover { color: var(--merk-diep); }
 .menuknop { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--lijn); }
 .menuknop .ico { width: 24px; height: 24px; }
 .mobiel-menu { position: fixed; inset: 0; z-index: 200; background: var(--inkt); color: var(--licht); display: flex; flex-direction: column; padding: 1.2rem var(--gutter) 2rem; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--vlot), visibility 0s .4s; }
@@ -175,6 +181,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.12; }
 .hero-boven { padding-block: clamp(3.4rem, 7vw, 6.2rem) clamp(2.4rem, 4vw, 3.6rem); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
 .hero h1 { font-size: var(--fs-hero); line-height: .98; letter-spacing: -.02em; }
 .hero h1 .regel { display: block; white-space: nowrap; }
+html[lang="en"] .hero h1 { font-size: min(var(--fs-hero), 8.6vw); } /* en/: "Technique beats" is langer dan "Techniek wint" */
 .hero h1 .accent { color: var(--merk-tekst); }
 .hero-rechts { display: grid; gap: 1.6rem; }
 .bullets { display: grid; gap: .85rem; }
@@ -441,6 +448,12 @@ footer .band-naad { height: 8px; margin-top: -1px; }
 .actiebalk a.hoofd { background: var(--cta-donker); color: var(--inkt); }
 
 /* ---------- Breekpunten ---------- */
+/* met de taalknop erbij past het volle menu niet meer onder 1080: dan klapt het in */
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .menuknop { display: inline-flex; }
+  .balk .taal { margin-left: auto; }
+}
 @media (max-width: 1020px) {
   .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lesplan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -454,6 +467,8 @@ footer .band-naad { height: 8px; margin-top: -1px; }
   :root { --balk-h: 68px; }
   .nav { display: none; }
   .menuknop { display: inline-flex; }
+  .balk .taal { margin-left: auto; }
+  .balk .wrap { gap: .6rem; }
   .logo img { width: 50px; height: 50px; }
   .topbalk .verberg-m { display: none; }
   .hero-boven, .paginakop .wrap, .split, .trainer-groot, .schakel { grid-template-columns: 1fr; }

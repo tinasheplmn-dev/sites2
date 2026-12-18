@@ -123,6 +123,11 @@ html.js .in .streek svg, html.js [data-hero].in .streek svg, html.js .streek.in 
 .hoofdnav a::after { content: ''; position: absolute; left: .85rem; right: .85rem; bottom: 8px; height: 3px; background: var(--merk); transform: scaleX(0) skewX(-18deg); transform-origin: left; transition: transform .25s var(--vlot); }
 .hoofdnav a:hover::after, .hoofdnav a[aria-current="page"]::after { transform: scaleX(1) skewX(-18deg); }
 .menuknop { display: none; width: 48px; height: 48px; position: relative; }
+.taal { display: inline-flex; flex: none; border: 2px solid currentColor; border-radius: var(--radius, 6px); overflow: hidden; font-weight: 700; font-size: .95rem; letter-spacing: .05em; }
+.taal a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 .65rem; transition: background-color .2s, color .2s; }
+.taal a:hover { background: rgba(127, 127, 127, .14); }
+.taal a[aria-current="page"] { background: var(--merk); color: #fff; }
+@media (max-width: 940px) { .hoofdnav, .kop-cta { display: none; } .menuknop { display: block; } .taal { margin-right: -1.2rem; } }
 .menuknop span { position: absolute; left: 11px; right: 11px; height: 2.5px; background: currentColor; transition: transform .25s var(--vlot), opacity .2s; }
 .menuknop span:nth-child(1) { top: 16px; } .menuknop span:nth-child(2) { top: 23px; } .menuknop span:nth-child(3) { top: 30px; }
 .menuknop[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -409,6 +414,7 @@ a.contactregel:hover { border-color: var(--inkt); }
   :root { --kop-h: 70px; }
   .hoofdnav, .kop-cta { display: none; }
   .menuknop { display: block; }
+  .taal { margin-right: -1.2rem; }
   .logo-merk { width: 44px; height: 44px; }
   .logo-naam { font-size: 1.35rem; }
   .verberg-smal { display: none; }

@@ -122,12 +122,19 @@ li:hover > .merkteken::before { transform: rotate(135deg); }
 .logo-tekst { display: flex; flex-direction: column; line-height: .85; }
 .logo-tekst b { font-family: var(--display); font-weight: 900; font-size: 2.1rem; text-transform: uppercase; letter-spacing: .01em; }
 .logo-tekst span { font-size: .74rem; font-weight: 800; letter-spacing: .34em; text-transform: uppercase; color: var(--rood-tekst); }
-.nav { display: flex; align-items: center; gap: 1.6rem; font-weight: 650; font-size: 1rem; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 1.6rem; font-weight: 650; font-size: 1rem; }
 .nav a.streep { padding: .4rem 0; }
 .nav a[aria-current] { color: var(--rood-tekst); }
 .nav .knop { margin-left: .4rem; min-height: 50px; }
 .menuknop { display: none; width: 50px; height: 50px; place-items: center; background: var(--inkt); color: #fff; }
 .menuknop .ikoon { width: 26px; height: 26px; }
+.taal { display: inline-flex; flex: none; border: 2px solid var(--inkt); overflow: hidden; font-weight: 750; font-size: .92rem; letter-spacing: .05em; }
+.taal a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 .6rem; color: var(--inkt); transition: background .2s, color .2s; }
+.taal a:hover { background: rgba(20, 19, 19, .07); }
+.taal a[aria-current="page"] { background: var(--inkt); color: #fff; }
+.kop .logo { flex-shrink: 0; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1020px) { .nav { display: none; } .menuknop { display: grid; } .taal { margin-left: auto; margin-right: -.7rem; } }
 
 .mobiel-menu { position: fixed; inset: 0; z-index: 100; background: var(--merk-diep); color: #fff; display: flex; flex-direction: column; padding: 1rem var(--gutter) 1.5rem; transform: translateX(102%); transition: transform .45s var(--vlot); overflow: hidden auto; visibility: hidden; }
 .mobiel-menu.open { transform: none; visibility: visible; }
@@ -560,6 +567,7 @@ address { font-style: normal; font-size: 1.25rem; font-weight: 650; margin: 1.2r
   :root { --header-h: 68px; }
   .nav { display: none; }
   .menuknop { display: grid; }
+  .taal { margin-left: auto; margin-right: -.7rem; }
   .logo-badge { width: 46px; height: 46px; }
   .logo-tekst b { font-size: 1.8rem; }
   .topbalk .topbalk-zin, .topbalk .tb-insta { display: none; }

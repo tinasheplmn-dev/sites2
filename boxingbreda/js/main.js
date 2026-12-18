@@ -4,7 +4,10 @@
   var nu = new Date();
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var EN = document.documentElement.lang === 'en'; /* en/index.html: Engelse teksten, paden een map hoger */
+  var PAD = EN ? '../' : '';
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var LES_EN = { 'Boksles': 'Boxing class', 'Bokszak en kettlebell circuit': 'Punch bag and kettlebell circuit', 'Circuittraining': 'Circuit training', 'Circuittraining (45 min)': 'Circuit training (45 min)', 'Kickboksen': 'Kickboxing', 'Leer boksen in 8 weken': 'Learn to box in 8 weeks', 'Yoga: stretch en relax': 'Yoga: stretch and relax' };
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
   var muis = window.matchMedia('(pointer: fine)').matches;
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +15,7 @@
   /* wie al een proefles heeft staan, ziet in het menu "Mijn proefles" */
   try {
     var pl = JSON.parse(localStorage.getItem('boxingbreda-proefles'));
-    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial class' : 'Mijn proefles'; });
   } catch (e) {}
 
   /* menu sluiten met het kruisje */
@@ -23,7 +26,7 @@
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
     var h = el.querySelector('h3');
-    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = 'vandaag'; h.appendChild(s); }
+    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = EN ? 'today' : 'vandaag'; h.appendChild(s); }
   });
   var week = document.getElementById('week');
   if (week && window.matchMedia('(max-width: 860px)').matches) {
@@ -47,7 +50,11 @@
     }
     if (gevonden) {
       var wanneer = gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start;
-      chip.innerHTML = '<span class="stip" aria-hidden="true"></span><span>Volgende les: <strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>';
+      if (EN) {
+        var tijdEn = gevonden.start.replace('.', ':');
+        wanneer = gevonden.bezig ? 'happening now' : gevonden.i === 0 ? 'today ' + tijdEn : gevonden.i === 1 ? 'tomorrow ' + tijdEn : DAGEN[gevonden.d] + ' ' + tijdEn;
+      }
+      chip.innerHTML = '<span class="stip" aria-hidden="true"></span><span>' + (EN ? 'Next class: <strong>' + (LES_EN[gevonden.naam] || gevonden.naam) : 'Volgende les: <strong>' + gevonden.naam) + '</strong>, ' + wanneer + '</span>';
     }
   }
 
@@ -66,13 +73,15 @@
         if (!c || typeof c.temperature_2m !== 'number') return;
         var t = Math.round(c.temperature_2m);
         var regen = c.precipitation > 0 || regenCodes.indexOf(c.weather_code) > -1;
-        var zin = regen ? 'regen? jij traint droog' : t < 8 ? 'fris, je hebt het snel warm' : t > 24 ? 'zomer onder het doek' : 'heerlijk buiten trainen';
+        var zin = EN ? (regen ? 'rain? you train dry' : t < 8 ? 'chilly, you will warm up fast' : t > 24 ? 'summer under the canopy' : 'lovely weather to train outside')
+          : (regen ? 'regen? jij traint droog' : t < 8 ? 'fris, je hebt het snel warm' : t > 24 ? 'zomer onder het doek' : 'heerlijk buiten trainen');
         var icoon = regen ? 'i-regen' : (c.weather_code <= 1 ? 'i-zon' : 'i-tent');
         weerChips.forEach(function (el) {
-          el.innerHTML = '<svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#' + icoon + '"/></svg><span>Nu <span class="temp">' + t + '°</span> bij de Sporttuin<span class="weer-zin">, ' + zin + '</span></span>';
+          el.innerHTML = '<svg class="ikoon" aria-hidden="true"><use href="' + PAD + 'assets/iconen.svg#' + icoon + '"/></svg><span>' + (EN ? 'Now' : 'Nu') + ' <span class="temp">' + t + '°</span> ' + (EN ? 'at the Sporttuin' : 'bij de Sporttuin') + '<span class="weer-zin">, ' + zin + '</span></span>';
         });
         var kaart = document.querySelector('[data-weerkaart] span');
-        if (kaart) kaart.innerHTML = '<b>Nu ' + t + '° in Breda</b>' + (regen ? 'het regent, het doek houdt je droog' : 'regen of zon, je traint gewoon door');
+        if (kaart) kaart.innerHTML = EN ? '<b>Now ' + t + '° in Breda</b>' + (regen ? 'it is raining, the canopy keeps you dry' : 'rain or shine, you just keep training')
+          : '<b>Nu ' + t + '° in Breda</b>' + (regen ? 'het regent, het doek houdt je droog' : 'regen of zon, je traint gewoon door');
       })
       .catch(function () { /* vaste tekst blijft staan */ });
   }

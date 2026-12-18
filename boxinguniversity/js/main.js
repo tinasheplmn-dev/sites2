@@ -4,13 +4,14 @@
   var nu = new Date();
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var EN = document.documentElement.lang === 'en';
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
 
   /* wie al een proefweek heeft staan, ziet in het menu "Mijn proefweek" */
   try {
     var pl = JSON.parse(localStorage.getItem('boxinguniversity-proefweek'));
-    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefweek'; });
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial week' : 'Mijn proefweek'; });
   } catch (e) {}
 
   var sluit = document.querySelector('[data-menusluit]');
@@ -20,7 +21,7 @@
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
     var h = el.querySelector('h3');
-    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = 'vandaag'; h.appendChild(s); }
+    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = EN ? 'today' : 'vandaag'; h.appendChild(s); }
   });
   var week = document.getElementById('week');
   if (week && window.matchMedia('(max-width: 860px)').matches) {
@@ -43,8 +44,11 @@
       }
     }
     if (gevonden) {
-      var wanneer = gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start;
-      doelen.forEach(function (el) { el.innerHTML = '<span class="stip" aria-hidden="true"></span><span>Volgende training: <strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>'; });
+      var st = EN ? gevonden.start.replace('.', ':') : gevonden.start;
+      var wanneer = EN
+        ? (gevonden.bezig ? 'on now' : gevonden.i === 0 ? 'today ' + st : gevonden.i === 1 ? 'tomorrow ' + st : DAGEN[gevonden.d] + ' ' + st)
+        : (gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + st : gevonden.i === 1 ? 'morgen ' + st : DAGEN[gevonden.d] + ' ' + st);
+      doelen.forEach(function (el) { el.innerHTML = '<span class="stip" aria-hidden="true"></span><span>' + (EN ? 'Next training: ' : 'Volgende training: ') + '<strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>'; });
     }
   }
 

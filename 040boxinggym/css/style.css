@@ -131,6 +131,12 @@ a.chip:hover { border-color: #fff; }
 .streep { position: relative; }
 .streep::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; background: var(--merk); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--vlot); }
 .streep:hover::after, .streep[aria-current="page"]::after { transform: scaleX(1); }
+/* taalkeuze NL / EN, alleen op de homepage; blijft ook op mobiel naast de menuknop staan */
+.kop .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 3px; flex: none; border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 999px; font-family: var(--display); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-size: .9rem; font-weight: 800; letter-spacing: .08em; color: var(--dim-op-donker); transition: background .2s ease, color .2s ease; }
+.taal a[aria-current] { background: var(--merk); color: #fff; }
+.taal a:not([aria-current]):hover { color: #fff; }
 .menuknop { display: none; width: 48px; height: 48px; place-items: center; color: #fff; }
 .menuknop .ikoon { width: 28px; height: 28px; }
 
@@ -569,6 +575,12 @@ a.chip:hover { border-color: #fff; }
 .voet ul { gap: .1rem; }
 
 /* ================= RESPONSIEF ================= */
+/* met de taalknop erbij past het volle menu niet meer onder 1080: dan klapt het in */
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .menuknop { display: grid; }
+  .kop .taal { margin-left: auto; }
+}
 @media (max-width: 1020px) {
   .regels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .momenten { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -581,6 +593,9 @@ a.chip:hover { border-color: #fff; }
 @media (max-width: 860px) {
   .nav { display: none; }
   .menuknop { display: grid; }
+  .kop .taal { margin-left: auto; }
+  .kop .wrap { gap: .6rem; }
+  .woordmerk-tekst span { white-space: nowrap; }
   .topbalk-zin { display: none; }
   .topbalk .wrap { justify-content: center; }
   .trainer-raster, .les-raster, .missie-raster, .contact-raster, .week-raster, .planner-raster, .faq-lijst { grid-template-columns: minmax(0, 1fr); }

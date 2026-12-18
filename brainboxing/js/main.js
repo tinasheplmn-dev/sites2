@@ -70,6 +70,8 @@
     b.addEventListener('click', function () { schuif(b.getAttribute('data-carrousel-terug'), -1); });
   });
 
+  var EN = document.documentElement.lang === 'en';
+
   /* ---------- Rooster: vandaag uitlichten ---------- */
   var dag = new Date().getDay();
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
@@ -77,7 +79,7 @@
     var naam = el.querySelector('.dag-naam');
     if (naam && !naam.querySelector('small')) {
       var s = document.createElement('small');
-      s.textContent = 'Vandaag';
+      s.textContent = EN ? 'Today' : 'Vandaag';
       naam.appendChild(s);
     }
   });
@@ -90,7 +92,7 @@
   /* ---------- Wie al een proefles heeft staan, ziet in het menu "Mijn proefles" ---------- */
   try {
     var pl = JSON.parse(localStorage.getItem('brainboxing-proefles'));
-    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial class' : 'Mijn proefles'; });
   } catch (e) {}
 
   /* ---------- Vraagformulier: bericht klaarzetten voor WhatsApp of mail ---------- */

@@ -26,9 +26,11 @@
   if (chips.length && O[dag]) {
     var tekst, open = false;
     var s = naarMin(O[dag][0]), e = naarMin(O[dag][1]);
-    if (minuten >= s && minuten < e) { tekst = 'Vandaag open tot ' + O[dag][1] + ', op afspraak'; open = true; }
-    else if (minuten < s) { tekst = 'Vandaag open vanaf ' + O[dag][0] + ', op afspraak'; open = true; }
-    else { var m = (dag + 1) % 7; tekst = 'Morgen open vanaf ' + O[m][0] + ', op afspraak'; }
+    var en = document.documentElement.lang === 'en';
+    var tijd = function (t) { return en ? t.replace('.', ':') : t; };
+    if (minuten >= s && minuten < e) { tekst = en ? 'Open today until ' + tijd(O[dag][1]) + ', by appointment' : 'Vandaag open tot ' + O[dag][1] + ', op afspraak'; open = true; }
+    else if (minuten < s) { tekst = en ? 'Open today from ' + tijd(O[dag][0]) + ', by appointment' : 'Vandaag open vanaf ' + O[dag][0] + ', op afspraak'; open = true; }
+    else { var m = (dag + 1) % 7; tekst = en ? 'Open tomorrow from ' + tijd(O[m][0]) + ', by appointment' : 'Morgen open vanaf ' + O[m][0] + ', op afspraak'; }
     chips.forEach(function (c) { c.innerHTML = '<span class="stip' + (open ? '' : ' dicht') + '" aria-hidden="true"></span><span>' + tekst + '</span>'; });
   }
 

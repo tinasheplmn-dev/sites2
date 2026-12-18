@@ -7,6 +7,7 @@ window.BVDR = {
   // Eventdatum (ISO). Aanvangstijd is een aanname — pas aan zodra bekend.
   eventDate: '2026-12-13T12:00:00',
   eventDateText: 'Zondag 13 december 2026',
+  eventDateTextEn: 'Sunday 13 December 2026', // voor en/index.html
   eventDateShort: '13.12.2026',
   location: 'Sporthal de Maaspoort',
   city: 'Den Bosch',

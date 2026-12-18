@@ -138,6 +138,12 @@ strong, b { font-weight: 700; }
 .nav .streep::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--merk); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--vlot); }
 .nav .streep:hover::after, .nav .streep[aria-current="page"]::after { transform: scaleX(1); }
 .nav .knop { min-height: 46px; padding: .6rem 1.25rem; font-size: .95rem; }
+/* taalkeuze NL / EN, alleen op de homepage; blijft ook op mobiel naast de menuknop staan */
+.kop .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 3px; flex: none; border: 2px solid var(--lijn-donker); border-radius: 999px; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-weight: 800; font-size: .9rem; letter-spacing: .06em; color: var(--dim-op-donker); transition: background .2s ease, color .2s ease; }
+.taal a[aria-current] { background: var(--cta); color: var(--inkt); }
+.taal a:not([aria-current]):hover { color: var(--wit); }
 .menuknop { display: none; width: 48px; height: 48px; place-items: center; color: var(--wit); border-radius: 50%; border: 2px solid var(--lijn-donker); }
 .menuknop .ikoon { width: 24px; height: 24px; }
 
@@ -460,6 +466,13 @@ html.js .hero.in .flits { animation: flits .9s ease 1.25s 1 both; }
 .actiebalk a.hoofd .ikoon { color: var(--inkt); }
 
 /* ================= RESPONSIEF ================= */
+/* met de taalknop erbij past het volle menu niet meer onder 1200: dan klapt het in */
+@media (max-width: 1200px) {
+  .nav { display: none; }
+  .menuknop { display: grid; }
+  .kop .taal { margin-left: auto; }
+}
+@media (max-width: 520px) { .kop .wrap { gap: .6rem; } }
 @media (max-width: 1100px) {
   .leskaarten { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-bottom: .6rem; scrollbar-width: none; }
   .leskaarten::-webkit-scrollbar { display: none; }

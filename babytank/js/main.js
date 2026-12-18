@@ -10,6 +10,7 @@
   if (band) {
     var KLEUREN = ['var(--b-wit)', 'var(--b-blauw)', 'var(--b-paars)', 'var(--b-bruin)', 'var(--b-zwart)'];
     var NAMEN = ['witte', 'blauwe', 'paarse', 'bruine', 'zwarte'];
+    var NAMEN_EN = ['white', 'blue', 'purple', 'brown', 'black']; /* en/index.html */
     var vorige = -1;
     var tik = function () {
       var max = html.scrollHeight - html.clientHeight;
@@ -18,7 +19,7 @@
       var stap = Math.min(4, Math.floor(p * 5));
       if (stap !== vorige) {
         band.style.setProperty('--band-kleur', KLEUREN[stap]);
-        band.setAttribute('title', 'Je bent bij de ' + NAMEN[stap] + ' band');
+        band.setAttribute('title', html.lang === 'en' ? 'You are at ' + NAMEN_EN[stap] + ' belt' : 'Je bent bij de ' + NAMEN[stap] + ' band');
         vorige = stap;
       }
       band.style.setProperty('--strepen', p > 0.97 ? 1 : 0);

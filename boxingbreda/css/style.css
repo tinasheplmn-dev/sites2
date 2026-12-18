@@ -149,6 +149,12 @@ p { max-width: 62ch; }
 .nav > a:not(.knop) { padding-block: .4rem; color: #fff; }
 .nav > a[aria-current="page"] { color: var(--merk); }
 .nav .knop { margin-left: .5rem; }
+/* taalkeuze NL / EN, alleen op de homepage; blijft ook op mobiel naast de menuknop staan */
+.kop .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 3px; flex: none; border: 1.5px solid var(--lijn-donker); border-radius: 999px; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-family: var(--display); font-size: .88rem; font-weight: 800; letter-spacing: .06em; color: var(--dim-op-donker); transition: background .2s ease, color .2s ease; }
+.taal a[aria-current] { background: var(--merk); color: var(--inkt); }
+.taal a:not([aria-current]):hover { color: #fff; }
 .menuknop { display: none; width: 48px; height: 48px; place-items: center; border-radius: 50%; border: 1.5px solid var(--lijn-donker); color: #fff; }
 .menuknop .ikoon { width: 1.5rem; height: 1.5rem; }
 
@@ -583,6 +589,13 @@ html.js [data-hero].in [data-hero-beeld] { animation: heroZoom 9s var(--vlot) bo
 .zij-review figcaption { font-weight: 700; }
 
 /* ---------- responsief ---------- */
+/* met de taalknop erbij past het volle menu niet meer onder 1180: dan klapt het in */
+@media (max-width: 1180px) {
+  .nav { display: none; }
+  .menuknop { display: grid; }
+  .kop .taal { margin-left: auto; }
+}
+@media (max-width: 520px) { .kop .wrap { gap: .6rem; } }
 @media (max-width: 1020px) {
   .nav { gap: 1rem; font-size: .95rem; }
   .lineup a { grid-template-columns: 2.6rem minmax(0, 1fr) 7.5rem 2rem; }

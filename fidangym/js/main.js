@@ -4,7 +4,9 @@
   var nu = new Date();
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var EN = document.documentElement.lang === 'en';
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var tijd = function (t) { return EN ? t.replace('.', ':') : t; };
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var R = window.FG_ROOSTER || {};
@@ -12,7 +14,7 @@
   /* wie al een proefles heeft gepland, ziet in het menu "Mijn proefles" */
   try {
     var pl = JSON.parse(localStorage.getItem('fidangym-proefles'));
-    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial class' : 'Mijn proefles'; });
   } catch (e) {}
 
   /* menu sluiten met het kruisje */
@@ -35,18 +37,21 @@
       }
     }
     if (gevonden) {
-      var wanneer = gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start;
-      chips.forEach(function (c) { c.innerHTML = '<span class="stip" aria-hidden="true"></span><span>Volgende les: <strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>'; });
+      var st0 = tijd(gevonden.start);
+      var wanneer = EN
+        ? (gevonden.bezig ? 'on now' : gevonden.i === 0 ? 'today ' + st0 : gevonden.i === 1 ? 'tomorrow ' + st0 : DAGEN[gevonden.d] + ' ' + st0)
+        : (gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + st0 : gevonden.i === 1 ? 'morgen ' + st0 : DAGEN[gevonden.d] + ' ' + st0);
+      chips.forEach(function (c) { c.innerHTML = '<span class="stip" aria-hidden="true"></span><span>' + (EN ? 'Next class: ' : 'Volgende les: ') + '<strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>'; });
     }
   }
 
   /* vandaag in de zaal: toon de dag van vandaag (of de eerstvolgende lesdag) met live status */
   var lijsten = document.querySelectorAll('.vandaag-dag');
   if (lijsten.length) {
-    var toonDag = dag, label = 'Vandaag, ' + DAGEN[dag];
+    var toonDag = dag, label = (EN ? 'Today, ' : 'Vandaag, ') + DAGEN[dag];
     var klaar = (R[dag] || []).every(function (l) { return naarMin(l[1]) <= minuten; });
     if (!(R[dag] || []).length || klaar) {
-      for (var k = 1; k < 7; k++) { var dd = (dag + k) % 7; if ((R[dd] || []).length) { toonDag = dd; label = (k === 1 ? 'Morgen, ' : 'Eerstvolgende lesdag: ') + DAGEN[dd]; break; } }
+      for (var k = 1; k < 7; k++) { var dd = (dag + k) % 7; if ((R[dd] || []).length) { toonDag = dd; label = (k === 1 ? (EN ? 'Tomorrow, ' : 'Morgen, ') : (EN ? 'Next class day: ' : 'Eerstvolgende lesdag: ')) + DAGEN[dd]; break; } }
     }
     lijsten.forEach(function (l) { l.classList.toggle('toon', +l.dataset.dag === toonDag); });
     var lab = document.querySelector('[data-vandaag-label]');
@@ -55,8 +60,8 @@
       document.querySelectorAll('.vandaag-dag.toon li').forEach(function (li) {
         var s2 = naarMin(li.dataset.start), e2 = naarMin(li.dataset.eind), st = li.querySelector('.les-status');
         if (e2 <= minuten) li.classList.add('voorbij');
-        else if (s2 <= minuten) { st.textContent = 'Nu bezig'; st.className = 'les-status bezig'; }
-        else if (s2 - minuten <= 120) { st.textContent = 'Straks'; st.className = 'les-status straks'; }
+        else if (s2 <= minuten) { st.textContent = EN ? 'On now' : 'Nu bezig'; st.className = 'les-status bezig'; }
+        else if (s2 - minuten <= 120) { st.textContent = EN ? 'Soon' : 'Straks'; st.className = 'les-status straks'; }
       });
     }
   }
@@ -65,7 +70,7 @@
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
     var h = el.querySelector('h3');
-    if (h && !h.querySelector('small')) { var sm = document.createElement('small'); sm.textContent = 'vandaag'; h.appendChild(sm); }
+    if (h && !h.querySelector('small')) { var sm = document.createElement('small'); sm.textContent = EN ? 'today' : 'vandaag'; h.appendChild(sm); }
   });
   var week = document.getElementById('week');
   if (week && window.matchMedia('(max-width: 860px)').matches) {

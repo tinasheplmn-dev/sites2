@@ -10,10 +10,11 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   /* ---------- Config-binding ---------- */
+  const EN = document.documentElement.lang === 'en'; // en/index.html: Engelse teksten
   $$('[data-ev]').forEach(el => {
     const k = el.dataset.ev;
     const map = {
-      date: C.eventDateText,
+      date: EN && C.eventDateTextEn ? C.eventDateTextEn : C.eventDateText,
       dateLower: C.eventDateText.charAt(0).toLowerCase() + C.eventDateText.slice(1),
       dateShort: C.eventDateShort,
       location: C.location,
@@ -250,8 +251,8 @@
       if (btn && v) {
         btn.addEventListener('click', () => {
           v.muted = !v.muted;
-          btn.textContent = v.muted ? '► Geluid aan' : '◼ Geluid uit';
-          if (!v.muted) reels.forEach(o => { const ov = $('video', o); if (ov !== v) ov.muted = true; const ob = $('.sound', o); if (ob && ov !== v) ob.textContent = '► Geluid aan'; });
+          btn.textContent = v.muted ? (EN ? '► Sound on' : '► Geluid aan') : (EN ? '◼ Sound off' : '◼ Geluid uit');
+          if (!v.muted) reels.forEach(o => { const ov = $('video', o); if (ov !== v) ov.muted = true; const ob = $('.sound', o); if (ob && ov !== v) ob.textContent = EN ? '► Sound on' : '► Geluid aan'; });
         });
       }
     });
@@ -298,7 +299,7 @@
     cards.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Verhaal ' + (i + 1));
+      b.setAttribute('aria-label', (EN ? 'Story ' : 'Verhaal ') + (i + 1));
       if (i === 0) b.classList.add('act');
       b.addEventListener('click', () => rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }));
       dotsWrap.appendChild(b);
