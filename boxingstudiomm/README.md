@@ -57,3 +57,16 @@ Stijl aanpassen in `_bouw/site.css`, daarna `_bouw/css.sh`.
 6. **Vrij trainen en Pilates**: staan op het roosterbeeld, niet in de prijzen. Inbegrepen bij een abonnement?
 7. **KvK, voorwaarden en privacyverklaring** ontbreken.
 8. **Google**: 5,0 uit 211 reviews (5 nov 2026). Aantal bijwerken als het groeit (`G.aantal` in bouw.mjs).
+
+## Engelse homepage (18 dec 2026)
+- `en/index.html` is de Engelse homepage. Alleen de homepage; subpagina's blijven Nederlands (links vanuit EN gaan naar `../`).
+- Hij wordt gebouwd uit de Nederlandse `index.html` door `_bouw/vertaal_en.py` (lijst met NL/EN-paren). Na elke wijziging: `node _bouw/bouw.mjs && python3 _bouw/vertaal_en.py`. Het script stopt als een Nederlandse zin niet meer gevonden wordt; werk dan het paar bij.
+- Taalknop NL | EN staat in de kop naast het menu (ook op mobiel, naast de menuknop); alleen op de homepage. Bron: `kop()` in `bouw.mjs`, stijl `.taal` in `_bouw/site.css`. hreflang-links in `head()`.
+- De open-status-chip (`js/main.js`) toont Engels als `<html lang="en">`.
+
+## Try-out boeken en betalen (19 dec 2026)
+- `proefles.html` is de planner: stap 1 gegevens (voornaam, e-mail, ervaring, taal), stap 2 training en moment, stap 3 afrekenen met iDEAL (bankkeuze als knoppen), daarna de eindkaart "Betaald, je try-out staat" met agenda-bestand (.ics), route, meenemen en WhatsApp/bellen.
+- Alle knoppen "Boek je try-out" (kop, mobiel menu, hero, paginakoppen, slotband, actiebalk, "Probeer een les") gaan naar `proefles.html`; vanaf personal training en groepslessen met `?les=` voorgekozen. Contact houdt WhatsApp en bellen als extra weg.
+- Alleen front-end: `js/proefles.js` bewaart alles in localStorage, er gaat niets naar een server en de betaling wordt alleen afgebeeld. Voor livegang: een betaalprovider (bijv. Mollie of Stripe) en bevestigingsmails aansluiten op dezelfde gegevens.
+- Bron: blok "TRY-OUT PLANNER" in `_bouw/bouw.mjs` (`PLANNER`, `BANKEN`), stijl onder "TRY-OUT PLANNER" in `_bouw/site.css`.
+- Groepslessen komen uit `ROOSTER`. **Open punt:** personal training is op afspraak; `PT_MOMENTEN` (werkdagen 07.30, 12.30, 20.00; weekend 10.00, 14.00) is een aanname tot de studio zijn vrije momenten doorgeeft. Ook de try-outprijs van €15 geldt nu voor elke training, ook women-only en kids: bevestigen.

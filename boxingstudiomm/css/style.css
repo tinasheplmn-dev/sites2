@@ -412,6 +412,138 @@ li.les-pilates { border-left: 4px double var(--tweede); }
 .tijden li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .15rem .5rem; border-radius: 6px; }
 .tijden li.vandaag { background: var(--merk); color: var(--inkt); font-weight: 700; }
 
+/* ================= TRY-OUT PLANNER =================
+   proefles.html: gegevens, training en moment, afrekenen met iDEAL, eindkaart (js/proefles.js) */
+.paginakop-kort { min-height: 0; padding: clamp(3.5rem, 6vw, 5rem) 0; }
+.planner-sectie { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.planner-raster { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, .75fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.planner { position: relative; display: grid; gap: 1.4rem; min-width: 0; padding: clamp(1.2rem, 3vw, 2.4rem); background: var(--inkt-2); border: 2px solid rgba(246, 185, 21, .6); border-radius: var(--radius); scroll-margin-top: 100px; }
+.planner-stappen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.planner-stappen li { display: flex; align-items: center; gap: .6rem; padding: .45rem .9rem .45rem .45rem; border-radius: 999px; background: var(--inkt); border: 1.5px solid var(--lijn); font-weight: 700; font-size: 1rem; line-height: 1.15; color: var(--dim-op-donker); }
+.planner-stappen li span { width: 2rem; height: 2rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--inkt-3); color: var(--tekst); font-family: var(--display); font-weight: 900; font-size: 1.2rem; }
+.planner-stappen li.actief { border-color: var(--merk); color: var(--tekst); }
+.planner-stappen li.actief span, .planner-stappen li.gedaan span { background: var(--merk); color: var(--inkt); }
+.planner.is-klaar .planner-stappen { display: none; }
+.planner-stap { display: grid; gap: 1.2rem; min-width: 0; }
+.planner-stap[hidden] { display: none; }
+.planner h2 { font-size: clamp(2.2rem, 3.6vw, 3rem); }
+.planner h2:focus { outline: none; }
+.planner h3 { font-size: 1.5rem; }
+
+.veld { display: grid; gap: .45rem; border: 0; min-width: 0; }
+.veld > label, .veld > legend { font-weight: 700; font-size: 1.02rem; }
+.veld > legend { margin-bottom: .45rem; }
+.veld legend small { font-weight: 500; color: var(--dim-op-donker); margin-left: .4rem; }
+.veld > input { font: inherit; min-height: 56px; padding: .8rem 1.1rem; background: var(--inkt); color: var(--tekst); border: 1.5px solid var(--lijn-sterk); border-radius: 14px; width: 100%; }
+.veld > input:focus { outline: none; border-color: var(--merk); box-shadow: 0 0 0 3px rgba(246, 185, 21, .28); }
+.velden-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+.keuzes { display: grid; gap: .6rem; }
+.keuzes-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.keuzes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.keuzes-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.keuze, .bank, .moment { position: relative; display: block; }
+.keuze input, .bank input, .moment input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.keuze > span { display: flex; align-items: center; gap: .7rem; height: 100%; min-height: 60px; padding: .7rem 1rem; border-radius: 16px; background: var(--inkt); border: 1.5px solid var(--lijn-sterk); font-weight: 700; line-height: 1.15; transition: background-color var(--duur) var(--vlot), border-color var(--duur) var(--vlot), color var(--duur) var(--vlot); }
+.keuze > span > .ikoon { width: 1.5rem; height: 1.5rem; color: var(--merk); }
+.keuze > span > span { display: grid; gap: .1rem; }
+.keuze small { font-weight: 500; font-size: .95rem; color: var(--dim-op-donker); }
+.keuze:hover > span, .bank:hover > span, .moment:hover > span { border-color: var(--merk); }
+.keuze input:checked + span, .bank input:checked + span, .moment input:checked + span { background: var(--merk); border-color: var(--merk); color: var(--inkt); }
+.keuze input:checked + span .ikoon, .keuze input:checked + span small { color: var(--inkt); }
+.keuze input:focus-visible + span, .bank input:focus-visible + span, .moment input:focus-visible + span { outline: 3px solid var(--merk); outline-offset: 3px; }
+
+.les-uitleg { color: var(--dim-op-donker); margin-bottom: .2rem; }
+.momenten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.momenten .planner-melding { grid-column: 1 / -1; }
+.moment > span { display: grid; gap: .15rem; align-content: center; min-height: 92px; padding: .65rem .9rem; border-radius: 16px; background: var(--inkt); border: 1.5px solid var(--lijn-sterk); cursor: pointer; transition: background-color var(--duur) var(--vlot), border-color var(--duur) var(--vlot), color var(--duur) var(--vlot); }
+.moment-dag { font-size: .95rem; font-weight: 600; color: var(--dim-op-donker); }
+.moment-tijd { font-family: var(--display); font-weight: 900; font-size: 2rem; line-height: .95; }
+.moment-les { font-size: .92rem; font-weight: 600; line-height: 1.2; }
+.moment input:checked + span .moment-dag { color: var(--dim); }
+
+.planner-melding { padding: .8rem 1rem; border-radius: 10px; background: rgba(255, 122, 107, .12); border-left: 4px solid #ff7a6b; font-weight: 600; max-width: none; }
+.planner-melding.goed { background: rgba(61, 220, 132, .12); border-left-color: #3ddc84; }
+.planner-knoppen { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.planner .knop:disabled { opacity: .6; cursor: progress; }
+
+/* afrekenen: het overzicht naast de bankkeuze */
+.afrekenen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.2rem; align-items: start; }
+.overzicht { padding: 1.1rem 1.3rem 1.2rem; background: var(--inkt); border: 1px solid var(--lijn); border-radius: 18px; }
+.overzicht h3 { margin-bottom: .4rem; }
+.samenvatting > div { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: .8rem; padding: .5rem 0; border-bottom: 1px solid var(--lijn); }
+.samenvatting dt { align-self: center; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim-op-donker); }
+.samenvatting dd { font-weight: 600; line-height: 1.3; }
+.totaal { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: .8rem; max-width: none; font-weight: 700; }
+.totaal strong { font-family: var(--display); font-weight: 900; font-size: 2.5rem; line-height: 1; color: var(--merk); }
+.betaalwijze > legend { display: flex; align-items: center; gap: .6rem; }
+.ideal { display: inline-grid; place-items: center; padding: .1rem .55rem; border-radius: 8px; background: var(--tweede); color: var(--inkt); font-weight: 800; font-size: .95rem; letter-spacing: .02em; }
+.banken { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.bank > span { display: grid; place-items: center; min-height: 52px; padding: .4rem .5rem; border-radius: 999px; background: var(--inkt); border: 1.5px solid var(--lijn-sterk); font-weight: 700; font-size: 1rem; line-height: 1.1; text-align: center; transition: background-color var(--duur) var(--vlot), border-color var(--duur) var(--vlot), color var(--duur) var(--vlot); }
+.betaal-noot { display: flex; align-items: center; gap: .5rem; color: var(--dim-op-donker); font-size: .98rem; max-width: none; }
+.betaal-noot .ikoon { color: var(--merk); }
+
+/* betalen: een kort scherm over de kaart, daarna de eindkaart */
+.betaalscherm { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 2rem; text-align: center; border-radius: calc(var(--radius) - 2px); background: rgba(15, 15, 14, .95); }
+.betaalscherm[hidden] { display: none; }
+.betaal-rondje { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%; border: 5px solid rgba(246, 185, 21, .22); border-top-color: var(--merk); animation: draai .85s linear infinite; margin-bottom: .4rem; }
+.betaal-rondje .ikoon { width: 40px; height: 40px; color: var(--inkt); opacity: 0; transform: scale(.6); transition: opacity .25s var(--vlot), transform .35s var(--vlot); }
+.betaalscherm.betaald .betaal-rondje { animation: none; background: var(--merk); border-color: var(--merk); }
+.betaalscherm.betaald .betaal-rondje .ikoon { opacity: 1; transform: none; }
+.betaalscherm strong { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: .95; }
+.betaalscherm span:last-child { color: var(--dim-op-donker); font-weight: 600; }
+@keyframes draai { to { transform: rotate(360deg); } }
+
+/* eindkaart: een kaartje met de datum */
+.ticket { display: grid; grid-template-columns: auto minmax(0, 1fr); overflow: hidden; border-radius: 22px; background: var(--inkt); border: 2px solid var(--merk); }
+.ticket-datum { display: grid; justify-items: center; align-content: center; gap: .1rem; padding: 1.3rem 1.6rem; background: var(--merk); color: var(--inkt); font-weight: 700; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; border-right: 3px dashed var(--inkt); }
+.ticket-datum strong { font-family: var(--display); font-weight: 900; font-size: 4.6rem; line-height: .85; letter-spacing: 0; }
+.ticket-info { display: grid; gap: .55rem; align-content: center; padding: 1.3rem 1.5rem; }
+.ticket-label { display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--merk); max-width: none; }
+.ticket-label .ikoon { width: 1.1rem; height: 1.1rem; }
+.planner .ticket h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.ticket-regels { display: grid; gap: .3rem; }
+.ticket-regels li { display: flex; align-items: center; gap: .6rem; font-weight: 600; line-height: 1.3; }
+.ticket-regels .ikoon { width: 1.15rem; height: 1.15rem; color: var(--merk); }
+.klaar-acties { display: flex; flex-wrap: wrap; gap: .6rem; }
+.klaar-blokken { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.klaar-blok { display: grid; gap: .7rem; align-content: start; padding: 1.2rem 1.3rem; background: var(--inkt); border: 1px solid var(--lijn); border-radius: 18px; }
+.klaar-blok h3 { font-size: 1.45rem; }
+.klaar-blok p { color: var(--dim-op-donker); }
+.merklijst.klein { margin: 0; gap: .55rem; }
+.merklijst.klein li { font-size: 1.02rem; }
+.merklijst.klein .merkteken { width: 1.9rem; height: 1.9rem; }
+.merklijst.klein .merkteken .ikoon { width: 1rem; height: 1rem; }
+.planner-opnieuw { max-width: none; }
+.tekstknop { display: inline-flex; align-items: center; min-height: 44px; color: var(--merk); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.planner-zij { display: grid; gap: 1rem; position: sticky; top: 104px; }
+.zij-kaart { padding: 1.5rem; background: var(--inkt-2); border: 1px solid var(--lijn); border-radius: var(--radius); }
+.zij-kaart h3 { margin-bottom: 1rem; }
+
+@media (max-width: 1020px) {
+  .planner-raster { grid-template-columns: minmax(0, 1fr); }
+  .planner-zij { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .keuzes-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .momenten { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .afrekenen, .planner-zij { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .velden-2, .klaar-blokken { grid-template-columns: minmax(0, 1fr); }
+  .keuzes-3 .keuze > span { flex-direction: column; justify-content: center; text-align: center; gap: .35rem; padding: .7rem .4rem; }
+  .momenten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planner-stappen li { flex-direction: column; text-align: center; gap: .3rem; padding: .5rem .3rem .6rem; border-radius: 16px; font-size: .88rem; }
+  .planner-knoppen .knop { flex: 1 1 auto; }
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket-datum { grid-auto-flow: column; align-items: baseline; gap: .6rem; padding: .9rem 1rem; border-right: 0; border-bottom: 3px dashed var(--inkt); }
+  .ticket-datum strong { font-size: 2.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .betaal-rondje { animation: none; }
+}
+
 /* ================= VOET ================= */
 .voet { background: #0a0a09; color: var(--tekst); padding-bottom: 2rem; }
 .voet-band { background: var(--merk); color: var(--inkt); overflow: hidden; padding: .9rem 0; rotate: -1deg; margin: 0 -2vw; transform: translateY(-50%); }
