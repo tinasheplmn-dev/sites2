@@ -28,7 +28,7 @@ Pagina's opnieuw genereren na een wijziging in rooster, prijzen, lessen of revie
 
 ## Pagina's
 
-index, lessen (vijf lessen met programma en voor wie), rooster (weekrooster, tarieven, FAQ), clinics (vitale werknemers, teambuilding, weerbaarheid, families), over-ons (vier trainers, het verhaal, de missie), club (waarom boksen, galerij, alle 23 reviews), contact (Amar en Roel appen of bellen, inschrijfformulier, route, FAQ).
+index, lessen (vijf lessen met programma en voor wie), rooster (weekrooster, tarieven, FAQ), clinics (vitale werknemers, teambuilding, weerbaarheid, families), over-ons (vier trainers, het verhaal, de missie), club (waarom boksen, galerij, alle 23 reviews), contact (proefles online, Amar en Roel appen of bellen, inschrijfformulier, route, FAQ), proefles (de proeflesplanner).
 
 ## Beeld
 
@@ -52,3 +52,16 @@ Browsermeting op 1440 en 375 breed op alle pagina's: geen horizontale scroll, ko
 8. **"Waarom boksen":** de claims "1000 calorieën per uur" en "uit onderzoek blijkt..." zijn niet overgenomen, omdat er geen bron bij stond.
 9. **Inschrijven** gaat via het bestaande Google-formulier; het Squarespace-contactformulier is vervangen door WhatsApp, bellen en mail.
 10. **Sponsors** (Bijster Care, ESE, EasySwift en anderen) staan niet op de site. Een sponsorbalk kan erbij als dat gewenst is.
+
+## Engelse homepage (18 december 2026)
+- `en/index.html` is de Engelse homepage, gebouwd uit de Nederlandse `index.html` door `_bouw/vertaal_en.py` (lijst met (nl, en)-paren; het script stopt als een Nederlandse zin niet meer gevonden wordt). Subpagina's blijven Nederlands; links ernaartoe krijgen `../`.
+- Volgorde na een wijziging: `node _bouw/bouw.mjs`, daarna `python3 _bouw/vertaal_en.py`.
+- De taalknop NL | EN staat in de kop van de homepage (`kop()` in `bouw.mjs`, alleen voor `index.html`), ook op mobiel naast de menuknop. Hreflang-links en de EN-url in `sitemap.xml` komen ook uit `bouw.mjs`. Onder 1200 px klapt het menu nu in, zodat de knop past. Stijl: `.taal` in `_bouw/site.css`.
+- `js/main.js` zet op de EN-pagina de chip "Next training" (met Engelse lesnamen, `LES_EN`) en "today" in het Engels (`document.documentElement.lang === 'en'`). Het inschrijfformulier (Google Forms) blijft Nederlands.
+
+## Proeflesplanner (19 december 2026)
+- `proefles.html` met `js/proefles.js`: drie stappen in één kaart (wie komt er: voornaam, e-mail, ervaring; les en moment uit het echte rooster van de komende twee weken; bevestigen), daarna een eindkaart met datum, tijd, adres en ingang, wat je meeneemt, een agenda-bestand (.ics), route, verplaatsen en annuleren, en pas daar App Amar, Bel Roel en mail.
+- Lessen en tijden komen uit `ROOSTER` en `LESSEN` in `bouw.mjs` (blok "PROEFLES (planner)", `window.AVE_PLANNER`). Groepsles boksen, Boksfit, Kickfit en jeugdboksen; privétraining gaat in overleg en staat er niet in. `proefles.html?les=kickfit` zet een les alvast aan (de knoppen op `lessen.html`).
+- **Alleen de voorkant:** de proefles staat in localStorage van de browser; er gaat niets naar een server en er gaan geen mails uit. Echt maken vraagt opslag, een mailkoppeling en een overzicht voor Amar en Roel.
+- Alle knoppen "Gratis proefles" / "Plan je proefles" (menu, hero, paginakoppen, slotband, hoeken, lessen, tarieven, actiebalk) gaan nu naar `proefles.html`. De contactpagina houdt App/Bel Amar en Roel als extra weg; de clinic-knoppen blijven WhatsApp; "Direct inschrijven" blijft het Google-formulier.
+- De Engelse homepage linkt naar de Nederlandse planner (`../proefles.html`), net als naar de andere subpagina's.

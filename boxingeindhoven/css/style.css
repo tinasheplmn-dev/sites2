@@ -559,6 +559,106 @@ html.js .hero.in .flits { animation: flits .9s ease 1.25s 1 both; }
 .stap .merkteken { margin-bottom: .2rem; }
 .bel span { color: var(--dim); font-weight: 600; font-size: .98rem; }
 
+/* ================= PROEFLESPLANNER (proefles.html, js/proefles.js) =================
+   Eén kaart met de omlijning van de rode en de blauwe hoek; binnenin de stappen, de eindkaart is een donker toegangsbewijs. */
+.planner-raster { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+.planner { padding: 2px; border-radius: 6px; background: var(--hoeken); box-shadow: 0 30px 60px -36px rgba(16, 17, 20, .55); scroll-margin-top: calc(var(--kop-h) + 1rem); min-width: 0; }
+.planner-binnen { background: var(--wit); border-radius: 5px; padding: clamp(1.2rem, 3vw, 2.4rem); display: grid; gap: 1.5rem; }
+.planner h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.planner h2:focus { outline: none; }
+.planner h3 { font-size: 1.45rem; }
+.planner p { max-width: none; }
+.planner-stappen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.planner-stappen li { display: flex; align-items: center; gap: .7rem; padding: .65rem .9rem; border-radius: 4px; background: var(--papier); border-bottom: 3px solid transparent; font-weight: 700; line-height: 1.2; }
+.planner-stappen li b { font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--merk-diep); }
+.planner-stappen li.gedaan { border-bottom-color: var(--merk); }
+.planner-stappen li.actief { background: var(--inkt); color: var(--wit); border-bottom-color: var(--cta); }
+.planner-stappen li.actief b { color: var(--cta); -webkit-text-stroke: 0; }
+.planner.is-klaar .planner-stappen { display: none; }
+.planner-stap { display: grid; gap: 1.25rem; }
+.veld { display: grid; gap: .45rem; border: 0; min-width: 0; }
+.veld label, .veld legend { font-weight: 700; color: var(--tekst); }
+.veld legend { margin-bottom: .55rem; }
+.veld input { font: inherit; color: var(--tekst); min-height: 54px; padding: .8rem 1rem; border: 2px solid #7a808b; border-radius: 4px; background: #fff; width: 100%; }
+.veld input:hover { border-color: var(--inkt); }
+.veld input:focus-visible { border-color: var(--inkt); outline: 3px solid var(--merk); outline-offset: 2px; }
+.velden-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.keuzes { display: grid; gap: .55rem; }
+.keuzes.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.keuzes.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.keuze, .moment { position: relative; display: block; }
+.keuze input, .moment input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+.keuze > span { display: flex; align-items: center; gap: .7rem; min-height: 64px; height: 100%; padding: .75rem 1rem; border-radius: 4px; background: #fff; border: 2px solid #7a808b; font-weight: 800; line-height: 1.2; cursor: pointer; transition: background-color .2s var(--zacht), color .2s, border-color .2s; }
+.keuze > span > .ikoon { width: 1.4rem; height: 1.4rem; color: var(--merk-diep); }
+.keuze > span > span { display: grid; gap: .15rem; }
+.keuze small { font-size: .88rem; font-weight: 700; letter-spacing: .04em; color: var(--dim); }
+.keuze:hover > span, .moment:hover > span { border-color: var(--inkt); }
+.keuze input:checked + span, .moment input:checked + span { background: var(--inkt); color: var(--wit); border-color: var(--inkt); box-shadow: inset 0 -5px 0 var(--cta); }
+.keuze input:checked + span > .ikoon { color: var(--cta); }
+.keuze input:checked + span small, .moment input:checked + span .moment-dag { color: var(--dim-op-donker); }
+.keuze input:focus-visible + span, .moment input:focus-visible + span { outline: 3px solid var(--merk); outline-offset: 3px; }
+.les-uitleg { font-weight: 600; color: var(--dim); margin-bottom: .55rem; }
+.momenten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.momenten .planner-melding { grid-column: 1 / -1; }
+.moment > span { display: grid; gap: .1rem; align-content: center; min-height: 92px; padding: .7rem .9rem; border-radius: 4px; background: #fff; border: 2px solid #7a808b; cursor: pointer; transition: background-color .2s var(--zacht), color .2s, border-color .2s; }
+.moment-dag { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.moment-nr { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.05; text-transform: uppercase; }
+.moment-tijd { font-size: .95rem; font-weight: 700; }
+.vink { display: flex; align-items: center; gap: .8rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+.vink input { width: 24px; height: 24px; flex: none; accent-color: var(--merk-diep); }
+.samenvatting { display: grid; border-top: 3px solid var(--merk); }
+.samenvatting > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--lijn); }
+.samenvatting dt { font-size: var(--fs-label); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); align-self: center; }
+.samenvatting dd { font-weight: 600; }
+.samenvatting dd small { font-size: .92rem; font-weight: 500; color: var(--dim); }
+.planner-hint { display: flex; align-items: flex-start; gap: .7rem; font-size: .98rem; color: var(--dim); }
+.planner-hint .ikoon { color: var(--merk-diep); margin-top: .15rem; }
+.planner-melding { background: #fff1ec; border-left: 4px solid var(--merk); border-radius: 0 4px 4px 0; padding: .8rem 1rem; font-weight: 600; color: var(--tekst); }
+.planner-melding.goed { background: #e8f4ec; border-left-color: #1c6b37; }
+.planner-knoppen { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+/* de eindkaart: het toegangsbewijs */
+.toegang { display: grid; grid-template-columns: auto minmax(0, 1fr); border-radius: 4px; overflow: hidden; background: var(--inkt); color: var(--wit); }
+.toegang-datum { display: grid; justify-items: center; align-content: center; gap: .1rem; padding: 1.4rem 1.7rem; background: var(--cta); color: var(--inkt); font-weight: 800; font-size: .88rem; letter-spacing: .14em; text-transform: uppercase; }
+.toegang-datum strong { font-family: var(--display); font-weight: 400; font-size: 4.4rem; line-height: .95; letter-spacing: 0; }
+.toegang-info { padding: 1.4rem 1.6rem; display: grid; gap: .65rem; align-content: center; }
+.toegang-label { display: flex; align-items: center; gap: .5rem; font-size: var(--fs-label); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--cta); }
+.toegang-label .ikoon { width: 1.05rem; height: 1.05rem; }
+.planner .toegang h2 { color: var(--wit); }
+.toegang-regels { display: grid; gap: .4rem; }
+.toegang-regels li { display: flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--dim-op-donker); line-height: 1.35; }
+.toegang-regels .ikoon { width: 1.1rem; height: 1.1rem; color: var(--merk); }
+.klaar-acties { display: flex; flex-wrap: wrap; gap: .6rem; }
+.klaar-acties .knop { min-height: 52px; padding: .75rem 1.3rem; }
+.verplaats { display: grid; gap: .9rem; padding: 1.2rem; border-radius: 4px; background: var(--papier); }
+.klaar-blok { display: grid; gap: .9rem; padding-top: 1.3rem; border-top: 1px solid var(--lijn); }
+.klaar-blok .merklijst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo-noot { display: flex; align-items: flex-start; gap: .6rem; padding-top: 1rem; border-top: 1px dashed var(--lijn); font-size: .92rem; color: var(--dim); }
+.demo-noot .ikoon { width: 1.05rem; height: 1.05rem; margin-top: .2rem; }
+.planner-zij { display: grid; gap: 1rem; position: sticky; top: calc(var(--kop-h) + 1.5rem); min-width: 0; }
+.infokaart .merkteken::before { background: var(--inkt); }
+.infokaart .merkteken .ikoon { color: var(--merk); }
+.planner-zij-noot { color: var(--dim-op-donker); font-size: 1rem; }
+.planner-zij-noot a { color: var(--wit); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1020px) {
+  .planner-raster { grid-template-columns: minmax(0, 1fr); }
+  .planner-zij { position: static; }
+}
+@media (max-width: 640px) {
+  .velden-2, .klaar-blok .merklijst { grid-template-columns: 1fr; }
+  .keuzes.vier, .momenten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planner-stappen li { flex-direction: column; align-items: flex-start; gap: .2rem; padding: .55rem .65rem; font-size: .88rem; }
+  .planner-stappen li b { font-size: 1.4rem; }
+  .klaar-acties .knop { flex: 1 1 auto; }
+}
+@media (max-width: 520px) {
+  .keuzes.drie { grid-template-columns: 1fr; }
+  .keuze > span { min-height: 56px; }
+  .samenvatting > div { grid-template-columns: 1fr; gap: .2rem; }
+  .toegang { grid-template-columns: 1fr; }
+  .toegang-datum { display: flex; justify-content: center; align-items: baseline; gap: .6rem; padding: 1rem; }
+  .toegang-datum strong { font-size: 3rem; }
+}
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.
