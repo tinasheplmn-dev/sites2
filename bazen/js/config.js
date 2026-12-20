@@ -5,11 +5,11 @@
    ============================================================ */
 window.BVDR = {
   // Eventdatum (ISO). Aanvangstijd is een aanname — pas aan zodra bekend.
-  eventDate: '2026-12-13T12:00:00',
-  eventDateText: 'Zondag 13 december 2026',
-  eventDateTextEn: 'Sunday 13 December 2026', // voor en/index.html
-  eventDateShort: '13.12.2026',
-  location: 'Sporthal de Maaspoort',
+  eventDate: '2027-12-11T12:00:00',
+  eventDateText: 'Zaterdag 11 december 2027',
+  eventDateTextEn: 'Saturday 11 December 2027', // voor en/index.html
+  eventDateShort: '11.12.2027',
+  location: 'Sporthal De Schutskamp',
   city: 'Den Bosch',
 
   // TICKETLINK: nog aan te leveren door de opdrachtgever.
