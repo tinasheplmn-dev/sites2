@@ -774,7 +774,7 @@ section.blok { padding: clamp(72px, 11vh, 130px) 0; position: relative; }
 .tix-cta .bg { position: absolute; inset: 0; }
 .tix-cta .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; filter: brightness(.3) saturate(.9); }
 .tix-cta .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 6, 4, .92) 20%, rgba(8, 6, 4, .55) 70%, rgba(8, 6, 4, .8)); }
-.tix-cta .inner { position: relative; z-index: 1; padding: clamp(70px, 12vh, 130px) 0; }
+.tix-cta .inner { position: relative; z-index: 1; padding-top: clamp(70px, 12vh, 130px); padding-bottom: clamp(70px, 12vh, 130px); }
 .tix-cta h2 { font-size: clamp(46px, 7vw, 110px); max-width: 11ch; }
 .tix-cta h2 em { color: var(--orange); font-style: italic; }
 .tix-cta .warn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); border: 1px solid rgba(255, 217, 168, .35); padding: 10px 16px 8px; }
@@ -1124,4 +1124,16 @@ section.blok.tight { padding: clamp(52px, 8vh, 92px) 0; }
   .insta-head { align-items: flex-start; }
   .insta-head .btn { width: 100%; }
   .pf-empty small { font-size: 9.5px; }
+}
+
+/* Tinashe 20-12: these headings on one line, the tickets one in two sentences */
+.tix-cta h2.one-line, .page-hero h1.one-line { max-width: none; white-space: nowrap; }
+.tix-cta h2.one-line { font-size: 7.2vw; }
+.page-hero h1.one-line { font-size: 7vw; }
+.tix-cta h2.two-lines { max-width: none; font-size: clamp(26px, 7.2vw, 72px); }
+.tix-cta h2.two-lines span, .tix-cta h2.two-lines em { display: block; }
+@media (min-width: 900px) {
+  .tix-cta h2.one-line { white-space: nowrap; font-size: clamp(46px, 6.2vw, 104px); }
+  .page-hero h1.one-line { white-space: nowrap; font-size: clamp(48px, 6.4vw, 112px); }
+  .tix-cta h2.two-lines span, .tix-cta h2.two-lines em { white-space: nowrap; }
 }
