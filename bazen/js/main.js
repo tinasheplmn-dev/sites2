@@ -226,15 +226,48 @@
     });
   }
 
-  /* ---------- Swipe-rails (mobiel): dots onder de voor/na-kaarten ---------- */
-  $$('[data-rail]').forEach(rail => {
-    const dotsWrap = rail.nextElementSibling;
-    if (!dotsWrap || !dotsWrap.classList.contains('rail-dots')) return;
-    const cards = [...rail.children];
+  /* ---------- Deelnemer-fotoslots: fotoshoot ⇄ ringmoment ----------
+     De echte foto's zijn optioneel: we proberen ze te laden en tonen ze
+     alleen als ze bestaan. Zo niet, dan blijft het sjabloon staan.
+     Neerzetten in assets/reviews/ volstaat — zie LEES-MIJ.txt daar. */
+  $$('.pf-slot[data-photo]').forEach(slot => {
+    const probe = new Image();
+    probe.onload = () => {
+      const img = document.createElement('img');
+      img.src = slot.dataset.photo;
+      img.alt = slot.dataset.alt || '';
+      slot.prepend(img);
+      slot.classList.add('has-photo');
+    };
+    probe.src = slot.dataset.photo;
+  });
+
+  $$('.pf').forEach(pf => {
+    const a = $('.pf-a', pf);
+    const b = $('.pf-b', pf);
+    const dots = $$('.pf-dots i', pf);
+    if (!a || !b) return;
+    const show = second => {
+      a.classList.toggle('on', !second);
+      b.classList.toggle('on', second);
+      dots.forEach((d, i) => d.classList.toggle('on', i === (second ? 1 : 0)));
+    };
+    if (matchMedia('(hover: hover)').matches) {
+      pf.addEventListener('pointerenter', () => show(true));
+      pf.addEventListener('pointerleave', () => show(false));
+    }
+    pf.addEventListener('click', () => show(!b.classList.contains('on')));
+  });
+
+  /* ---------- Verhalen-carrousel (mobiel): dots ---------- */
+  const rail = $('.st-rail');
+  const dotsWrap = $('.st-dots');
+  if (rail && dotsWrap) {
+    const cards = $$('.story', rail);
     cards.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.tabIndex = -1;
+      b.setAttribute('aria-label', (EN ? 'Story ' : 'Verhaal ') + (i + 1));
       if (i === 0) b.classList.add('act');
       b.addEventListener('click', () => rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }));
       dotsWrap.appendChild(b);
@@ -248,7 +281,7 @@
       $$('button', dotsWrap).forEach((b, i) => b.classList.toggle('act', i === idx));
     };
     rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-  });
+  }
 
   /* ---------- Sticky ticket-balk (mobiel) ---------- */
   const mobCta = $('.mob-cta');
