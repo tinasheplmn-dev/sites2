@@ -1,27 +1,15 @@
-DEELNEMER-FOTO'S BIJ DE VERHALEN
-================================
+VOOR- EN NA-FOTO'S BIJ DE VERHALEN
+==================================
 
-Elk verhaal op de homepage heeft twee fotoslots die in elkaar overvloeien
-als je er met de muis overheen gaat (of erop tikt op mobiel):
+De sectie "Zij stonden waar jij nu twijfelt" op de homepage (NL en EN)
+toont zes kaarten. Elke kaart is een paar:
 
-  1. Fotoshoot  — het portret van de deelnemer
-  2. Ringmoment — dezelfde persoon in actie in de ring
+  voor-na-N-voor.webp   de deelnemer vlak voor de partij (gedempt getoond)
+  voor-na-N-na.webp     dezelfde deelnemer in de ring (vol kleur)
 
-Zolang een bestand hier ontbreekt, toont de site een net sjabloon met het
-logo en de tekst "Foto volgt". Zodra je het bestand met de juiste naam
-hier neerzet, verschijnt hij automatisch — er hoeft niets in de code te
-worden aangepast.
+N loopt van 1 tot en met 6. Een foto vervangen: zet een nieuw bestand met
+dezelfde naam in deze map. Formaat: WebP, circa 800 pixels breed.
 
-BESTANDSNAMEN (exact overnemen, kleine letters):
-
-  michiel-shoot.webp   michiel-ring.webp
-  melanie-shoot.webp   melanie-ring.webp
-  henry-shoot.webp     henry-ring.webp
-
-FORMAAT
-  Staand (verhouding 3:4), minimaal 900 x 1200 pixels.
-  WebP heeft de voorkeur. JPG kan ook: hernoem dan in index.html
-  de extensie .webp naar .jpg bij de betreffende regels.
-
-Komt er een verhaal bij? Kopieer een <article class="story"> blok in
-index.html en pas data-slug en de twee bestandsnamen aan.
+Een paar erbij? Kopieer in index.html en en/index.html een
+<figure class="vn"> blok binnen .vn-grid en pas de bestandsnamen en
+alt-teksten aan. De uitsnede per foto stel je in met object-position.

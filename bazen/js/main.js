@@ -35,8 +35,8 @@
       a.target = '_blank';
       a.rel = 'noopener';
     } else {
-      const naam = a.dataset.ticket !== '1' ? ` — ${a.dataset.ticket}` : '';
-      a.href = `mailto:${C.email}?subject=${encodeURIComponent(`Tickets Bazen van de Ring${naam}`)}&body=${encodeURIComponent(`Hoi Ling Ho Gym,\n\nIk wil graag tickets bestellen voor Bazen van de Ring (${C.eventDateText}).\n\nAantal:\nTicketsoort:${naam ? naam.replace(' — ', ' ') : ''}\nNaam:\n\nGroet,`)}`;
+      const naam = a.dataset.ticket !== '1' ? `: ${a.dataset.ticket}` : '';
+      a.href = `mailto:${C.email}?subject=${encodeURIComponent(`Tickets Bazen van de Ring${naam}`)}&body=${encodeURIComponent(`Hoi Ling Ho Gym,\n\nIk wil graag tickets bestellen voor Bazen van de Ring (${C.eventDateText}).\n\nAantal:\nTicketsoort:${naam ? naam.replace(': ', ' ') : ''}\nNaam:\n\nGroet,`)}`;
     }
   });
 
@@ -166,38 +166,6 @@
     }
   }
 
-  /* ---------- Spotlight-zone (groepsfoto zoekt de volgende Baas) ---------- */
-  const zone = $('.spotzone');
-  if (zone) {
-    const cur = $('.spot-cursor', zone);
-    let tx = 50, ty = 38, x = tx, y = ty, raf = null;
-    const loop = () => {
-      x += (tx - x) * .09;
-      y += (ty - y) * .09;
-      zone.style.setProperty('--sx', x + '%');
-      zone.style.setProperty('--sy', y + '%');
-      if (cur) { cur.style.left = x + '%'; cur.style.top = y + '%'; }
-      if (Math.abs(tx - x) > .05 || Math.abs(ty - y) > .05) raf = requestAnimationFrame(loop);
-      else raf = null;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    zone.addEventListener('pointermove', e => {
-      const r = zone.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width * 100;
-      ty = (e.clientY - r.top) / r.height * 100;
-      kick();
-    });
-    if (matchMedia('(hover: none)').matches && !reduced) {
-      let t = Math.random() * 9;
-      setInterval(() => {
-        t += .016;
-        tx = 50 + 36 * Math.sin(t * .55);
-        ty = 40 + 20 * Math.sin(t * .83 + 1.4);
-        kick();
-      }, 16);
-    }
-  }
-
   /* ---------- Filmstrips schuiven op scroll ---------- */
   const strips = $$('.strip');
   if (strips.length && !reduced) {
@@ -258,48 +226,15 @@
     });
   }
 
-  /* ---------- Deelnemer-fotoslots: fotoshoot ⇄ ringmoment ----------
-     De echte foto's zijn optioneel: we proberen ze te laden en tonen ze
-     alleen als ze bestaan. Zo niet, dan blijft het sjabloon staan.
-     Neerzetten in assets/reviews/ volstaat — zie LEES-MIJ.txt daar. */
-  $$('.pf-slot[data-photo]').forEach(slot => {
-    const probe = new Image();
-    probe.onload = () => {
-      const img = document.createElement('img');
-      img.src = slot.dataset.photo;
-      img.alt = slot.dataset.alt || '';
-      slot.prepend(img);
-      slot.classList.add('has-photo');
-    };
-    probe.src = slot.dataset.photo;
-  });
-
-  $$('.pf').forEach(pf => {
-    const a = $('.pf-a', pf);
-    const b = $('.pf-b', pf);
-    const dots = $$('.pf-dots i', pf);
-    if (!a || !b) return;
-    const show = second => {
-      a.classList.toggle('on', !second);
-      b.classList.toggle('on', second);
-      dots.forEach((d, i) => d.classList.toggle('on', i === (second ? 1 : 0)));
-    };
-    if (matchMedia('(hover: hover)').matches) {
-      pf.addEventListener('pointerenter', () => show(true));
-      pf.addEventListener('pointerleave', () => show(false));
-    }
-    pf.addEventListener('click', () => show(!b.classList.contains('on')));
-  });
-
-  /* ---------- Verhalen-carrousel (mobiel): dots ---------- */
-  const rail = $('.st-rail');
-  const dotsWrap = $('.st-dots');
-  if (rail && dotsWrap) {
-    const cards = $$('.story', rail);
+  /* ---------- Swipe-rails (mobiel): dots onder de voor/na-kaarten ---------- */
+  $$('[data-rail]').forEach(rail => {
+    const dotsWrap = rail.nextElementSibling;
+    if (!dotsWrap || !dotsWrap.classList.contains('rail-dots')) return;
+    const cards = [...rail.children];
     cards.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', (EN ? 'Story ' : 'Verhaal ') + (i + 1));
+      b.tabIndex = -1;
       if (i === 0) b.classList.add('act');
       b.addEventListener('click', () => rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }));
       dotsWrap.appendChild(b);
@@ -313,7 +248,7 @@
       $$('button', dotsWrap).forEach((b, i) => b.classList.toggle('act', i === idx));
     };
     rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-  }
+  });
 
   /* ---------- Sticky ticket-balk (mobiel) ---------- */
   const mobCta = $('.mob-cta');
@@ -346,7 +281,7 @@
         if (el && el.closest('[data-only]') && el.closest('[data-only]').style.display === 'none') continue;
         rows.push(`${k}: ${v}`);
       }
-      const subject = `Aanmelding ${type === 'recreant' ? 'recreant' : 'wedstrijdvechter'} — Bazen van de Ring ${C.eventDateShort}`;
+      const subject = `Aanmelding ${type === 'recreant' ? 'recreant' : 'wedstrijdvechter'}, Bazen van de Ring ${C.eventDateShort}`;
       const body = `Hoi Ling Ho Gym,\n\nIk meld me aan voor Bazen van de Ring (${C.eventDateText}) als ${type}.\n\n${rows.join('\n')}\n\nGroet,`;
       location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
