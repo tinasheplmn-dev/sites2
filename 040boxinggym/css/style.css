@@ -222,6 +222,8 @@ a.chip:hover { border-color: #fff; }
 .bento-nr { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 1.2rem; letter-spacing: .2em; color: #fff; }
 .bento-tekst strong { font-family: var(--display); font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: .95; }
 .b1 .bento-tekst strong { font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+/* vier smalle vakken naast elkaar: 'Wedstrijdboksen' moet er in zijn geheel in passen */
+@media (min-width: 1025px) { .bento-kaart:not(.b1) .bento-tekst strong { font-size: min(1.72rem, 1.88vw); } }
 .bento-sub { display: inline-flex; align-items: center; gap: .5rem; font-size: 1rem; color: #e6e6ea; }
 .bento-pijl { position: absolute; top: 1.1rem; right: 1.1rem; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .3); transition: background .25s, transform .25s var(--vlot); }
 .bento-kaart:hover .bento-pijl { background: var(--merk); border-color: var(--merk); transform: rotate(-45deg); }
